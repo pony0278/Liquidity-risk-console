@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-11-28T03:41:52+0000",
-  "data_as_of": "2026-11-28",
+  "scan_time": "2026-11-29T02:46:09+0000",
+  "data_as_of": "2026-11-29",
   "level": 4,
   "overall_status": "alarm",
   "verdict": {
@@ -114,7 +114,7 @@
         "prev_edge": 5,
         "prev_distance": 2.6645352591003757e-14
       },
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 91.84,
@@ -149,7 +149,7 @@
     {
       "key": "sofr",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 39.2,
@@ -187,8 +187,8 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 30.434782608695656,
-      "span_years": 2.516084873374401,
+      "pct_rank": 30.401737242128124,
+      "span_years": 2.518822724161533,
       "range_text": "近 2.5 年區間第 30 百分位",
       "distance_text": "",
       "severity": 0,
@@ -201,8 +201,8 @@
       "decimals": 2,
       "value": 3.9,
       "display": "3.90%",
-      "date": "2026-11-28",
-      "points": 920,
+      "date": "2026-11-29",
+      "points": 921,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
@@ -261,7 +261,7 @@
         "prev_edge": 20,
         "prev_distance": 3.1499999999999986
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 98.94736842105263,
@@ -296,7 +296,7 @@
     {
       "key": "tga",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 78.62595419847328,
@@ -331,7 +331,7 @@
     {
       "key": "reserves",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 22.137404580152673,
@@ -392,7 +392,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 8.146964856230031,
@@ -427,7 +427,7 @@
     {
       "key": "walcl",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 49.61832061068702,
@@ -462,7 +462,7 @@
     {
       "key": "net_liquidity",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 33.07086614173229,
@@ -539,7 +539,7 @@
         "prev_edge": 350,
         "prev_distance": 27.0
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 97.27272727272728,
@@ -608,7 +608,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 93.01972685887708,
@@ -685,7 +685,7 @@
         "prev_edge": 1300,
         "prev_distance": 117.0
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 99.69696969696969,
@@ -754,7 +754,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 97.26858877086495,
@@ -791,7 +791,7 @@
       "track": {
         "lo": 82.5,
         "hi": 167.5,
-        "marker_pct": 15.053172392003678,
+        "marker_pct": 15.058827119715074,
         "segments": [
           {
             "status": "ok",
@@ -827,11 +827,11 @@
           }
         ],
         "next_edge": 100,
-        "next_distance": 4.704803466796875,
+        "next_distance": 4.6999969482421875,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 65.39792387543253,
@@ -846,14 +846,14 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 95.29519653320312,
+      "value": 95.30000305175781,
       "display": "95.3",
       "date": "2026-11-27",
       "points": 578,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -2.2448043823242188,
+      "change_1": -2.2399978637695312,
       "change_display": "-2.2",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🟠 130–150 ／ 🔴 >150",
       "freq": "每日",
@@ -908,7 +908,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 5,
+      "stale_days": 6,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 44.11764705882353,
@@ -985,7 +985,7 @@
         "prev_edge": 20,
         "prev_distance": 3.809999465942383
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 88.94557823129252,
@@ -1062,7 +1062,7 @@
         "prev_edge": 100,
         "prev_distance": 7.839996337890625
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 75.68493150684932,
@@ -1139,7 +1139,7 @@
         "prev_edge": 5.25,
         "prev_distance": 0.07499980926513672
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 93.5042735042735,
@@ -1216,7 +1216,7 @@
         "prev_edge": 4.8,
         "prev_distance": 0.13599987030029315
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 92.13675213675214,
@@ -1251,7 +1251,7 @@
     {
       "key": "y2",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 87.69968051118211,
@@ -1320,7 +1320,7 @@
         "prev_edge": 60,
         "prev_distance": 2.5000133514404013
       },
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 28.892733564013838,
@@ -1389,7 +1389,7 @@
         "prev_edge": 0.5,
         "prev_distance": 0.38880000000000003
       },
-      "stale_days": 8,
+      "stale_days": 9,
       "stale_limit": 40,
       "stale": false,
       "pct_rank": 91.65329052969501,
@@ -1427,9 +1427,9 @@
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 86.81672025723472,
-      "span_years": 2.327173169062286,
-      "range_text": "近 2.3 年區間第 87 百分位",
+      "pct_rank": 89.08507223113965,
+      "span_years": 2.329911019849418,
+      "range_text": "近 2.3 年區間第 89 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "USD/JPY",
@@ -1439,15 +1439,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 159.281005859375,
-      "display": "159.28",
-      "date": "2026-11-27",
-      "points": 622,
+      "value": 159.51499938964844,
+      "display": "159.51",
+      "date": "2026-11-28",
+      "points": 623,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.066009521484375,
-      "change_display": "+0.07",
+      "change_1": 0.2339935302734375,
+      "change_display": "+0.23",
       "threshold_text": "水位不設閾值；警報看速度（單日 −2% ＝ carry unwind）",
       "freq": "每日",
       "source_label": "USDJPY=X",
@@ -1459,7 +1459,7 @@
     {
       "key": "dxy",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 83.22147651006712,
@@ -1474,15 +1474,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 104.01399993896484,
+      "value": 104.01000213623047,
       "display": "104.01",
       "date": "2026-11-27",
       "points": 596,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.18599693896484837,
-      "change_display": "+0.19",
+      "change_1": 0.18199913623047337,
+      "change_display": "+0.18",
       "threshold_text": "與 30Y 同向＝正常；反向＝質變",
       "freq": "每日",
       "source_label": "DX-Y.NYB",
@@ -1528,7 +1528,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 73.8255033557047,
@@ -1563,7 +1563,7 @@
     {
       "key": "ndx",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 74.65753424657534,
@@ -1578,14 +1578,14 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 26726.388671875,
+      "value": 26726.390625,
       "display": "26726",
       "date": "2026-11-27",
       "points": 584,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 679.48828125,
+      "change_1": 679.490234375,
       "change_display": "+679",
       "threshold_text": "",
       "freq": "每日",
@@ -1598,7 +1598,7 @@
     {
       "key": "sox",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 73.45890410958904,
@@ -1613,14 +1613,14 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 9186.7060546875,
+      "value": 9186.7099609375,
       "display": "9187",
       "date": "2026-11-27",
       "points": 584,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 411.845703125,
+      "change_1": 411.849609375,
       "change_display": "+412",
       "threshold_text": "",
       "freq": "每日",
@@ -1633,7 +1633,7 @@
     {
       "key": "n225",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 74.20494699646643,
@@ -1710,7 +1710,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 7,
+      "stale_days": 8,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 1.5267175572519083,
@@ -1779,7 +1779,7 @@
         "prev_edge": 75,
         "prev_distance": 90.0
       },
-      "stale_days": 58,
+      "stale_days": 59,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1814,7 +1814,7 @@
     {
       "key": "payems_level",
       "track": null,
-      "stale_days": 58,
+      "stale_days": 59,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1957,11 +1957,11 @@
             "var": "usdjpy_pct1",
             "label": "USD/JPY 單日",
             "op": "<=",
-            "current": 0.041459361870832545,
+            "current": 0.14690611037453394,
             "trigger": -2.0,
-            "anchor": -0.28835706622217794,
+            "anchor": -0.2843393240552161,
             "position": 0.0,
-            "current_text": "+0.0%",
+            "current_text": "+0.1%",
             "trigger_text": "-2.0%"
           }
         ]
@@ -2029,7 +2029,7 @@
             "var": "dxy_pct5",
             "label": "DXY 美元指數 5 日",
             "op": "<=",
-            "current": 0.19651515766190286,
+            "current": 0.19266408085967246,
             "trigger": -1.0,
             "anchor": -0.5475422666768981,
             "position": 0.0,
@@ -2382,7 +2382,7 @@
       "state_text": "引信極滿",
       "density": "利差極大 → 部位持續累積。水位越高，引信越長越滿。",
       "trigger": "BOJ 升息或當局干預造成日圓瞬間急升。",
-      "readout": "USD/JPY 159.28 · 5 日 -0.27%"
+      "readout": "USD/JPY 159.51 · 5 日 +0.37%"
     },
     {
       "title": "公債基差交易",
@@ -2527,7 +2527,7 @@
             {
               "var": "move_d20",
               "label": "MOVE 20 期",
-              "current_text": "+0.7",
+              "current_text": "+0.8",
               "rule_text": "≥ +15.0",
               "met": false
             }
@@ -2636,36 +2636,8 @@
   },
   "changes": [
     [
-      "alert",
-      "鏈 A — 期限溢價衝擊 推進：5/6 → 6/6 節點（新觸發：槓桿長債部位追繳）"
-    ],
-    [
-      "alert",
-      "SOFR − IORB 燈號 正常 → 偏緊（4 bps → 5 bps）"
-    ],
-    [
-      "alert",
-      "SRF 使用量 燈號 正常 → 明確使用（$0.0B → $23.1B）"
-    ],
-    [
-      "alert",
-      "30Y 殖利率 燈號 明確壓力 → 失控區（5.235% → 5.325%）"
-    ],
-    [
-      "warn",
-      "10Y 殖利率 4.848% → 4.936%（+0.088）"
-    ],
-    [
       "info",
-      "VIX 燈號 壓力 → 警示（26.80 → 23.81）"
-    ],
-    [
-      "info",
-      "VVIX 燈號 risk-off → 留意（115.4 → 107.8）"
-    ],
-    [
-      "info",
-      "WTI 油價 燈號 反覆 → 正常（$85.70 → $83.08）"
+      "與上次掃描相比沒有實質變化。"
     ]
   ],
   "tripwire_delta": {
@@ -2678,7 +2650,7 @@
   },
   "breadth": {
     "days": 30,
-    "then_date": "2026-10-29",
+    "then_date": "2026-10-30",
     "now": {
       "alarm": 1,
       "press": 3,
@@ -2690,9 +2662,9 @@
     "then": {
       "alarm": 1,
       "press": 3,
-      "watch": 3,
-      "ok": 14,
-      "lit": 7,
+      "watch": 6,
+      "ok": 11,
+      "lit": 10,
       "rated": 21
     }
   }
