@@ -1359,6 +1359,25 @@ class EarlyWarningTests(unittest.TestCase):
         self.assertEqual(diff_mod._early_warning_changes(ew(True, 2, "2026-09-23", ["A", "B"]),
                                                          ew(True, 2, "2026-09-23", ["A", "B"])), [])
 
+    def test_a_dip_inside_an_episode_is_not_a_new_episode(self):
+        """2026/10/28–11/2 只剩 1 條亮、11/3 回到 2 條：merge_gap 內，回測與畫面都算
+        同一波（起點 9/23），通知卻開了一張「自 9/23 起」的新 issue，晚了六週。"""
+        from lrconsole.early_warning import is_new_episode
+        now = {"active": True, "count": 2, "total": 5, "since": "2026-09-23",
+               "signals": [{"code": "A", "state": True}, {"code": "B", "state": True}]}
+        dipped = {"active": False, "count": 1, "total": 5, "since": None,
+                  "signals": [{"code": "A", "state": True}],
+                  "record": {"episodes": [{"start": "2026-09-23", "end": "2026-10-27"}]}}
+        self.assertFalse(is_new_episode(now, dipped))
+        changes = diff_mod._early_warning_changes(now, dipped)
+        self.assertEqual(changes[0][0], "warn")
+        self.assertIn("同一波", changes[0][1])
+        self.assertFalse(scan.early_warning_onset(now, {"early_warning": dipped}))
+
+        finished = dict(dipped, record={"episodes": [{"start": "2026-07-31", "end": "2026-07-31"}]})
+        self.assertTrue(is_new_episode(now, finished), "上一波早就結束了，這是新的一波")
+        self.assertTrue(is_new_episode(now, None), "沒有上一份紀錄：亮著的算新的")
+
     def test_pages_summary_and_workflow_carry_it(self):
         tmp = tempfile.mkdtemp()
         try:

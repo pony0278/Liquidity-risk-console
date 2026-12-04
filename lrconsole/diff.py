@@ -6,6 +6,7 @@
 """
 
 from .evaluate import STATUS_ORDER
+from .early_warning import is_new_episode
 
 __all__ = ["diff_snapshots", "tripwire_delta", "render_markdown_summary"]
 
@@ -62,8 +63,11 @@ def _early_warning_changes(now, before):
         return []
     before = before or {}
     lit_now, lit_before = _lit_codes(now), _lit_codes(before)
-    if now.get("active") and (not before.get("active") or before.get("since") != now.get("since")):
+    if is_new_episode(now, before):
         return [("alert", "預警啟動：%d／%d（%s），自 %s 起" % (
+            now["count"], now["total"], "、".join(lit_now), now["since"]))]
+    if now.get("active") and not before.get("active"):
+        return [("warn", "預警再次達標：%d／%d（%s），同一波，自 %s 起" % (
             now["count"], now["total"], "、".join(lit_now), now["since"]))]
     if before.get("active") and not now.get("active"):
         return [("info", "預警解除（現在 %s／%d）" % (

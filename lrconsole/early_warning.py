@@ -23,7 +23,7 @@ from .evaluate import describe_terms
 from .expr import evaluate, referenced_names
 from .series import _WINDOWS
 
-__all__ = ["build", "metric_history", "find_episodes"]
+__all__ = ["build", "metric_history", "find_episodes", "is_new_episode"]
 
 _CHANGE = re.compile(r"^(?P<key>.+)_(?P<kind>d|pct)(?P<n>\d+)(?P<bps>_bps)?$")
 _WINDOWED = re.compile(r"^(?P<key>.+)_(?P<kind>dd|ru|min|max)(?P<n>\d+)$")
@@ -245,3 +245,20 @@ def build(rules_cfg, indicator_cfg, series_map):
             "episodes": history,
         },
     }
+
+
+def is_new_episode(now, before):
+    """現在這一波，是不是上一份快照還沒見過的一波。
+
+    不能只看「上一份有沒有亮」：同一波裡短暫跌破門檻、merge_gap 天內又回來，
+    回測與畫面都算同一波（起點不變），只看亮不亮的話卻會當成新的一波再通知
+    一次——2026/11/3 就這樣多開了一張「自 9/23 起」的 issue，晚了六週。
+    所以比的是起點：上一份沒亮時，拿它記錄的最後一波起點來比。
+    """
+    if not now or not now.get("active"):
+        return False
+    before = before or {}
+    if before.get("active"):
+        return before.get("since") != now.get("since")
+    episodes = (before.get("record") or {}).get("episodes") or []
+    return not episodes or episodes[-1]["start"] != now.get("since")

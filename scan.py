@@ -223,10 +223,7 @@ def early_warning_onset(current, previous):
     講的是同一件事。上一份快照沒有預警欄位（剛上線、或第一次掃描）時，
     亮著的算新的，跟引信的處理一致。
     """
-    if not current or not current.get("active"):
-        return False
-    before = (previous or {}).get("early_warning") or {}
-    return not before.get("active") or before.get("since") != current.get("since")
+    return early_warning_mod.is_new_episode(current, (previous or {}).get("early_warning"))
 
 
 def prune_dated_reports(out_dir, keep, log):
