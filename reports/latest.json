@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-05T03:18:31+0000",
-  "data_as_of": "2026-12-05",
+  "scan_time": "2026-12-06T02:56:52+0000",
+  "data_as_of": "2026-12-06",
   "level": 4,
   "overall_status": "alarm",
   "verdict": {
@@ -113,7 +113,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 86.82539682539682,
@@ -148,7 +148,7 @@
     {
       "key": "sofr",
       "track": null,
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 37.142857142857146,
@@ -186,8 +186,8 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 30.204962243797194,
-      "span_years": 2.535249828884326,
+      "pct_rank": 30.17241379310345,
+      "span_years": 2.537987679671458,
       "range_text": "近 2.5 年區間第 30 百分位",
       "distance_text": "",
       "severity": 0,
@@ -200,8 +200,8 @@
       "decimals": 2,
       "value": 3.9,
       "display": "3.90%",
-      "date": "2026-12-05",
-      "points": 927,
+      "date": "2026-12-06",
+      "points": 928,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
@@ -260,7 +260,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 37.0,
@@ -295,7 +295,7 @@
     {
       "key": "tga",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 94.6969696969697,
@@ -330,7 +330,7 @@
     {
       "key": "reserves",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 7.575757575757576,
@@ -391,7 +391,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 12.678288431061807,
@@ -426,7 +426,7 @@
     {
       "key": "walcl",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 53.03030303030303,
@@ -461,7 +461,7 @@
     {
       "key": "net_liquidity",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 18.75,
@@ -538,7 +538,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 92.78195488721805,
@@ -607,7 +607,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 80.57228915662651,
@@ -684,7 +684,7 @@
         "prev_edge": 1300,
         "prev_distance": 50.0
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 98.19548872180451,
@@ -753,7 +753,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 94.27710843373494,
@@ -790,7 +790,7 @@
       "track": {
         "lo": 82.5,
         "hi": 167.5,
-        "marker_pct": 9.32682710535386,
+        "marker_pct": 9.329412123736214,
         "segments": [
           {
             "status": "ok",
@@ -826,11 +826,11 @@
           }
         ],
         "next_edge": 100,
-        "next_distance": 9.572196960449219,
+        "next_distance": 9.569999694824219,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 55.917667238421956,
@@ -845,14 +845,14 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 90.42780303955078,
+      "value": 90.43000030517578,
       "display": "90.4",
       "date": "2026-12-04",
       "points": 583,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -2.2921981811523438,
+      "change_1": -2.2900009155273438,
       "change_display": "-2.3",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🟠 130–150 ／ 🔴 >150",
       "freq": "每日",
@@ -907,7 +907,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 40.78947368421053,
@@ -984,7 +984,7 @@
         "prev_edge": 20,
         "prev_distance": 1.6700000762939453
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 83.47386172006746,
@@ -1061,7 +1061,7 @@
         "prev_edge": 100,
         "prev_distance": 1.44000244140625
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 61.460101867572156,
@@ -1138,7 +1138,7 @@
         "prev_edge": 5.25,
         "prev_distance": 0.12799978256225586
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 94.74576271186442,
@@ -1175,7 +1175,7 @@
       "track": {
         "lo": 4.325,
         "hi": 5.175,
-        "marker_pct": 82.00003680060894,
+        "marker_pct": 81.99998070211973,
         "segments": [
           {
             "status": "ok",
@@ -1213,9 +1213,9 @@
         "next_edge": null,
         "next_distance": null,
         "prev_edge": 5.0,
-        "prev_distance": 0.02200031280517578
+        "prev_distance": 0.021999835968017578
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 94.57627118644068,
@@ -1230,14 +1230,14 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 5.022000312805176,
+      "value": 5.021999835968018,
       "display": "5.022%",
       "date": "2026-12-04",
       "points": 590,
       "status": "alarm",
       "status_label": "失控區",
       "basis": "水位",
-      "change_1": -0.053999900817871094,
+      "change_1": -0.0540003776550293,
       "change_display": "-5bps",
       "threshold_text": "🟢 <4.5 ／ 🟡 4.5–4.8 ／ 🟠 4.8–5.0 ／ 🔴 >5.0",
       "freq": "每日",
@@ -1250,7 +1250,7 @@
     {
       "key": "y2",
       "track": null,
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 97.46434231378764,
@@ -1319,7 +1319,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 22.81303602058319,
@@ -1388,7 +1388,7 @@
         "prev_edge": 0.5,
         "prev_distance": 0.37329999999999997
       },
-      "stale_days": 8,
+      "stale_days": 9,
       "stale_limit": 40,
       "stale": false,
       "pct_rank": 90.59011164274322,
@@ -1423,7 +1423,7 @@
     {
       "key": "usdjpy",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 95.06369426751591,
@@ -1458,7 +1458,7 @@
     {
       "key": "dxy",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 86.35607321131448,
@@ -1473,15 +1473,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 104.94499969482422,
-      "display": "104.94",
+      "value": 104.9000015258789,
+      "display": "104.90",
       "date": "2026-12-04",
       "points": 601,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -0.095001220703125,
-      "change_display": "-0.10",
+      "change_1": -0.1399993896484375,
+      "change_display": "-0.14",
       "threshold_text": "與 30Y 同向＝正常；反向＝質變",
       "freq": "每日",
       "source_label": "DX-Y.NYB",
@@ -1495,7 +1495,7 @@
       "track": {
         "lo": 79.75,
         "hi": 105.25,
-        "marker_pct": 13.019606646369486,
+        "marker_pct": 13.333339317172182,
         "segments": [
           {
             "status": "ok",
@@ -1523,17 +1523,17 @@
           }
         ],
         "next_edge": 85,
-        "next_distance": 1.9300003051757812,
+        "next_distance": 1.8499984741210938,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 73.37770382695507,
+      "pct_rank": 73.5440931780366,
       "span_years": 2.3408624229979464,
-      "range_text": "近 2.3 年區間第 73 百分位",
-      "distance_text": "離 $85.00 還有 $1.93",
+      "range_text": "近 2.3 年區間第 74 百分位",
+      "distance_text": "離 $85.00 還有 $1.85",
       "severity": 1,
       "label": "WTI 油價",
       "tier": 4,
@@ -1542,15 +1542,15 @@
       "hidden": false,
       "unit": "$",
       "decimals": 2,
-      "value": 83.06999969482422,
-      "display": "$83.07",
+      "value": 83.1500015258789,
+      "display": "$83.15",
       "date": "2026-12-04",
       "points": 601,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -1.2900009155273438,
-      "change_display": "-1.29",
+      "change_1": -1.2099990844726562,
+      "change_display": "-1.21",
       "threshold_text": "單日 ±5% 進盤中引信",
       "freq": "每日",
       "source_label": "CL=F ／ DCOILWTICO",
@@ -1562,7 +1562,7 @@
     {
       "key": "ndx",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 74.53310696095076,
@@ -1577,14 +1577,14 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 26895.38671875,
+      "value": 26895.390625,
       "display": "26895",
       "date": "2026-12-04",
       "points": 589,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -715.603515625,
+      "change_1": -715.599609375,
       "change_display": "-716",
       "threshold_text": "",
       "freq": "每日",
@@ -1597,7 +1597,7 @@
     {
       "key": "sox",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 73.5144312393888,
@@ -1612,14 +1612,14 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 9362.482421875,
+      "value": 9362.48046875,
       "display": "9362",
       "date": "2026-12-04",
       "points": 589,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -639.8076171875,
+      "change_1": -639.8095703125,
       "change_display": "-640",
       "threshold_text": "",
       "freq": "每日",
@@ -1632,7 +1632,7 @@
     {
       "key": "n225",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 76.70753064798599,
@@ -1709,7 +1709,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 7,
+      "stale_days": 8,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 0.0,
@@ -1778,7 +1778,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 34,
+      "stale_days": 35,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1813,7 +1813,7 @@
     {
       "key": "payems_level",
       "track": null,
-      "stale_days": 34,
+      "stale_days": 35,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -2028,7 +2028,7 @@
             "var": "dxy_pct5",
             "label": "DXY 美元指數 5 日",
             "op": "<=",
-            "current": 0.8989496581002898,
+            "current": 0.8556863487828137,
             "trigger": -1.0,
             "anchor": -0.5475422666768981,
             "position": 0.0,
@@ -2526,7 +2526,7 @@
             {
               "var": "move_d20",
               "label": "MOVE 20 期",
-              "current_text": "-3.5",
+              "current_text": "-3.4",
               "rule_text": "≥ +15.0",
               "met": false
             }
@@ -2635,28 +2635,8 @@
   },
   "changes": [
     [
-      "alert",
-      "鏈 D — 縮表 → 準備金 → 水管 推進：3/5 → 4/5 節點（新觸發：準備金下降至稀缺）"
-    ],
-    [
-      "alert",
-      "TGA 財政部帳戶 燈號 正常 → 急抽（$902B → $963B）"
-    ],
-    [
-      "alert",
-      "VIX 燈號 正常 → 警示（18.42 → 21.67）"
-    ],
-    [
-      "alert",
-      "VVIX 燈號 穩定 → 留意（88.4 → 101.4）"
-    ],
-    [
-      "alert",
-      "非農就業（月增） 燈號 放緩但正成長 → 轉負（165K → -6K）"
-    ],
-    [
       "info",
-      "SOFR − IORB 燈號 偏緊 → 正常（9 bps → 3 bps）"
+      "與上次掃描相比沒有實質變化。"
     ]
   ],
   "tripwire_delta": {
@@ -2668,7 +2648,7 @@
   },
   "breadth": {
     "days": 30,
-    "then_date": "2026-11-05",
+    "then_date": "2026-11-06",
     "now": {
       "alarm": 2,
       "press": 2,
@@ -2678,8 +2658,8 @@
       "rated": 21
     },
     "then": {
-      "alarm": 2,
-      "press": 4,
+      "alarm": 1,
+      "press": 5,
       "watch": 4,
       "ok": 11,
       "lit": 10,
