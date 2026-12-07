@@ -212,7 +212,8 @@ def _gauges(snapshot):
     series = snapshot.get("_series") or {}
     for tier in sorted(by_tier):
         title = snapshot["tiers"].get(tier, {}).get("title") or "TIER %d" % tier
-        rows.append('      <tr class="tier"><td colspan="8">%s</td></tr>' % _esc(title))
+        rows.append('      <tr class="tier"><td colspan="%d">%s</td></tr>'
+                    % (_GAUGE_COLUMNS, _esc(title)))
         for indicator in by_tier[tier]:
             change = ('<span class="chg">%s</span>' % _esc(indicator["change_display"])) \
                 if indicator["change_display"] else ""
@@ -229,33 +230,35 @@ def _gauges(snapshot):
                 stale = ""
             source_text = " · ".join(t for t in (indicator["freq"],
                                                   indicator["source_label"]) if t)
+            key = indicator["key"]
+            explain = indicator.get("explain") or {}
             rows.append(
                 '      <tr id="g-%s"%s>\n'
-                '        <td class="k" title="%s">%s%s</td>\n'
+                '        <td class="k" title="%s"><button class="exb" type="button" '
+                'aria-expanded="false" aria-controls="ex-%s">%s</button>%s</td>\n'
                 '        <td class="v %s">%s%s</td>\n'
                 '        <td class="sp">%s<span class="rg">%s</span></td>\n'
-                '        <td class="bd">%s<span class="thx note-only">%s</span></td>\n'
+                '        <td class="bd">%s</td>\n'
                 '        <td class="st %s">%s%s</td>\n'
                 '        <td class="dt">%s%s</td>\n'
                 '        <td class="src">%s</td>\n'
-                '        <td class="note note-only">%s</td>\n'
-                '      </tr>' % (
-                    _esc(indicator["key"]),
+                '      </tr>\n%s' % (
+                    _esc(key),
                     ' class="ext"' if indicator["ext"] else "",
-                    # 註記藏進 title：說明欄收合時，滑過指標名稱仍看得到
-                    _esc(indicator["note"]),
-                    _esc(indicator["label"]), " ⭐" if indicator["star"] else "",
+                    # 收合時滑過名稱就看得到一句話；點開才是完整說明
+                    _esc(explain.get("what") or indicator["note"]),
+                    _esc(key), _esc(indicator["label"]),
+                    " ⭐" if indicator["star"] else "",
                     _tcls(indicator["status"]), _esc(indicator["display"]), change,
-                    _sparkline((series.get(indicator["key"]) or {}).get("values"),
+                    _sparkline((series.get(key) or {}).get("values"),
                                indicator["status"]),
                     _esc(indicator.get("range_text", "")),
                     _track_bar(indicator.get("track")),
-                    _esc(indicator["threshold_text"]),
                     _tcls(indicator["status"]), _mark(indicator["status"]),
                     _esc(indicator["status_label"]),
                     _esc(indicator["date"] or "—"), stale,
                     _esc(source_text),
-                    _esc(indicator["note"])))
+                    _explain_row(indicator)))
 
     return (
         '<section>\n'
@@ -268,13 +271,44 @@ def _gauges(snapshot):
         '<strong>慢燈</strong>（每週）＝ SOFR−IORB、準備金、TGA、失業金。</p>\n'
         '  <div class="wrap">\n'
         '  <table>\n'
-        '    <thead><tr><th>指標</th><th>最新</th><th>走勢 · 區間位置</th>'
+        '    <thead><tr><th>指標 <span class="exhint">▸ 點名稱看說明</span></th>'
+        '<th>最新</th><th>走勢 · 區間位置</th>'
         '<th>閾值帶</th><th>燈號</th>'
-        '<th>資料日</th><th>來源</th>'
-        '<th class="note-only">註記</th></tr></thead>\n'
+        '<th>資料日</th><th>來源</th></tr></thead>\n'
         '    <tbody>\n%s\n    </tbody>\n'
         '  </table>\n  </div>\n'
         '</section>' % "\n".join(rows))
+
+
+# 指標盤的欄數。說明列與層級標題列都用它橫跨整張表；增減表頭的欄位時要跟著
+# 改（測試會拿表頭的 <th> 數來對）。
+_GAUGE_COLUMNS = 7
+
+
+def _explain_row(indicator):
+    """指標列底下的說明列，預設收合，點名稱展開。
+
+    「現在」那一行把這一列的數字翻成一句話（站在哪一帶、離下一個門檻多遠、
+    在自己歷史區間的哪裡）；下面三段是給入門讀者的白話，最後是門檻原文與
+    技術註記——原本的「註記」欄併進來，表格少一欄，手機上少捲一段。
+    """
+    explain = indicator.get("explain") or {}
+    now = [indicator["display"]]
+    if indicator["status"] not in ("unknown", "info"):
+        now.append(indicator["status_label"])
+    now += [t for t in (indicator.get("distance_text"), indicator.get("range_text")) if t]
+    parts = [("現在", " · ".join(now), "now")]
+    parts += [(label, explain.get(field), "")
+              for label, field in (("這是什麼", "what"), ("為什麼要看", "why"),
+                                   ("怎麼讀", "read"))]
+    parts += [("門檻", indicator.get("threshold_text"), "mono"),
+              ("註記", indicator.get("note"), "soft")]
+    items = "".join(
+        '<dt>%s</dt><dd%s>%s</dd>' % (_esc(label), ' class="%s"' % cls if cls else "", _esc(text))
+        for label, text, cls in parts if text)
+    return ('      <tr class="ex" id="ex-%s"><td colspan="%d">'
+            '<dl class="exd">%s</dl></td></tr>' % (
+                _esc(indicator["key"]), _GAUGE_COLUMNS, items))
 
 
 _STEP_KIND = {
@@ -592,10 +626,29 @@ _SCRIPT = """
     });
   });
 
+  // 指標說明：每一列各自收合。狀態記在說明列的 class 與按鈕的
+  // aria-expanded，不靠 body 上的總開關——總開關只負責「全部打開／全部收起」，
+  // 打開之後仍可以一列一列收。
+  var exbs=document.querySelectorAll('.exb');
+  function setRow(b,open){
+    var row=document.getElementById(b.getAttribute('aria-controls'));
+    if(!row) return;
+    row.classList.toggle('open',open);
+    b.setAttribute('aria-expanded',open?'true':'false');
+    var src=b.closest('tr');
+    if(src) src.classList.toggle('xo',open);
+  }
+  exbs.forEach(function(b){
+    b.addEventListener('click',function(){
+      setRow(b,b.getAttribute('aria-expanded')!=='true');
+    });
+  });
+
   var KEY='lrc-show-notes';
   var btn=document.getElementById('toggle-notes');
   function apply(on){
     document.body.classList.toggle('show-notes',on);
+    exbs.forEach(function(b){setRow(b,on);});
     if(btn)btn.textContent=on?'隱藏說明':'顯示說明';
   }
   var saved=null;

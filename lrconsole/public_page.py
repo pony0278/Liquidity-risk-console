@@ -166,10 +166,19 @@ h1{font-family:var(--mono);font-size:clamp(20px,3vw,29px);font-weight:700;
 
 /* ---------- 壓力分布：點的位置＝指標在自己近兩年區間的百分位 ---------- */
 .paxis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;
-  color:var(--ink-faint);letter-spacing:.08em;margin:10px 0 4px;padding-left:122px}
-.prow{display:grid;grid-template-columns:114px minmax(0,1fr) 30px;gap:8px;align-items:center;
-  padding:7px 0;border-bottom:1px solid var(--rule)}
+  color:var(--ink-faint);letter-spacing:.08em;margin:10px 0 4px;padding-left:136px}
+.pex{border-bottom:1px solid var(--rule)}
+.prow{display:grid;grid-template-columns:128px minmax(0,1fr) 30px;gap:8px;align-items:center;
+  padding:7px 0}
 .prow .pl{font-size:12.5px;font-weight:600;line-height:1.3}
+/* 每一列都能點開看白話說明。三角形放在名稱前面，跟控制盤的指標盤同一個記號 */
+details.pex summary{cursor:pointer;list-style:none}
+details.pex summary::-webkit-details-marker{display:none}
+details.pex .pl::before{content:"▸ ";color:var(--ink-faint);font-size:10px}
+details.pex[open] .pl::before{content:"▾ ";color:var(--ink)}
+details.pex summary:hover .pl{color:var(--ink);text-decoration:underline dotted var(--ink-faint)}
+details.pex summary:focus-visible{outline:1px solid var(--ink-soft);outline-offset:2px}
+details.pex .xpd{margin:2px 0 12px;padding-left:12px;border-left:2px solid var(--rule-hard)}
 .prow .pl i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;
   color:var(--ink-faint);letter-spacing:.05em}
 .prail{position:relative;height:6px;background:var(--paper-2)}
@@ -244,8 +253,20 @@ section{padding-top:46px}
   line-height:1.15;margin:8px 0 0}
 .tile .delta{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:9px;
   font-weight:600;letter-spacing:-.01em}
-.tile .why{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;line-height:1.5}
 .tile .dist{font-family:var(--mono);font-size:11.5px;margin-top:9px;font-weight:600}
+/* 指標說明：預設收合。首屏已經有圖，文字讓想看的人自己點開 */
+details.xpl{margin-top:12px;border-top:1px solid var(--rule);padding-top:9px}
+details.xpl summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  color:var(--ink-soft);font-weight:600;list-style:none}
+details.xpl summary::-webkit-details-marker{display:none}
+details.xpl summary::before{content:"▸ ";color:var(--ink-faint)}
+details.xpl[open] summary::before{content:"▾ ";color:var(--ink)}
+details.xpl summary:hover{color:var(--ink)}
+.xpd{margin:10px 0 0}
+.xpd dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-faint);
+  font-weight:700;margin-top:8px}
+.xpd dt:first-child{margin-top:0}
+.xpd dd{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-soft)}
 .spark{margin-top:12px;position:relative}
 .spark svg{display:block;width:100%;height:44px;overflow:visible}
 .spark .axis{stroke:var(--rule);stroke-width:1}
@@ -345,7 +366,6 @@ _JS = r"""
                        unknown: "unknown", info: "info" };
   var SEVERITY_WORD = { 1: "正常", 2: "警示", 3: "明確壓力", 4: "警報" };
   var TILE_KEYS = __TILE_KEYS__;
-  var TILE_WHY = __TILE_WHY__;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -354,6 +374,18 @@ _JS = r"""
   }
   function cls(status) { return "t-" + (STATUS_CLASS[status] || "unknown"); }
   function el(id) { return document.getElementById(id); }
+
+  // 指標的白話說明（config/indicators.json 的 explain，跟著快照來）。
+  // 舊的快照沒有這個欄位時退回技術註記，不要留一個點開是空的框。
+  var EXPLAIN_LABEL = [["what", "這是什麼"], ["why", "為什麼要看"], ["read", "怎麼讀"]];
+  function explainList(i) {
+    var x = i.explain || {};
+    var items = EXPLAIN_LABEL.filter(function (f) { return x[f[0]]; }).map(function (f) {
+      return "<dt>" + f[1] + "</dt><dd>" + esc(x[f[0]]) + "</dd>";
+    }).join("");
+    if (!items && i.note) items = "<dt>說明</dt><dd>" + esc(i.note) + "</dd>";
+    return items ? '<dl class="xpd">' + items + "</dl>" : "";
+  }
 
   // 嚴重度：4 格方塊 + 文字。顏色只是強化，格數與標籤才是主要通道，
   // 因為警示與明確壓力在紅綠色盲下幾乎同色。
@@ -519,12 +551,17 @@ _JS = r"""
       var i = byKey[p[0]];
       if (!i || i.pct_rank == null) return "";
       var pct = Math.max(0, Math.min(100, i.pct_rank));
-      return '<div class="prow" title="' + esc(i.label) + " " + esc(i.display)
+      // 列本身是 span：<summary> 只能放片語內容，grid 版面交給 CSS
+      var row = '<span class="prow" title="' + esc(i.label) + " " + esc(i.display)
         + (i.range_text ? " · " + esc(i.range_text) : "") + '">'
         + '<span class="pl">' + esc(p[1]) + "<i>" + esc(p[2]) + "</i></span>"
         + '<span class="prail"><i class="pmid"></i><b class="' + cls(i.status)
         + '" style="left:' + pct.toFixed(0) + '%"></b></span>'
-        + '<span class="ppct">' + pct.toFixed(0) + "</span></div>";
+        + '<span class="ppct">' + pct.toFixed(0) + "</span></span>";
+      var body = explainList(i);
+      return body
+        ? '<details class="pex"><summary>' + row + "</summary>" + body + "</details>"
+        : '<div class="pex">' + row + "</div>";
     }).join("");
     el("pressure-map").innerHTML =
       '<div class="paxis"><span>← 兩年最低</span><span>兩年最高 →</span></div>' + rows;
@@ -655,6 +692,7 @@ _JS = r"""
       var stale = i.stale
         ? ' <span class="t-press" style="font-weight:700">· 已 ' + i.stale_days + ' 天未更新</span>'
         : "";
+      var explain = explainList(i);
       return '<div class="tile">'
         + '<div class="cap"><span class="name">' + esc(i.label) + "</span>"
         + '<span class="' + cls(i.status) + '">' + sevMark(i.severity, i.status)
@@ -664,7 +702,8 @@ _JS = r"""
         + dist
         + trackHtml(i)
         + '<div class="spark" data-key="' + esc(key) + '"></div>'
-        + '<p class="why">' + esc(TILE_WHY[key] || i.note || "") + "</p>"
+        + (explain ? '<details class="xpl"><summary>這是什麼？怎麼讀？</summary>'
+                     + explain + "</details>" : "")
         + '<div class="anno" style="margin-top:8px">資料日 ' + esc(i.date || "—")
         + " · " + esc(i.source_label || "") + stale + "</div>"
         + "</div>";
@@ -757,6 +796,9 @@ _JS = r"""
   var fallbackSnap = bootstrap("boot-snapshot");
   var fallbackSeries = bootstrap("boot-series") || {};
   render(fallbackSnap, fallbackSeries);
+  // 畫面上是哪一次掃描。重抓到同一次就不重畫——重畫會把讀者點開的說明
+  // 全部收回去，而且數字本來就一樣。
+  var shown = fallbackSnap && fallbackSnap.scan_time;
 
   // 動態載入：HTML 可能被瀏覽器或 CDN 快取，但 JSON 每次都帶時間戳重抓，
   // 所以開著的分頁在下一次掃描後重新整理就會看到新數字。
@@ -768,7 +810,10 @@ _JS = r"""
         .catch(function () { return fallbackSeries; }),
     ]).then(function (out) {
       if (out[0] && out[0].scan_time) {
-        render(out[0], out[1] || {});
+        if (out[0].scan_time !== shown) {
+          render(out[0], out[1] || {});
+          shown = out[0].scan_time;
+        }
         el("live-note").textContent = "已載入最新掃描";
       }
     }).catch(function () {
@@ -780,16 +825,6 @@ _JS = r"""
   setInterval(refresh, 15 * 60 * 1000);
 })();
 """
-
-_TILE_WHY = {
-    "sofr_iorb": "銀行隔夜借錢的成本減去把錢擺在央行的利息。負值＝現金充裕；一旦由負轉正並持續，才是真正的流動性危機。",
-    "hy_oas": "高收益債比公債多付的利息。歷史上所有崩盤都先在這裡出現裂縫，領先股市 1–4 週。",
-    "y30": "30 年期公債殖利率。它是所有長期資產的折現率——一動，高估值的股票最先被壓縮。",
-    "vix": "未來 30 天股市波動的定價，俗稱恐慌指數。破 30 才進入被迫去槓桿的階段。",
-    "move": "債市版的 VIX。通常領先 VIX 一到三週，是目前最被忽略的早期訊號。",
-    "usdjpy": "日圓匯率。水位高本身不是警報，但代表借日圓去買別的資產的部位堆得更大——危險的是它急升的那一天。",
-}
-
 
 def _adsense_head(site):
     """AdSense 的載入程式碼。沒設定 client 就回傳空字串——不是隱藏廣告，
@@ -889,9 +924,7 @@ p,li{font-size:14.5px;color:var(--ink-soft);line-height:1.7}
 def render_public_html(snapshot, series_payload, changes, repo_url="", site=None):
     boot_snapshot = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"))
     boot_series = json.dumps(series_payload, ensure_ascii=False, separators=(",", ":"))
-    script = (_JS
-              .replace("__TILE_KEYS__", json.dumps(TILE_KEYS))
-              .replace("__TILE_WHY__", json.dumps(_TILE_WHY, ensure_ascii=False)))
+    script = _JS.replace("__TILE_KEYS__", json.dumps(TILE_KEYS))
 
     change_rows = "".join(
         '<div class="alert"><span class="badge %s">%s</span><div><p>%s</p></div></div>'

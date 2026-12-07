@@ -141,6 +141,11 @@
       "freq": "每日",
       "source_label": "SOFR − IORB",
       "note": "負值＝現金充裕。盯「由負轉正」的翻轉，不是絕對水位。",
+      "explain": {
+        "what": "銀行以公債擔保、隔夜借錢的利率（SOFR），減去把錢存在 Fed 拿到的利息（IORB）。",
+        "why": "現金多的時候借錢便宜，SOFR 會低於 IORB；現金不夠、大家搶著借錢時，SOFR 就會高過 IORB。這是「流動性危機」最直接的定義。",
+        "read": "負值＝現金充裕；+5 bps 以上偏緊，+10 以上水管吃緊。連續 3 天為正就是第 4 階。月底、季底偶爾翻正屬正常，要看的是「翻正並持續」。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -176,6 +181,7 @@
       "freq": "每日",
       "source_label": "SOFR",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -211,6 +217,7 @@
       "freq": "每日",
       "source_label": "IORB",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -288,6 +295,11 @@
       "freq": "每日",
       "source_label": "NY Fed",
       "note": "非 FRED，抓 NY Fed desk operations API。報稅日、季底的關鍵日使用屬正常。",
+      "explain": {
+        "what": "Fed 的常備回購窗口：銀行拿公債向 Fed 借隔夜現金。這格是當天被借走的金額。",
+        "why": "在市場上借不到錢、或借錢太貴時，銀行才會來找 Fed。用量大，代表民間的資金水管不夠用，要靠 Fed 補。",
+        "read": "平常接近 0，50 億美元以下都算正常；月底、季底、繳稅日偶爾冒出來也屬正常。200 億美元以上是明確使用，單日超過 500 億美元＝暴用，直接觸發第 4 階。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "nyfed_repo"
@@ -323,6 +335,11 @@
       "freq": "每週",
       "source_label": "WTREGEN",
       "note": "看週變動，不看水位。急抽會直接扣準備金。",
+      "explain": {
+        "what": "美國財政部存在 Fed 的帳戶餘額，等於政府的支票帳戶。",
+        "why": "財政部發債、收稅時，錢從銀行體系流進這個帳戶，銀行的準備金就少一塊；政府花錢時才把錢還給市場。",
+        "read": "看每週變化，不看餘額：一週增加 500 億美元以上＝急抽，等於從市場抽走一大筆現金；緩降或持平沒有壓力。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -358,6 +375,11 @@
       "freq": "每週三",
       "source_label": "WRESBAL",
       "note": "SOFR−IORB 的成因指標。能在 SOFR 翻正前幾週看到鋪陳。",
+      "explain": {
+        "what": "銀行存在 Fed 的現金總額，是銀行彼此結算、應付提款的底層資金。",
+        "why": "準備金太少時，銀行不願把錢借出去，隔夜利率就會被推高（SOFR 翻正）。它常在 SOFR 出事前幾週就開始往下走。",
+        "read": "看下降速度，不看絕對數字：4 週內少了 2,000 億美元以上＝下降中，少 4,000 億以上＝快速流失。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -419,6 +441,11 @@
       "freq": "每日",
       "source_label": "RRPONTSYD",
       "note": "過去縮表先抽 RRP、抽完才輪到準備金。緩衝墊沒了＝縮表直接咬進準備金。",
+      "explain": {
+        "what": "Fed 的隔夜逆回購：貨幣基金把多出來的現金借給 Fed 停放的地方。",
+        "why": "這是金融體系裡「多出來的錢」。Fed 縮表時會先抽乾這裡，抽完之後才開始吃掉銀行準備金。",
+        "read": "低於 500 億美元＝緩衝墊已經沒了。之後縮表或財政部回補現金，都會直接減少準備金。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -454,6 +481,7 @@
       "freq": "每週三",
       "source_label": "WALCL",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -489,6 +517,11 @@
       "freq": "每週",
       "source_label": "WALCL−WTREGEN−RRPONTSYD",
       "note": "替代 M2 的正確口徑。M2 量的是非銀行大眾持有的錢，與 repo／準備金是兩個系統。",
+      "explain": {
+        "what": "Fed 資產負債表的規模，扣掉財政部帳戶（TGA）和逆回購（ON RRP），大致等於真正留在市場上的錢。",
+        "why": "市場上的錢變多或變少，會左右資產價格的大方向。",
+        "read": "看 4 週的方向，不看單週數字：4 週減少 1,500 億美元以上＝收縮中，減少 4,000 億以上＝快速收縮。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -566,6 +599,11 @@
       "freq": "每日",
       "source_label": "BAMLH0A0HYM2",
       "note": "特性：從緊到擴張很快，一旦動就是大幅度。FRED 自 2026/4 起僅保留近 3 年觀測值，本腳本會自行累積歷史。",
+      "explain": {
+        "what": "高收益債（垃圾債）比同天期公債多付的利息。bps 是基點，100 bps＝1%。",
+        "why": "這是市場借錢給體質較弱企業時要求的風險加價。歷史上多數崩盤，信用利差都比股市早 1–4 週開始變寬。",
+        "read": "越低＝市場越願意借錢。超過 350 是引信，超過 450 升到第 2 階（信用事件），600 以上是全面緊縮。一旦開始動，通常動得很快。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -635,6 +673,11 @@
       "freq": "每日",
       "source_label": "BAMLC0A0CM",
       "note": "AI 相關發行供給潮是今年最大的技術面變數。",
+      "explain": {
+        "what": "投資等級（信用評等較好）的公司債，比公債多付的利息。",
+        "why": "大型企業的借錢成本，包括正大舉發債蓋 AI 資料中心的科技公司。它動得慢，一動就代表問題擴散到體質好的公司。",
+        "read": "100 以下正常，100–150 擴張中，150 以上是信用事件。也看速度：20 個交易日擴大超過 10 bps，是傳導鏈 C 的第一個節點。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -712,6 +755,11 @@
       "freq": "每日",
       "source_label": "BAMLH0A3HYC",
       "note": "指數層級太鈍，catch 不到底下的分化。AI 信用事件會先在這裡亮燈。",
+      "explain": {
+        "what": "信用最差那一層（CCC 級以下）公司債多付的利息。",
+        "why": "最弱的企業最先撐不住，所以裂縫通常先出現在這裡，比整體垃圾債指數更早。",
+        "read": "1,100 以下正常，1,300 以上明確擴張，1,600 以上是信用事件。跟 HY 一起看：CCC 變寬、HY 不動，代表問題還侷限在最底層。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -781,6 +829,11 @@
       "freq": "每日",
       "source_label": "兩者相減",
       "note": "位於 2009 後區間的緊端時，代表信用循環尚未轉向。",
+      "explain": {
+        "what": "垃圾債利差減去投資等級債利差。",
+        "why": "代表市場對「好公司」和「差公司」差別待遇有多大。差距持續擴大，代表借錢給弱者越來越難，信用循環在轉向。",
+        "read": "300 以下正常，300–400 分化中，400 以上代表信用循環轉折。方向比水位重要：持續往上就是在收緊。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -790,7 +843,7 @@
       "track": {
         "lo": 82.5,
         "hi": 167.5,
-        "marker_pct": 9.329412123736214,
+        "marker_pct": 9.32941176470589,
         "segments": [
           {
             "status": "ok",
@@ -826,7 +879,7 @@
           }
         ],
         "next_edge": 100,
-        "next_distance": 9.569999694824219,
+        "next_distance": 9.569999999999993,
         "prev_edge": null,
         "prev_distance": null
       },
@@ -845,19 +898,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 90.43000030517578,
+      "value": 90.43,
       "display": "90.4",
       "date": "2026-12-04",
       "points": 583,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -2.2900009155273438,
+      "change_1": -2.2900009999999895,
       "change_display": "-2.3",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🟠 130–150 ／ 🔴 >150",
       "freq": "每日",
       "source_label": "^MOVE",
       "note": "通常領先 VIX 1–3 週。FRED 沒有此系列，走 Yahoo。Yahoo 的 ^MOVE 會正常回應但整段停更（實測停在 7/17 超過三週），過期時請改看下一格的 VXTLT——它是不同尺標的替代讀數，不是同一個數字。",
+      "explain": {
+        "what": "美國公債未來一個月預期波動的定價，等於「債市版的 VIX」。",
+        "why": "公債是全球資產的定價基準。債市一不穩，拿公債當抵押品借錢的成本就上升，槓桿部位會被追繳保證金。它通常比 VIX 早 1–3 週升溫。",
+        "read": "100 以下正常，100–130 警示，130 以上開始逼出槓桿長債部位，超過 150 是危機級（也是引信）。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -867,7 +925,7 @@
       "track": {
         "lo": 11.85,
         "hi": 27.15,
-        "marker_pct": 8.366013819875285,
+        "marker_pct": 8.366013071895432,
         "segments": [
           {
             "status": "ok",
@@ -903,16 +961,16 @@
           }
         ],
         "next_edge": 15,
-        "next_distance": 1.869999885559082,
+        "next_distance": 1.8699999999999992,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 40.78947368421053,
+      "pct_rank": 39.473684210526315,
       "span_years": 0.3258042436687201,
-      "range_text": "近 0.3 年區間第 41 百分位",
+      "range_text": "近 0.3 年區間第 39 百分位",
       "distance_text": "離 15.0 還有 1.9",
       "severity": 1,
       "label": "VXTLT（MOVE 備援）",
@@ -922,19 +980,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 13.130000114440918,
+      "value": 13.13,
       "display": "13.1",
       "date": "2026-12-04",
       "points": 76,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.5399999618530273,
+      "change_1": -0.5399999999999991,
       "change_display": "-0.5",
       "threshold_text": "🟢 <15 ／ 🟡 15–20 ／ 🟠 20–24 ／ 🔴 >24",
       "freq": "每日",
       "source_label": "^VXTLT（Cboe TLT 波動率）",
       "note": "MOVE 停更時的替代讀數。量的是 TLT（20 年期公債 ETF）的隱含波動，單位是百分比，跟 MOVE 的基點波動不同尺標，兩個數字不能直接比大小——看的是「同時間它在自己的區間裡站多高」。",
+      "explain": {
+        "what": "20 年期以上公債 ETF（TLT）選擇權的隱含波動率。",
+        "why": "MOVE 的資料來源偶爾停更，這格是替代讀數，一樣反映債市有多緊張。",
+        "read": "單位跟 MOVE 不同，兩個數字不能直接比大小，要看它在自己區間裡的位置。15 以下正常，15–20 警示，20–24 債市失序，24 以上是危機級。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -944,7 +1007,7 @@
       "track": {
         "lo": 16.5,
         "hi": 33.5,
-        "marker_pct": 30.411765154670267,
+        "marker_pct": 30.411764705882362,
         "segments": [
           {
             "status": "ok",
@@ -980,9 +1043,9 @@
           }
         ],
         "next_edge": 25,
-        "next_distance": 3.3299999237060547,
+        "next_distance": 3.3299999999999983,
         "prev_edge": 20,
-        "prev_distance": 1.6700000762939453
+        "prev_distance": 1.6700000000000017
       },
       "stale_days": 3,
       "stale_limit": 7,
@@ -999,19 +1062,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 21.670000076293945,
+      "value": 21.67,
       "display": "21.67",
       "date": "2026-12-04",
       "points": 593,
       "status": "watch",
       "status_label": "警示",
       "basis": "水位",
-      "change_1": 3.210000991821289,
+      "change_1": 3.210001000000002,
       "change_display": "+3.21",
       "threshold_text": "🟢 <20 ／ 🟡 20–25 ／ 🟠 >25 持續 ／ 🔴 >30",
       "freq": "每日",
       "source_label": "^VIX ／ VIXCLS",
       "note": "16 以下是順風區；破 30 才進入去槓桿階。",
+      "explain": {
+        "what": "標普 500 指數未來 30 天預期波動的定價，俗稱恐慌指數。",
+        "why": "波動一大，依波動率調整部位的基金就會被迫減碼，形成連鎖賣壓。",
+        "read": "16 以下很平靜，20–25 開始緊張，25–30 是壓力，超過 30 代表被迫去槓桿（第 3 階）。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1021,7 +1089,7 @@
       "track": {
         "lo": 89.5,
         "hi": 140.5,
-        "marker_pct": 23.411769492953432,
+        "marker_pct": 23.411768627450993,
         "segments": [
           {
             "status": "ok",
@@ -1057,9 +1125,9 @@
           }
         ],
         "next_edge": 110,
-        "next_distance": 8.55999755859375,
+        "next_distance": 8.559997999999993,
         "prev_edge": 100,
-        "prev_distance": 1.44000244140625
+        "prev_distance": 1.4400020000000069
       },
       "stale_days": 3,
       "stale_limit": 7,
@@ -1076,19 +1144,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 101.44000244140625,
+      "value": 101.440002,
       "display": "101.4",
       "date": "2026-12-04",
       "points": 589,
       "status": "watch",
       "status_label": "留意",
       "basis": "水位",
-      "change_1": 13.260002136230469,
+      "change_1": 13.260002,
       "change_display": "+13.3",
       "threshold_text": "🟢 <100 ／ 🟡 100–110 ／ 🟠 110–130 ／ 🔴 >130",
       "freq": "每日",
       "source_label": "^VVIX",
       "note": "尾部風險定價（對恐慌的恐慌）。VIX 低但 VVIX 高＝市場在偷買保險。",
+      "explain": {
+        "what": "VIX 自己的波動率，也就是「對恐慌的恐慌」。",
+        "why": "VIX 還低、VVIX 卻先上升，代表有人在偷偷買保險，常出現在事件之前。",
+        "read": "100 以下穩定，110 以上進入避險模式，130 以上是恐慌。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1097,8 +1170,8 @@
       "key": "y30",
       "track": {
         "lo": 4.6425,
-        "hi": 5.422999782562256,
-        "marker_pct": 94.23446348027514,
+        "hi": 5.423,
+        "marker_pct": 94.23446508648303,
         "segments": [
           {
             "status": "ok",
@@ -1106,37 +1179,37 @@
             "start_pct": 0.0,
             "width_pct": 20.000000000000004,
             "from": 4.6425,
-            "to": 4.798599956512451
+            "to": 4.7986
           },
           {
             "status": "watch",
             "label": "警示",
             "start_pct": 20.0,
             "width_pct": 25.833333333333353,
-            "from": 4.798599956512451,
-            "to": 5.000229067007701
+            "from": 4.7986,
+            "to": 5.000229166666667
           },
           {
             "status": "press",
             "label": "明確壓力",
             "start_pct": 45.83333333333333,
             "width_pct": 32.08333333333337,
-            "from": 5.000229067007701,
-            "to": 5.250639413913091
+            "from": 5.000229166666667,
+            "to": 5.250639583333333
           },
           {
             "status": "alarm",
             "label": "失控區",
             "start_pct": 77.91666666666667,
             "width_pct": 22.083333333333343,
-            "from": 5.250639413913091,
-            "to": 5.422999782562256
+            "from": 5.250639583333333,
+            "to": 5.423
           }
         ],
         "next_edge": null,
         "next_distance": null,
         "prev_edge": 5.25,
-        "prev_distance": 0.12799978256225586
+        "prev_distance": 0.1280000000000001
       },
       "stale_days": 3,
       "stale_limit": 7,
@@ -1153,19 +1226,24 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 5.377999782562256,
+      "value": 5.378,
       "display": "5.378%",
       "date": "2026-12-04",
       "points": 590,
       "status": "alarm",
       "status_label": "失控區",
       "basis": "水位",
-      "change_1": -0.04000043869018555,
+      "change_1": -0.040000000000000036,
       "change_display": "-4bps",
       "threshold_text": "🟢 <4.8 ／ 🟡 4.8–5.0 ／ 🟠 5.0–5.25 ／ 🔴 >5.25",
       "freq": "每日",
       "source_label": "^TYX ／ DGS30",
       "note": "單日 +10bps ＝ 即時 risk-off（見盤中引信）。水位重要，但黏著度更重要。",
+      "explain": {
+        "what": "美國 30 年期公債的殖利率。",
+        "why": "它是長期資產的折現率：殖利率上升，未來的獲利折回現在就變少，高估值的股票最先被壓縮。",
+        "read": "4.8% 以下順風，5% 以上壓力明確，5.25% 以上是失控區。除了水位，也看單日跳升（+10 bps 是引信）和在高檔停留多久。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1175,7 +1253,7 @@
       "track": {
         "lo": 4.325,
         "hi": 5.175,
-        "marker_pct": 81.99998070211973,
+        "marker_pct": 82.00000000000004,
         "segments": [
           {
             "status": "ok",
@@ -1213,7 +1291,7 @@
         "next_edge": null,
         "next_distance": null,
         "prev_edge": 5.0,
-        "prev_distance": 0.021999835968017578
+        "prev_distance": 0.02200000000000024
       },
       "stale_days": 3,
       "stale_limit": 7,
@@ -1230,19 +1308,24 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 5.021999835968018,
+      "value": 5.022,
       "display": "5.022%",
       "date": "2026-12-04",
       "points": 590,
       "status": "alarm",
       "status_label": "失控區",
       "basis": "水位",
-      "change_1": -0.0540003776550293,
+      "change_1": -0.05399999999999938,
       "change_display": "-5bps",
       "threshold_text": "🟢 <4.5 ／ 🟡 4.5–4.8 ／ 🟠 4.8–5.0 ／ 🔴 >5.0",
       "freq": "每日",
       "source_label": "^TNX ／ DGS10",
       "note": "房貸基準利率。與 30Y 的關係決定壓力是「升息預期」還是「期限溢價」。",
+      "explain": {
+        "what": "美國 10 年期公債殖利率，也是房貸利率的基準。",
+        "why": "它和 30 年期、2 年期的相對走勢，能分辨壓力是來自「預期升息」還是「期限溢價」。",
+        "read": "4.5% 以下正常，4.8% 以上明確壓力，5% 以上是失控區。單日 +10 bps 一樣是引信。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1278,6 +1361,11 @@
       "freq": "每日",
       "source_label": "^FVX ／ DGS2",
       "note": "2Y 跌而 30Y 噴 ＝ 期限溢價；兩者同漲 ＝ 升息預期。",
+      "explain": {
+        "what": "美國 2 年期公債殖利率，最能反映市場對 Fed 未來一兩年利率的預期。",
+        "why": "拿它跟長天期利率比，就能看出長端上升是因為預期升息，還是投資人要求更多補償。",
+        "read": "這格不設門檻，只拿來對照：2 年期跟 30 年期一起漲＝市場在定價升息；2 年期跌、30 年期漲＝期限溢價在擴大。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1287,7 +1375,7 @@
       "track": {
         "lo": 49.5,
         "hi": 100.5,
-        "marker_pct": 12.35298455930218,
+        "marker_pct": 12.352941176470555,
         "segments": [
           {
             "status": "ok",
@@ -1315,14 +1403,14 @@
           }
         ],
         "next_edge": 60,
-        "next_distance": 4.199977874755888,
+        "next_distance": 4.200000000000017,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 22.81303602058319,
+      "pct_rank": 22.641509433962266,
       "span_years": 2.3408624229979464,
       "range_text": "近 2.3 年區間第 23 百分位",
       "distance_text": "離 60 bps 還有 4 bps",
@@ -1334,19 +1422,24 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 55.80002212524411,
+      "value": 55.79999999999998,
       "display": "56 bps",
       "date": "2026-12-03",
       "points": 583,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.6999969482421875,
+      "change_1": -0.6999999999999673,
       "change_display": "-1bps",
       "threshold_text": "短端跌＋長端噴＝熊市陡化",
       "freq": "每日",
       "source_label": "DGS30 − DGS2",
       "note": "只看 10Y 水位會錯過重點——是曲線形狀在告訴你壓力來自哪裡。",
+      "explain": {
+        "what": "30 年期減 2 年期公債殖利率的差距，也就是殖利率曲線的陡峭程度。",
+        "why": "曲線的形狀說明壓力從哪裡來，比只看一個利率水位更準。",
+        "read": "60 bps 以下正常，90 以上明顯陡化。短端跌、長端漲（熊市陡化）＝長期資金在撤、期限溢價上升，對股市估值最不利。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -1416,6 +1509,11 @@
       "freq": "每日",
       "source_label": "THREEFYTP10（Kim-Wright）",
       "note": "NY Fed ACM 只有 xls，這裡改用 FRED 的 Kim-Wright 模型（THREEFYTP10），口徑不同但方向一致。慢變數，不會像 VIX 隔天回落。",
+      "explain": {
+        "what": "投資人持有長天期公債、承擔未來不確定性所額外要求的補償。",
+        "why": "它上升時，就算 Fed 沒有升息，長期利率也會往上走。通常跟財政赤字、公債供給和通膨的不確定性有關。",
+        "read": "0.5% 以下正常，1% 以上是明確壓力。它變化很慢，重要的是趨勢有沒有持續往上，不是單日漲跌。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1438,19 +1536,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 160.9290008544922,
+      "value": 160.929001,
       "display": "160.93",
       "date": "2026-12-07",
       "points": 629,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -0.0059967041015625,
+      "change_1": -0.005997000000007802,
       "change_display": "-0.01",
       "threshold_text": "水位不設閾值；警報看速度（單日 −2% ＝ carry unwind）",
       "freq": "每日",
       "source_label": "USDJPY=X",
       "note": "水位高本身不是警報，但代表引信更長更滿。危險在速度的兩個極端。",
+      "explain": {
+        "what": "1 美元可以換多少日圓。",
+        "why": "很多人借利率很低的日圓，去買其他報酬較高的資產（日圓套利交易）。日圓急升時，這些部位會被迫一起平倉。",
+        "read": "數字高本身不是警報，只代表這類部位堆得更多。危險在速度：單日跌 2%（日圓急升）是引信，也直接觸發第 3 階。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1473,19 +1576,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 105.01100158691406,
+      "value": 105.011002,
       "display": "105.01",
       "date": "2026-12-07",
       "points": 602,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.11100006103515625,
+      "change_1": 0.1110000000000042,
       "change_display": "+0.11",
       "threshold_text": "與 30Y 同向＝正常；反向＝質變",
       "freq": "每日",
       "source_label": "DX-Y.NYB",
       "note": "若變成殖利率升＋美元跌，即升級為主權信譽問題（見升級觸發器）。",
+      "explain": {
+        "what": "美元對一籃子主要貨幣的強弱。",
+        "why": "跟美債殖利率的方向一起看，可以分辨「正常的緊縮」和「市場在拋售美國資產」。",
+        "read": "殖利率漲、美元也漲＝正常緊縮；殖利率漲、美元反而跌＝資金在撤離美國資產。5 天內 30 年期升 15 bps 且美元跌 1%，就是第 5 階（主權信譽）。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1495,7 +1603,7 @@
       "track": {
         "lo": 79.75,
         "hi": 105.25,
-        "marker_pct": 17.607834759880514,
+        "marker_pct": 17.607835294117645,
         "segments": [
           {
             "status": "ok",
@@ -1523,7 +1631,7 @@
           }
         ],
         "next_edge": 85,
-        "next_distance": 0.7600021362304688,
+        "next_distance": 0.7600020000000001,
         "prev_edge": null,
         "prev_distance": null
       },
@@ -1542,19 +1650,24 @@
       "hidden": false,
       "unit": "$",
       "decimals": 2,
-      "value": 84.23999786376953,
+      "value": 84.239998,
       "display": "$84.24",
       "date": "2026-12-07",
       "points": 602,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": 1.089996337890625,
+      "change_1": 1.0899959999999993,
       "change_display": "+1.09",
       "threshold_text": "單日 ±5% 進盤中引信",
       "freq": "每日",
       "source_label": "CL=F ／ DCOILWTICO",
       "note": "幾乎是所有地緣風險的總開關。",
+      "explain": {
+        "what": "美國原油的價格（美元／桶）。",
+        "why": "幾乎所有地緣風險都會反映在油價上。油價也直接推高通膨，影響 Fed 能不能降息。",
+        "read": "85 美元以下正常，100 以上形成通膨壓力。也看速度：單日漲跌超過 5%，代表有地緣事件在發酵。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1584,12 +1697,13 @@
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -715.599609375,
+      "change_1": -715.5996090000008,
       "change_display": "-716",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^NDX",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1612,19 +1726,20 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 9362.48046875,
+      "value": 9362.480469,
       "display": "9362",
       "date": "2026-12-04",
       "points": 589,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -639.8095703125,
+      "change_1": -639.8095699999994,
       "change_display": "-640",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^SOX",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1647,7 +1762,7 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 59918.48046875,
+      "value": 59918.480469,
       "display": "59918",
       "date": "2026-12-07",
       "points": 572,
@@ -1660,6 +1775,7 @@
       "freq": "每日",
       "source_label": "^N225",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1737,6 +1853,11 @@
       "freq": "每週四",
       "source_label": "IC4WSA",
       "note": "反方向意外（數據突然轉壞）常是最未被定價的風險。",
+      "explain": {
+        "what": "每週新申請失業救濟的人數，取 4 週平均。",
+        "why": "這是最快反映裁員的數據，比每月的就業報告早。",
+        "read": "23 萬人以下穩定，23–25 萬轉弱，25 萬以上明確走弱（連續 3 週更要注意），28 萬人以上是衰退訊號。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1806,6 +1927,11 @@
       "freq": "每月",
       "source_label": "PAYEMS 月差",
       "note": "在「怕升息」的 regime 下，偏軟＝鴿派利多；崩至趨零則翻為衰退恐慌。",
+      "explain": {
+        "what": "每個月新增的非農業就業人數。",
+        "why": "Fed 判斷經濟冷熱最重要的依據之一。",
+        "read": "7.5 萬以上算正常成長，以下趨近停滯。在市場擔心升息的時期，數字偏弱反而被當成好消息；跌到 0 附近或轉負，就會變成衰退恐慌。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -1841,6 +1967,7 @@
       "freq": "每月",
       "source_label": "PAYEMS",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1945,9 +2072,9 @@
             "var": "vix",
             "label": "VIX",
             "op": ">",
-            "current": 21.670000076293945,
+            "current": 21.67,
             "trigger": 30.0,
-            "anchor": 17.280000686645508,
+            "anchor": 17.280001,
             "position": 0.345,
             "current_text": "21.67",
             "trigger_text": "30.00"
@@ -1956,9 +2083,9 @@
             "var": "usdjpy_pct1",
             "label": "USD/JPY 單日",
             "op": "<=",
-            "current": -0.0037261653416220675,
+            "current": -0.0037263491934891313,
             "trigger": -2.0,
-            "anchor": -0.27817456035504895,
+            "anchor": -0.27817459257829524,
             "position": 0.0,
             "current_text": "-0.0%",
             "trigger_text": "-2.0%"
@@ -2017,9 +2144,9 @@
             "var": "y30_d5",
             "label": "30Y 殖利率 5 日",
             "op": ">=",
-            "current": 0.05299997329711914,
+            "current": 0.052999999999999936,
             "trigger": 0.15,
-            "anchor": 0.059999942779541016,
+            "anchor": 0.06000000000000005,
             "position": 0.0,
             "current_text": "+5 bps",
             "trigger_text": "+15 bps"
@@ -2028,9 +2155,9 @@
             "var": "dxy_pct5",
             "label": "DXY 美元指數 5 日",
             "op": "<=",
-            "current": 0.5948866758276994,
+            "current": 0.5948874470244947,
             "trigger": -1.0,
-            "anchor": -0.5475422666768981,
+            "anchor": -0.5475422840497124,
             "position": 0.0,
             "current_text": "+0.6%",
             "trigger_text": "-1.0%"

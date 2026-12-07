@@ -265,6 +265,8 @@ def main(argv=None):
     inherited_changes = None
     inherited_delta = None
     inherited_onset = None
+    inherited_fetch = {}
+    inherited_failures = []
     if args.rebuild:
         args.no_fetch = True
         if previous and previous.get("scan_time"):
@@ -283,6 +285,14 @@ def main(argv=None):
             # （1006 → 1006）」，數字根本沒動，動的是我改的門檻）。
             inherited_changes = ([tuple(c) for c in previous.get("changes", [])]
                                  or [("info", "頁面重建，變更清單待下次掃描更新。")])
+            # 抓取結果也是那次掃描的事實。重畫根本沒有抓，不沿用的話每一格都會
+            # 變回「抓取成功」——而發佈頁面的那一步每次都會重畫，於是線上的頁面
+            # 從來看不到 STALE 標記與頁尾的抓取失敗清單。
+            inherited_fetch = {
+                i["key"]: {"ok": i["fetch_ok"], "detail": i.get("fetch_detail", ""),
+                           "provider": i.get("fetch_provider")}
+                for i in previous.get("indicators", []) if "fetch_ok" in i}
+            inherited_failures = [n for n in previous.get("data_notes", []) if "抓取失敗" in n]
 
     log("== 流動性與尾部風險掃描 %s ==" % scan_time)
 
@@ -339,6 +349,9 @@ def main(argv=None):
     log("\n[3/5] 合併歷史並計算衍生序列")
     series_map, notes = resolve_series(indicator_cfg, fetched, history,
                                        record_failures=not args.no_fetch)
+    # 這次重算得出的（例如衍生序列的成分不足）優先，其餘沿用掃描當時的結果
+    notes = dict(inherited_fetch, **notes)
+    data_notes += [n for n in inherited_failures if n not in data_notes]
     log("  可用序列 %d 個" % len(series_map))
     history_mod.save_history(history_path, series_map, keep=args.history_days)
     log("  已寫回 %s" % history_path)

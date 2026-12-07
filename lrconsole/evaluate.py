@@ -273,8 +273,6 @@ def _assess_indicator(indicator, series_map, metrics, notes):
             _fmt(track["prev_edge"], decimals, unit),
             _fmt(abs(track["prev_distance"]), decimals, unit))
 
-    # 在自己的歷史區間裡站在哪個位置。你原始文件手寫的「仍在十年區間第 16
-    # 百分位」就是這個——沒有它，284bps 到底算緊還是鬆只能靠記憶。
     # 在自己的歷史區間裡站在哪個位置。原始文件手寫的「仍在十年區間第 16
     # 百分位」就是這個——沒有它，284bps 到底算緊還是鬆只能靠記憶。
     pct_rank = None
@@ -336,6 +334,10 @@ def _assess_indicator(indicator, series_map, metrics, notes):
         "freq": indicator.get("freq", ""),
         "source_label": indicator.get("source_label", ""),
         "note": indicator.get("note", ""),
+        # 白話說明（這是什麼／為什麼要看／怎麼讀）。跟著快照走而不是在頁面裡
+        # 另外寫一份：公開版每 15 分鐘重抓 latest.json 重畫，說明要跟數字同源。
+        "explain": {k: v for k, v in (indicator.get("explain") or {}).items()
+                    if k in ("what", "why", "read") and v},
         "fetch_ok": note.get("ok", True),
         "fetch_detail": note.get("detail", ""),
         "fetch_provider": note.get("provider"),

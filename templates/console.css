@@ -353,6 +353,12 @@ td.dt{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);white-spac
 .plesson{font-size:12.5px;color:var(--ink-soft);margin:12px 0 0;line-height:1.55;
   padding-left:10px;border-left:2px solid var(--rule)}
 @media(max-width:700px){
+  /* 寬螢幕是「標題一列、數值一列」的四欄；窄螢幕放不下四欄時，固定在
+     第 1／2 列的項目會長出隱形的第 3、4 欄，把整頁撐出橫向捲軸。
+     改成一組一列：左邊標題、右邊數值 */
+  .pmeta{grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+  .pmeta dt,.pmeta dd{grid-row:auto}
+  .pmeta dt{padding-top:2px}
   .pstep{grid-template-columns:1fr auto;gap:2px 10px}
   .pstep .pk{grid-column:2;grid-row:1;text-align:right}
   .pstep .pl{grid-column:1/-1}
@@ -403,9 +409,40 @@ body.show-notes .note-only{display:revert!important}
 }
 .toback:hover,.toback:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
 td.bd{width:170px}
-td.bd .thx{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);
-  margin-top:6px;line-height:1.5}
-body.show-notes td.bd .thx{display:block!important}
+
+/* ---------- 指標說明：點名稱展開，一列一列收合 ---------- */
+.exb{
+  all:unset;cursor:pointer;font-weight:600;color:var(--ink);
+  border-bottom:1px dotted var(--rule-hard);
+}
+.exb::before{content:"▸";display:inline-block;width:1.1em;color:var(--ink-faint);font-size:10px}
+.exb[aria-expanded="true"]::before{content:"▾";color:var(--ink)}
+.exb:hover{border-bottom-color:var(--ink-soft)}
+.exb:focus-visible{outline:1px solid var(--ink-soft);outline-offset:3px}
+.exhint{letter-spacing:.04em;color:var(--ink-faint);font-weight:400;margin-left:6px}
+tr.ex{display:none}
+tr.ex.open{display:table-row}
+tr.xo td{border-bottom-color:transparent;background:var(--node-bg)}
+tr.ex td{padding:0 12px 16px;background:var(--node-bg)}
+tbody tr.ex:hover td{background:var(--node-bg)}
+/* 表格在手機上是橫向捲動的（min-width 980px）。說明要能不捲就讀完：
+   寬度壓在視窗內，並且黏在捲動區的左緣——捲到右邊再打開也看得到 */
+.exd{
+  position:sticky;left:12px;margin:0;
+  max-width:min(760px,calc(100vw - 64px));
+  display:grid;grid-template-columns:92px minmax(0,1fr);gap:7px 14px;
+  border-left:2px solid var(--rule-hard);padding:12px 0 2px 14px;
+}
+.exd dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-faint);
+  font-weight:700;padding-top:3px;white-space:nowrap}
+.exd dd{margin:0;font-size:13px;line-height:1.65;color:var(--ink);white-space:normal}
+.exd dd.now{font-family:var(--mono);font-size:12px;font-weight:600}
+.exd dd.mono{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.exd dd.soft{font-size:12px;color:var(--ink-soft)}
+@media (max-width:560px){
+  .exd{grid-template-columns:1fr;gap:2px}
+  .exd dd{margin-bottom:8px}
+}
 
 /* ---------- 預警層 ---------- */
 .ew-head{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.04em;

@@ -464,7 +464,24 @@ class PublicPageTests(unittest.TestCase):
 
     def test_no_unresolved_placeholders(self):
         self.assertNotIn("__TILE_KEYS__", self.html)
-        self.assertNotIn("__TILE_WHY__", self.html)
+
+    def test_tiles_and_pressure_rows_expand_into_explanations(self):
+        """說明收在 <details> 裡（預設收合），內容從快照的 explain 來，
+        不是頁面裡另一份會跟設定檔走鐘的文字。"""
+        self.assertIn('<details class="xpl">', self.html)
+        self.assertIn('<details class="pex">', self.html)
+        self.assertIn("explainList(i)", self.html)
+        self.assertNotIn("<details class=\"xpl\" open", self.html)
+        # 畫面上的文字是 JS 從內嵌快照組出來的，所以快照裡要有這三段
+        by_key = {i["key"]: i for i in self.snapshot["indicators"]}
+        from lrconsole.public_page import TILE_KEYS
+        for key in TILE_KEYS:
+            explain = by_key[key]["explain"]
+            self.assertEqual(sorted(explain), ["read", "what", "why"], key)
+
+    def test_refresh_does_not_collapse_open_explanations(self):
+        """每 15 分鐘重抓一次；同一次掃描就不重畫，否則讀到一半的說明會被收回去。"""
+        self.assertIn("out[0].scan_time !== shown", self.html)
 
     def test_hero_charts_replace_prose(self):
         """首屏是兩張圖：升級階梯量表 + 壓力分布；文字判讀收進摺疊。"""
@@ -543,13 +560,107 @@ class ConsoleDensityTests(unittest.TestCase):
 
     def test_notes_are_hidden_not_deleted(self):
         self.assertIn('class="note note-only"', self.html)
-        # 抽一句具體的註記文字驗證它還在 DOM 裡
+        # 抽一句具體的註記文字驗證它還在 DOM 裡（現在收在 SRF 的說明列）
         self.assertIn("報稅日", self.html, "註記內容被刪掉了，應該只是收合")
         self.assertIn("note-only{display:none", self.html.replace(" ", ""))
 
     def test_note_also_available_as_tooltip(self):
-        """說明收合時，滑過指標名稱仍要看得到註記。"""
+        """說明收合時，滑過指標名稱仍要看得到一句話。"""
         self.assertRegex(self.html, r'<td class="k" title="[^"]+">')
+
+
+class ExplainTests(unittest.TestCase):
+    """每個指標都有可收合的白話說明：這是什麼／為什麼要看／怎麼讀。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        _, cls.snapshot, cls.out_dir = run_scan(cls.tmp, CALM)
+        with open(os.path.join(cls.out_dir, "console.html"), encoding="utf-8") as handle:
+            cls.html = handle.read()
+        with open(os.path.join(BASE_DIR, "config", "indicators.json"), encoding="utf-8") as handle:
+            cls.config = json.load(handle)["indicators"]
+        cls.visible = [i for i in cls.snapshot["indicators"] if not i["hidden"]]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_every_visible_indicator_has_all_three_parts(self):
+        for indicator in self.config:
+            if indicator.get("hidden"):
+                continue
+            explain = indicator.get("explain") or {}
+            for part in ("what", "why", "read"):
+                self.assertTrue((explain.get(part) or "").strip(),
+                                "%s 缺 explain.%s" % (indicator["key"], part))
+
+    def test_explain_reaches_the_snapshot(self):
+        for indicator in self.visible:
+            self.assertEqual(sorted(indicator["explain"]), ["read", "what", "why"],
+                             indicator["key"])
+
+    def test_numbers_in_read_match_the_bands(self):
+        """說明裡寫的門檻要跟真正在判燈號的門檻一致。改了 bands 忘了改說明，
+        讀者會照著錯的數字判讀——這比沒有說明更糟。"""
+        import re
+
+        def numbers(text):
+            return {round(float(n.replace(",", "")), 6)
+                    for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
+
+        # 說明用中文的單位寫：$50B 寫成「500 億美元」，230K 寫成「23 萬」
+        to_text = {"$B": lambda v: v * 10, "K": lambda v: v / 10}
+        for indicator in self.config:
+            if indicator.get("hidden") or not indicator.get("bands"):
+                continue
+            read = indicator["explain"]["read"]
+            convert = to_text.get(indicator.get("unit"), lambda v: v)
+            edges = {round(convert(b["max"]), 6) for b in indicator["bands"] if "max" in b}
+            missing = {e for e in edges if e not in numbers(read)}
+            self.assertEqual(missing, set(), "%s 的說明沒有提到門檻 %s：%s"
+                             % (indicator["key"], sorted(missing), read))
+
+    def test_console_has_a_toggle_and_a_collapsed_row_per_indicator(self):
+        for indicator in self.visible:
+            key = indicator["key"]
+            self.assertIn('aria-controls="ex-%s"' % key, self.html)
+            self.assertIn('<tr class="ex" id="ex-%s">' % key, self.html,
+                          "%s 的說明列要預設收合（沒有 open）" % key)
+        self.assertEqual(self.html.count('class="exb"'), len(self.visible))
+        css = self.html.replace(" ", "")
+        self.assertIn("tr.ex{display:none}", css)
+        self.assertIn("tr.ex.open{display:table-row}", css)
+
+    def test_console_row_content(self):
+        row_start = self.html.index('<tr class="ex" id="ex-hy_oas">')
+        row = self.html[row_start:self.html.index("</tr>", row_start)]
+        by_key = {i["key"]: i for i in self.visible}
+        hy = by_key["hy_oas"]
+        for label in ("現在", "這是什麼", "為什麼要看", "怎麼讀", "門檻", "註記"):
+            self.assertIn("<dt>%s</dt>" % label, row)
+        self.assertIn(hy["display"], row)
+        self.assertIn(hy["distance_text"], row)
+
+    def test_explain_rows_span_the_whole_table(self):
+        """說明列與層級標題列的 colspan 要等於欄數，少一欄右邊會缺一塊格線。"""
+        import re
+        head = self.html[self.html.index("<th>指標"):self.html.index("</tr></thead>",
+                                                                   self.html.index("<th>指標"))]
+        columns = head.count("<th")
+        spans = set(re.findall(r'<tr class="(?:ex|tier)"[^>]*><td colspan="(\d+)"', self.html))
+        self.assertEqual(spans, {str(columns)})
+
+    def test_global_toggle_also_opens_every_row(self):
+        """「顯示說明」要真的把每一列都打開；打開之後仍能一列一列收。"""
+        self.assertIn("exbs.forEach(function(b){setRow(b,on);});", self.html)
+        self.assertIn("aria-expanded", self.html)
+
+    def test_console_is_well_formed(self):
+        validator = _Validator()
+        validator.feed(self.html)
+        self.assertEqual(validator.errors, [])
+        self.assertEqual(validator.stack, [])
 
 
 class AdSenseTests(unittest.TestCase):
@@ -615,6 +726,42 @@ class RebuildTests(unittest.TestCase):
                 rebuilt = json.load(handle)
             self.assertEqual(rebuilt["scan_time"], second["scan_time"])
             self.assertEqual(rebuilt["changes"], second["changes"])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_rebuild_keeps_fetch_failures(self):
+        """發佈頁面那一步每次都會重畫。重畫沒有抓資料，若把抓取結果重設成
+        「成功」，線上的頁面就永遠看不到哪一格抓失敗了。"""
+        tmp = tempfile.mkdtemp()
+        try:
+            _, snap, out_dir = run_scan(tmp, CALM)
+            path = os.path.join(out_dir, "latest.json")
+            for indicator in snap["indicators"]:
+                if indicator["key"] == "move":
+                    indicator.update(fetch_ok=False, fetch_detail="HTTP 429",
+                                     fetch_provider="yahoo")
+                if indicator["key"] == "hy_oas":
+                    indicator.update(fetch_ok=True, fetch_detail="1200 點",
+                                     fetch_provider="fred")
+            snap["data_notes"] = ["MOVE 抓取失敗：HTTP 429"]
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(snap, handle, ensure_ascii=False)
+
+            scan.main([
+                "--config-dir", os.path.join(BASE_DIR, "config"),
+                "--data-dir", os.path.join(tmp, "data"),
+                "--out-dir", out_dir,
+                "--rebuild", "--notify", "never", "--quiet",
+            ])
+            with open(path, encoding="utf-8") as handle:
+                rebuilt = json.load(handle)
+            by_key = {i["key"]: i for i in rebuilt["indicators"]}
+            self.assertFalse(by_key["move"]["fetch_ok"])
+            self.assertEqual(by_key["move"]["fetch_detail"], "HTTP 429")
+            self.assertEqual(by_key["hy_oas"]["fetch_provider"], "fred")
+            self.assertEqual(rebuilt["data_notes"].count("MOVE 抓取失敗：HTTP 429"), 1)
+            with open(os.path.join(out_dir, "console.html"), encoding="utf-8") as handle:
+                self.assertIn("HTTP 429", handle.read())
         finally:
             shutil.rmtree(tmp)
 
