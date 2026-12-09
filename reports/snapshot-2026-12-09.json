@@ -1,16 +1,16 @@
 {
-  "scan_time": "2026-10-07T01:11:29+0000",
-  "data_as_of": "2026-10-07",
-  "level": 1,
+  "scan_time": "2026-12-09T06:22:34+0000",
+  "data_as_of": "2026-12-09",
+  "level": 4,
   "overall_status": "alarm",
   "verdict": {
-    "level": 1,
-    "headline": "沒有流動性危機。壓力集中在利率／匯率，性質是重定價。",
+    "level": 4,
+    "headline": "資金水管出現緊張。這是真正的流動性事件，不是重定價。",
     "paragraphs": [
-      "資金水管仍寬鬆——SOFR 在 IORB 之下 1 bps，隔夜擔保融資成本沒有緊張跡象。這是判斷「不是流動性事件」最乾淨的證據。",
-      "長端在 5.641%（單日 -2bps），曲線續陡（2s30s 82 bps，單日 +2bps）。看曲線形狀而非單一水位：短端跌而長端噴是期限溢價，兩者同漲才是升息預期。",
-      "信用與波動率：HY OAS 312 bps（寬鬆）、VIX 15.01、MOVE 105.2。信用是所有崩盤的領先指標，波動率是事件驅動——兩者同時轉向才代表事件在擴散。",
-      "本次沒有任何升級觸發器或盤中引信成立。"
+      "SOFR 已站上 IORB 1 bps（連續 12 日為正）。這是水管層的直接訊號，優先度高於其他所有指標。",
+      "長端在 5.367%（單日 +0bps），曲線走平（2s30s 58 bps，單日 -1bps）。看曲線形狀而非單一水位：短端跌而長端噴是期限溢價，兩者同漲才是升息預期。",
+      "信用與波動率：HY OAS 363 bps（轉折觀察）、VIX 21.83、MOVE 93.5。信用是所有崩盤的領先指標，波動率是事件驅動——兩者同時轉向才代表事件在擴散。",
+      "本次觸發的升級／盤中引信：「HY OAS > 350bps」、「SOFR − IORB 由負轉正並持續 3 日」。任一成立即應重新評估。"
     ]
   },
   "tiers": {
@@ -19,21 +19,21 @@
       "short": "資金水管",
       "title": "TIER 1 — 資金水管 · 慢變數 · 落後但定義危機",
       "status": "watch",
-      "label": "緩衝已失",
-      "readout": "ON RRP $0B",
+      "label": "急抽",
+      "readout": "TGA 財政部帳戶 $963B",
       "severity": 2,
-      "driver_key": "rrp",
-      "driver_label": "ON RRP",
+      "driver_key": "tga",
+      "driver_label": "TGA 財政部帳戶",
       "plain": "銀行之間借錢順不順。這裡出事才叫「流動性危機」，但它反應最慢——真的亮燈時，事情已經很大了。"
     },
     "2": {
       "n": 2,
       "short": "信用",
       "title": "TIER 2 — 信用 · 中期領先 1–4 週 · 所有崩盤的領先指標",
-      "status": "watch",
-      "label": "底層分化",
-      "readout": "CCC OAS 1211 bps",
-      "severity": 2,
+      "status": "press",
+      "label": "明確擴張",
+      "readout": "CCC OAS 1364 bps",
+      "severity": 3,
       "driver_key": "ccc_oas",
       "driver_label": "CCC OAS",
       "plain": "企業借錢要多付多少利息。歷史上所有崩盤都先在這裡出現裂縫，領先股市 1–4 週。"
@@ -44,10 +44,10 @@
       "title": "TIER 3 — 波動率 · 事件驅動 · 可於數小時內動作",
       "status": "watch",
       "label": "警示",
-      "readout": "MOVE 105.2",
+      "readout": "VIX 21.83",
       "severity": 2,
-      "driver_key": "move",
-      "driver_label": "MOVE",
+      "driver_key": "vix",
+      "driver_label": "VIX",
       "plain": "市場對「會不會出事」的定價。可以在幾小時內從平靜變恐慌，是最快的一層。"
     },
     "4": {
@@ -56,7 +56,7 @@
       "title": "TIER 4 — 利率／匯率 · 市場流動性",
       "status": "alarm",
       "label": "失控區",
-      "readout": "30Y 殖利率 5.641%",
+      "readout": "30Y 殖利率 5.367%",
       "severity": 4,
       "driver_key": "y30",
       "driver_label": "30Y 殖利率",
@@ -66,10 +66,10 @@
       "n": 5,
       "short": "勞動",
       "title": "TIER 5 — 勞動／景氣 · 緩慢但確認",
-      "status": "watch",
-      "label": "趨近停滯",
-      "readout": "非農就業（月增） 29K",
-      "severity": 2,
+      "status": "press",
+      "label": "轉負",
+      "readout": "非農就業（月增） -6K",
+      "severity": 3,
       "driver_key": "payrolls",
       "driver_label": "非農就業（月增）",
       "plain": "就業與景氣。變化最慢，但它是「經濟真的在轉弱嗎」的最終確認。"
@@ -79,47 +79,47 @@
     {
       "key": "sofr_iorb",
       "track": {
-        "lo": -1.4999999999999787,
+        "lo": 0.5000000000000231,
         "hi": 11.75,
-        "marker_pct": 3.7735849056603836,
+        "marker_pct": 4.4444444444444535,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 49.16666666666661,
-            "from": -1.4999999999999787,
-            "to": 5.014583333333344
+            "width_pct": 39.99999999999999,
+            "from": 0.5000000000000231,
+            "to": 5.000000000000014
           },
           {
             "status": "watch",
             "label": "偏緊",
-            "start_pct": 49.166666666666664,
-            "width_pct": 37.50000000000001,
-            "from": 5.014583333333344,
-            "to": 9.983333333333336
+            "start_pct": 40.0,
+            "width_pct": 44.5833333333333,
+            "from": 5.000000000000014,
+            "to": 10.015625000000004
           },
           {
             "status": "alarm",
             "label": "水管吃緊",
-            "start_pct": 86.66666666666667,
-            "width_pct": 13.333333333333329,
-            "from": 9.983333333333336,
+            "start_pct": 84.58333333333333,
+            "width_pct": 15.416666666666659,
+            "from": 10.015625000000004,
             "to": 11.75
           }
         ],
         "next_edge": 5,
-        "next_distance": 5.999999999999979,
+        "next_distance": 3.999999999999977,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 67.11864406779661,
-      "span_years": 2.3682409308692676,
-      "range_text": "近 2.4 年區間第 67 百分位",
-      "distance_text": "離 5 bps 還有 6 bps",
+      "pct_rank": 78.63924050632912,
+      "span_years": 2.54072553045859,
+      "range_text": "近 2.5 年區間第 79 百分位",
+      "distance_text": "離 5 bps 還有 4 bps",
       "severity": 1,
       "label": "SOFR − IORB",
       "tier": 1,
@@ -128,19 +128,24 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": -0.9999999999999787,
-      "display": "-1 bps",
-      "date": "2026-10-05",
-      "points": 590,
+      "value": 1.000000000000023,
+      "display": "1 bps",
+      "date": "2026-12-07",
+      "points": 632,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": 1.000000000000023,
-      "change_display": "+1bps",
+      "change_1": 0.0,
+      "change_display": "+0bps",
       "threshold_text": "🟢 <+5 ／ 🟡 +5~+10 持續 ／ 🔴 >+10 連 3 日",
       "freq": "每日",
       "source_label": "SOFR − IORB",
       "note": "負值＝現金充裕。盯「由負轉正」的翻轉，不是絕對水位。",
+      "explain": {
+        "what": "銀行以公債擔保、隔夜借錢的利率（SOFR），減去把錢存在 Fed 拿到的利息（IORB）。",
+        "why": "現金多的時候借錢便宜，SOFR 會低於 IORB；現金不夠、大家搶著借錢時，SOFR 就會高過 IORB。這是「流動性危機」最直接的定義。",
+        "read": "負值＝現金充裕；+5 bps 以上偏緊，+10 以上水管吃緊。連續 3 天為正就是第 4 階。月底、季底偶爾翻正屬正常，要看的是「翻正並持續」。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -151,9 +156,9 @@
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 33.89830508474576,
-      "span_years": 2.3682409308692676,
-      "range_text": "近 2.4 年區間第 34 百分位",
+      "pct_rank": 35.28481012658228,
+      "span_years": 2.54072553045859,
+      "range_text": "近 2.5 年區間第 35 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "SOFR",
@@ -163,19 +168,20 @@
       "hidden": true,
       "unit": "%",
       "decimals": 2,
-      "value": 3.89,
-      "display": "3.89%",
-      "date": "2026-10-05",
-      "points": 590,
+      "value": 3.91,
+      "display": "3.91%",
+      "date": "2026-12-07",
+      "points": 632,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.010000000000000231,
-      "change_display": "+1bps",
+      "change_1": 0.0,
+      "change_display": "+0bps",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "SOFR",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -186,9 +192,9 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 32.25806451612903,
-      "span_years": 2.3737166324435317,
-      "range_text": "近 2.4 年區間第 32 百分位",
+      "pct_rank": 30.075187969924812,
+      "span_years": 2.546201232032854,
+      "range_text": "近 2.5 年區間第 30 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "IORB",
@@ -200,8 +206,8 @@
       "decimals": 2,
       "value": 3.9,
       "display": "3.90%",
-      "date": "2026-10-07",
-      "points": 868,
+      "date": "2026-12-09",
+      "points": 931,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
@@ -211,6 +217,7 @@
       "freq": "每日",
       "source_label": "IORB",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -220,7 +227,7 @@
       "track": {
         "lo": -10.749999999999998,
         "hi": 65.75,
-        "marker_pct": 14.052287581699344,
+        "marker_pct": 14.190849673202614,
         "segments": [
           {
             "status": "ok",
@@ -256,17 +263,17 @@
           }
         ],
         "next_edge": 5,
-        "next_distance": 5.0,
+        "next_distance": 4.894,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": null,
-      "span_years": null,
-      "range_text": "",
-      "distance_text": "離 $5.0B 還有 $5.0B",
+      "pct_rank": 91.17647058823529,
+      "span_years": 0.3860369609856263,
+      "range_text": "近 0.4 年區間第 91 百分位",
+      "distance_text": "離 $5.0B 還有 $4.9B",
       "severity": 1,
       "label": "SRF 使用量",
       "tier": 1,
@@ -275,19 +282,24 @@
       "hidden": false,
       "unit": "$B",
       "decimals": 1,
-      "value": 0.0,
-      "display": "$0.0B",
-      "date": "2026-10-06",
-      "points": 57,
+      "value": 0.106,
+      "display": "$0.1B",
+      "date": "2026-12-08",
+      "points": 102,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.002,
-      "change_display": "-0.0",
+      "change_1": 0.098,
+      "change_display": "+0.1",
       "threshold_text": "🟢 <$5B 偶發 ／ 🟡 >$20B 連續 ／ 🔴 >$50B 或連 5 日",
       "freq": "每日",
       "source_label": "NY Fed",
       "note": "非 FRED，抓 NY Fed desk operations API。報稅日、季底的關鍵日使用屬正常。",
+      "explain": {
+        "what": "Fed 的常備回購窗口：銀行拿公債向 Fed 借隔夜現金。這格是當天被借走的金額。",
+        "why": "在市場上借不到錢、或借錢太貴時，銀行才會來找 Fed。用量大，代表民間的資金水管不夠用，要靠 Fed 補。",
+        "read": "平常接近 0，50 億美元以下都算正常；月底、季底、繳稅日偶爾冒出來也屬正常。200 億美元以上是明確使用，單日超過 500 億美元＝暴用，直接觸發第 4 階。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "nyfed_repo"
@@ -298,11 +310,11 @@
       "stale_days": 7,
       "stale_limit": 14,
       "stale": false,
-      "pct_rank": 91.869918699187,
-      "span_years": 2.3381245722108144,
-      "range_text": "近 2.3 年區間第 92 百分位",
+      "pct_rank": 94.6969696969697,
+      "span_years": 2.510609171800137,
+      "range_text": "近 2.5 年區間第 95 百分位",
       "distance_text": "",
-      "severity": 1,
+      "severity": 2,
       "label": "TGA 財政部帳戶",
       "tier": 1,
       "ext": false,
@@ -310,19 +322,24 @@
       "hidden": false,
       "unit": "$B",
       "decimals": 0,
-      "value": 948.674,
-      "display": "$949B",
-      "date": "2026-09-30",
-      "points": 123,
-      "status": "ok",
-      "status_label": "正常",
+      "value": 962.7,
+      "display": "$963B",
+      "date": "2026-12-02",
+      "points": 132,
+      "status": "watch",
+      "status_label": "急抽",
       "basis": "1 期變動",
-      "change_1": -28.410000000000082,
-      "change_display": "-28",
+      "change_1": 60.662000000000035,
+      "change_display": "+61",
       "threshold_text": "🟢 緩降／持平 ／ 🟡 +$50B/週 ／ 🔴 搭配其他惡化",
       "freq": "每週",
       "source_label": "WTREGEN",
       "note": "看週變動，不看水位。急抽會直接扣準備金。",
+      "explain": {
+        "what": "美國財政部存在 Fed 的帳戶餘額，等於政府的支票帳戶。",
+        "why": "財政部發債、收稅時，錢從銀行體系流進這個帳戶，銀行的準備金就少一塊；政府花錢時才把錢還給市場。",
+        "read": "看每週變化，不看餘額：一週增加 500 億美元以上＝急抽，等於從市場抽走一大筆現金；緩降或持平沒有壓力。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -333,9 +350,9 @@
       "stale_days": 7,
       "stale_limit": 14,
       "stale": false,
-      "pct_rank": 14.634146341463413,
-      "span_years": 2.3381245722108144,
-      "range_text": "近 2.3 年區間第 15 百分位",
+      "pct_rank": 7.575757575757576,
+      "span_years": 2.510609171800137,
+      "range_text": "近 2.5 年區間第 8 百分位",
       "distance_text": "",
       "severity": 1,
       "label": "準備金餘額",
@@ -345,19 +362,24 @@
       "hidden": false,
       "unit": "$B",
       "decimals": 0,
-      "value": 2948.09,
-      "display": "$2948B",
-      "date": "2026-09-30",
-      "points": 123,
+      "value": 2905.422,
+      "display": "$2905B",
+      "date": "2026-12-02",
+      "points": 132,
       "status": "ok",
       "status_label": "充裕",
       "basis": "4 期變動",
-      "change_1": 17.896999999999935,
-      "change_display": "+18",
+      "change_1": -58.24499999999989,
+      "change_display": "-58",
       "threshold_text": "觀察下降斜率，非絕對水位",
       "freq": "每週三",
       "source_label": "WRESBAL",
       "note": "SOFR−IORB 的成因指標。能在 SOFR 翻正前幾週看到鋪陳。",
+      "explain": {
+        "what": "銀行存在 Fed 的現金總額，是銀行彼此結算、應付提款的底層資金。",
+        "why": "準備金太少時，銀行不願把錢借出去，隔夜利率就會被推高（SOFR 翻正）。它常在 SOFR 出事前幾週就開始往下走。",
+        "read": "看下降速度，不看絕對數字：4 週內少了 2,000 億美元以上＝下降中，少 4,000 億以上＝快速流失。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -365,38 +387,38 @@
     {
       "key": "rrp",
       "track": {
-        "lo": -4.586,
+        "lo": -4.519,
         "hi": 67.5,
-        "marker_pct": 6.936159587159782,
+        "marker_pct": 6.942612366181146,
         "segments": [
           {
             "status": "watch",
             "label": "緩衝已失",
             "start_pct": 0.0,
             "width_pct": 75.83333333333333,
-            "from": -4.586,
-            "to": 50.07921666666667
+            "from": -4.519,
+            "to": 50.09540833333334
           },
           {
             "status": "ok",
             "label": "仍有緩衝",
             "start_pct": 75.83333333333333,
             "width_pct": 24.166666666666682,
-            "from": 50.07921666666667,
+            "from": 50.09540833333334,
             "to": 67.5
           }
         ],
         "next_edge": 50,
-        "next_distance": 49.586,
+        "next_distance": 49.519,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 6.091370558375635,
-      "span_years": 2.3709787816563996,
-      "range_text": "近 2.4 年區間第 6 百分位",
+      "pct_rank": 12.322274881516588,
+      "span_years": 2.543463381245722,
+      "range_text": "近 2.5 年區間第 12 百分位",
       "distance_text": "離 $50B 還有 $50B",
       "severity": 2,
       "label": "ON RRP",
@@ -406,19 +428,24 @@
       "hidden": false,
       "unit": "$B",
       "decimals": 0,
-      "value": 0.414,
+      "value": 0.481,
       "display": "$0B",
-      "date": "2026-10-06",
-      "points": 591,
+      "date": "2026-12-08",
+      "points": 633,
       "status": "watch",
       "status_label": "緩衝已失",
       "basis": "水位",
-      "change_1": -0.5900000000000001,
-      "change_display": "-1",
+      "change_1": -0.20500000000000007,
+      "change_display": "-0",
       "threshold_text": "歸零＝縮表緩衝墊消失",
       "freq": "每日",
       "source_label": "RRPONTSYD",
       "note": "過去縮表先抽 RRP、抽完才輪到準備金。緩衝墊沒了＝縮表直接咬進準備金。",
+      "explain": {
+        "what": "Fed 的隔夜逆回購：貨幣基金把多出來的現金借給 Fed 停放的地方。",
+        "why": "這是金融體系裡「多出來的錢」。Fed 縮表時會先抽乾這裡，抽完之後才開始吃掉銀行準備金。",
+        "read": "低於 500 億美元＝緩衝墊已經沒了。之後縮表或財政部回補現金，都會直接減少準備金。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -429,9 +456,9 @@
       "stale_days": 7,
       "stale_limit": 14,
       "stale": false,
-      "pct_rank": 59.34959349593496,
-      "span_years": 2.3381245722108144,
-      "range_text": "近 2.3 年區間第 59 百分位",
+      "pct_rank": 53.03030303030303,
+      "span_years": 2.510609171800137,
+      "range_text": "近 2.5 年區間第 53 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "Fed 總資產",
@@ -441,19 +468,20 @@
       "hidden": true,
       "unit": "$B",
       "decimals": 0,
-      "value": 6743.031,
-      "display": "$6743B",
-      "date": "2026-09-30",
-      "points": 123,
+      "value": 6737.773,
+      "display": "$6738B",
+      "date": "2026-12-02",
+      "points": 132,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -4.6729999999997744,
-      "change_display": "-5",
+      "change_1": 5.729000000000269,
+      "change_display": "+6",
       "threshold_text": "",
       "freq": "每週三",
       "source_label": "WALCL",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -464,9 +492,9 @@
       "stale_days": 7,
       "stale_limit": 14,
       "stale": false,
-      "pct_rank": 23.333333333333332,
-      "span_years": 2.3381245722108144,
-      "range_text": "近 2.3 年區間第 23 百分位",
+      "pct_rank": 18.75,
+      "span_years": 2.510609171800137,
+      "range_text": "近 2.5 年區間第 19 百分位",
       "distance_text": "",
       "severity": 1,
       "label": "淨流動性",
@@ -476,19 +504,24 @@
       "hidden": false,
       "unit": "$B",
       "decimals": 0,
-      "value": 5782.818,
-      "display": "$5783B",
-      "date": "2026-09-30",
-      "points": 120,
+      "value": 5774.197,
+      "display": "$5774B",
+      "date": "2026-12-02",
+      "points": 128,
       "status": "ok",
       "status_label": "持平／擴張",
       "basis": "4 期變動",
-      "change_1": 12.65900000000056,
-      "change_display": "+13",
+      "change_1": -55.508999999999105,
+      "change_display": "-56",
       "threshold_text": "趨勢指標，觀察 4 週方向",
       "freq": "每週",
       "source_label": "WALCL−WTREGEN−RRPONTSYD",
       "note": "替代 M2 的正確口徑。M2 量的是非銀行大眾持有的錢，與 repo／準備金是兩個系統。",
+      "explain": {
+        "what": "Fed 資產負債表的規模，扣掉財政部帳戶（TGA）和逆回購（ON RRP），大致等於真正留在市場上的錢。",
+        "why": "市場上的錢變多或變少，會左右資產價格的大方向。",
+        "read": "看 4 週的方向，不看單週數字：4 週減少 1,500 億美元以上＝收縮中，減少 4,000 億以上＝快速收縮。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -498,7 +531,7 @@
       "track": {
         "lo": 262.5,
         "hi": 687.5,
-        "marker_pct": 11.647058823529411,
+        "marker_pct": 23.647058823529413,
         "segments": [
           {
             "status": "ok",
@@ -533,19 +566,19 @@
             "to": 687.5
           }
         ],
-        "next_edge": 350,
-        "next_distance": 38.0,
-        "prev_edge": null,
-        "prev_distance": null
+        "next_edge": 450,
+        "next_distance": 87.0,
+        "prev_edge": 350,
+        "prev_distance": 13.0
       },
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 70.09646302250803,
-      "span_years": 2.3682409308692676,
-      "range_text": "近 2.4 年區間第 70 百分位",
-      "distance_text": "離 350 bps 還有 38 bps",
-      "severity": 1,
+      "pct_rank": 95.2023988005997,
+      "span_years": 2.54072553045859,
+      "range_text": "近 2.5 年區間第 95 百分位",
+      "distance_text": "離 450 bps 還有 87 bps",
+      "severity": 2,
       "label": "HY OAS",
       "tier": 2,
       "ext": false,
@@ -553,19 +586,24 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 312.0,
-      "display": "312 bps",
-      "date": "2026-10-05",
-      "points": 622,
-      "status": "ok",
-      "status_label": "寬鬆",
+      "value": 363.0,
+      "display": "363 bps",
+      "date": "2026-12-07",
+      "points": 667,
+      "status": "watch",
+      "status_label": "轉折觀察",
       "basis": "水位",
-      "change_1": 2.0,
-      "change_display": "+2bps",
+      "change_1": 8.0,
+      "change_display": "+8bps",
       "threshold_text": "🟢 <350 ／ 🟡 350–450 ／ 🟠 450–600（減倉）／ 🔴 >600",
       "freq": "每日",
       "source_label": "BAMLH0A0HYM2",
       "note": "特性：從緊到擴張很快，一旦動就是大幅度。FRED 自 2026/4 起僅保留近 3 年觀測值，本腳本會自行累積歷史。",
+      "explain": {
+        "what": "高收益債（垃圾債）比同天期公債多付的利息。bps 是基點，100 bps＝1%。",
+        "why": "這是市場借錢給體質較弱企業時要求的風險加價。歷史上多數崩盤，信用利差都比股市早 1–4 週開始變寬。",
+        "read": "越低＝市場越願意借錢。超過 350 是引信，超過 450 升到第 2 階（信用事件），600 以上是全面緊縮。一旦開始動，通常動得很快。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -573,47 +611,47 @@
     {
       "key": "ig_oas",
       "track": {
-        "lo": 79.0,
+        "lo": 82.5,
         "hi": 167.5,
-        "marker_pct": 5.649717514124294,
+        "marker_pct": 15.88235294117647,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 23.750000000000014,
-            "from": 79.0,
-            "to": 100.01875
+            "width_pct": 20.41666666666667,
+            "from": 82.5,
+            "to": 99.85416666666667
           },
           {
             "status": "watch",
             "label": "擴張中",
-            "start_pct": 23.75,
-            "width_pct": 56.666666666666565,
-            "from": 100.01875,
-            "to": 150.16875
+            "start_pct": 20.416666666666668,
+            "width_pct": 59.16666666666655,
+            "from": 99.85416666666667,
+            "to": 150.14583333333331
           },
           {
             "status": "alarm",
             "label": "信用事件",
-            "start_pct": 80.41666666666667,
-            "width_pct": 19.583333333333336,
-            "from": 150.16875,
+            "start_pct": 79.58333333333333,
+            "width_pct": 20.41666666666667,
+            "from": 150.14583333333331,
             "to": 167.5
           }
         ],
         "next_edge": 100,
-        "next_distance": 16.0,
+        "next_distance": 4.0,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 58.77616747181964,
-      "span_years": 2.3682409308692676,
-      "range_text": "近 2.4 年區間第 59 百分位",
-      "distance_text": "離 100 bps 還有 16 bps",
+      "pct_rank": 86.93693693693693,
+      "span_years": 2.54072553045859,
+      "range_text": "近 2.5 年區間第 87 百分位",
+      "distance_text": "離 100 bps 還有 4 bps",
       "severity": 1,
       "label": "IG OAS",
       "tier": 2,
@@ -622,19 +660,24 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 84.0,
-      "display": "84 bps",
-      "date": "2026-10-05",
-      "points": 621,
+      "value": 96.0,
+      "display": "96 bps",
+      "date": "2026-12-07",
+      "points": 666,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -1.0,
-      "change_display": "-1bps",
+      "change_1": 2.0,
+      "change_display": "+2bps",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🔴 >150",
       "freq": "每日",
       "source_label": "BAMLC0A0CM",
       "note": "AI 相關發行供給潮是今年最大的技術面變數。",
+      "explain": {
+        "what": "投資等級（信用評等較好）的公司債，比公債多付的利息。",
+        "why": "大型企業的借錢成本，包括正大舉發債蓋 AI 資料中心的科技公司。它動得慢，一動就代表問題擴散到體質好的公司。",
+        "read": "100 以下正常，100–150 擴張中，150 以上是信用事件。也看速度：20 個交易日擴大超過 10 bps，是傳導鏈 C 的第一個節點。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -644,7 +687,7 @@
       "track": {
         "lo": 925.0,
         "hi": 1775.0,
-        "marker_pct": 33.64705882352941,
+        "marker_pct": 51.64705882352941,
         "segments": [
           {
             "status": "ok",
@@ -679,19 +722,19 @@
             "to": 1775.0
           }
         ],
-        "next_edge": 1300,
-        "next_distance": 89.0,
-        "prev_edge": 1100,
-        "prev_distance": 111.0
+        "next_edge": 1600,
+        "next_distance": 236.0,
+        "prev_edge": 1300,
+        "prev_distance": 64.0
       },
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 99.67845659163987,
-      "span_years": 2.3682409308692676,
-      "range_text": "近 2.4 年區間第 100 百分位",
-      "distance_text": "離 1300 bps 還有 89 bps",
-      "severity": 2,
+      "pct_rank": 98.80059970014993,
+      "span_years": 2.54072553045859,
+      "range_text": "近 2.5 年區間第 99 百分位",
+      "distance_text": "離 1600 bps 還有 236 bps",
+      "severity": 3,
       "label": "CCC OAS",
       "tier": 2,
       "ext": true,
@@ -699,19 +742,24 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 1211.0,
-      "display": "1211 bps",
-      "date": "2026-10-05",
-      "points": 622,
-      "status": "watch",
-      "status_label": "底層分化",
+      "value": 1364.0,
+      "display": "1364 bps",
+      "date": "2026-12-07",
+      "points": 667,
+      "status": "press",
+      "status_label": "明確擴張",
       "basis": "水位",
-      "change_1": 9.0,
-      "change_display": "+9bps",
+      "change_1": 6.0,
+      "change_display": "+6bps",
       "threshold_text": "🟢 <1100 ／ 🟡 1100–1300 ／ 🟠 1300–1600 ／ 🔴 >1600",
       "freq": "每日",
       "source_label": "BAMLH0A3HYC",
       "note": "指數層級太鈍，catch 不到底下的分化。AI 信用事件會先在這裡亮燈。",
+      "explain": {
+        "what": "信用最差那一層（CCC 級以下）公司債多付的利息。",
+        "why": "最弱的企業最先撐不住，所以裂縫通常先出現在這裡，比整體垃圾債指數更早。",
+        "read": "1,100 以下正常，1,300 以上明確擴張，1,600 以上是信用事件。跟 HY 一起看：CCC 變寬、HY 不動，代表問題還侷限在最底層。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -719,47 +767,47 @@
     {
       "key": "hy_ig",
       "track": {
-        "lo": 218.0,
+        "lo": 257.0,
         "hi": 435.0,
-        "marker_pct": 4.6082949308755765,
+        "marker_pct": 5.617977528089887,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 37.91666666666667,
-            "from": 218.0,
-            "to": 300.2791666666667
+            "width_pct": 24.166666666666682,
+            "from": 257.0,
+            "to": 300.01666666666665
           },
           {
             "status": "watch",
             "label": "分化中",
-            "start_pct": 37.916666666666664,
-            "width_pct": 45.83333333333329,
-            "from": 300.2791666666667,
-            "to": 399.7375
+            "start_pct": 24.166666666666668,
+            "width_pct": 56.2499999999999,
+            "from": 300.01666666666665,
+            "to": 400.14166666666665
           },
           {
             "status": "press",
             "label": "循環轉折",
-            "start_pct": 83.75,
-            "width_pct": 16.249999999999993,
-            "from": 399.7375,
+            "start_pct": 80.41666666666667,
+            "width_pct": 19.583333333333336,
+            "from": 400.14166666666665,
             "to": 435.0
           }
         ],
         "next_edge": 300,
-        "next_distance": 72.0,
+        "next_distance": 33.0,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 78.26086956521739,
-      "span_years": 2.3682409308692676,
-      "range_text": "近 2.4 年區間第 78 百分位",
-      "distance_text": "離 300 bps 還有 72 bps",
+      "pct_rank": 96.09609609609609,
+      "span_years": 2.54072553045859,
+      "range_text": "近 2.5 年區間第 96 百分位",
+      "distance_text": "離 300 bps 還有 33 bps",
       "severity": 1,
       "label": "HY − IG 差",
       "tier": 2,
@@ -768,19 +816,24 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 228.0,
-      "display": "228 bps",
-      "date": "2026-10-05",
-      "points": 621,
+      "value": 267.0,
+      "display": "267 bps",
+      "date": "2026-12-07",
+      "points": 666,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": 3.0,
-      "change_display": "+3bps",
+      "change_1": 6.0,
+      "change_display": "+6bps",
       "threshold_text": "持續擴張＝信用循環轉折",
       "freq": "每日",
       "source_label": "兩者相減",
       "note": "位於 2009 後區間的緊端時，代表信用循環尚未轉向。",
+      "explain": {
+        "what": "垃圾債利差減去投資等級債利差。",
+        "why": "代表市場對「好公司」和「差公司」差別待遇有多大。差距持續擴大，代表借錢給弱者越來越難，信用循環在轉向。",
+        "read": "300 以下正常，300–400 分化中，400 以上代表信用循環轉折。方向比水位重要：持續往上就是在收緊。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -790,7 +843,7 @@
       "track": {
         "lo": 82.5,
         "hi": 167.5,
-        "marker_pct": 26.706121108111212,
+        "marker_pct": 12.952943689682906,
         "segments": [
           {
             "status": "ok",
@@ -825,19 +878,19 @@
             "to": 167.5
           }
         ],
-        "next_edge": 130,
-        "next_distance": 24.79979705810547,
-        "prev_edge": 100,
-        "prev_distance": 5.200202941894531
+        "next_edge": 100,
+        "next_distance": 6.489997863769531,
+        "prev_edge": null,
+        "prev_distance": null
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 84.16206261510129,
-      "span_years": 2.1793292265571527,
-      "range_text": "近 2.2 年區間第 84 百分位",
-      "distance_text": "離 130.0 還有 24.8",
-      "severity": 2,
+      "pct_rank": 62.22222222222222,
+      "span_years": 2.351813826146475,
+      "range_text": "近 2.4 年區間第 62 百分位",
+      "distance_text": "離 100.0 還有 6.5",
+      "severity": 1,
       "label": "MOVE",
       "tier": 3,
       "ext": false,
@@ -845,19 +898,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 105.20020294189453,
-      "display": "105.2",
-      "date": "2026-10-06",
-      "points": 543,
-      "status": "watch",
-      "status_label": "警示",
+      "value": 93.51000213623047,
+      "display": "93.5",
+      "date": "2026-12-08",
+      "points": 585,
+      "status": "ok",
+      "status_label": "正常",
       "basis": "水位",
-      "change_1": -8.399795532226562,
-      "change_display": "-8.4",
+      "change_1": -0.7399978637695312,
+      "change_display": "-0.7",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🟠 130–150 ／ 🔴 >150",
       "freq": "每日",
       "source_label": "^MOVE",
       "note": "通常領先 VIX 1–3 週。FRED 沒有此系列，走 Yahoo。Yahoo 的 ^MOVE 會正常回應但整段停更（實測停在 7/17 超過三週），過期時請改看下一格的 VXTLT——它是不同尺標的替代讀數，不是同一個數字。",
+      "explain": {
+        "what": "美國公債未來一個月預期波動的定價，等於「債市版的 VIX」。",
+        "why": "公債是全球資產的定價基準。債市一不穩，拿公債當抵押品借錢的成本就上升，槓桿部位會被追繳保證金。它通常比 VIX 早 1–3 週升溫。",
+        "read": "100 以下正常，100–130 警示，130 以上開始逼出槓桿長債部位，超過 150 是危機級（也是引信）。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -865,56 +923,56 @@
     {
       "key": "vxtlt",
       "track": {
-        "lo": 11.85,
+        "lo": 11.69000015258789,
         "hi": 27.15,
-        "marker_pct": 27.647058324876177,
+        "marker_pct": 5.821474831066404,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 20.41666666666667,
-            "from": 11.85,
-            "to": 14.973749999999999
+            "width_pct": 21.250000000000007,
+            "from": 11.69000015258789,
+            "to": 14.975250120162963
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 20.416666666666668,
-            "width_pct": 32.9166666666667,
-            "from": 14.973749999999999,
-            "to": 20.009999999999998
+            "start_pct": 21.25,
+            "width_pct": 32.500000000000036,
+            "from": 14.975250120162963,
+            "to": 19.9997500705719
           },
           {
             "status": "press",
             "label": "債市失序",
-            "start_pct": 53.333333333333336,
-            "width_pct": 26.25000000000002,
-            "from": 20.009999999999998,
-            "to": 24.026249999999997
+            "start_pct": 53.75,
+            "width_pct": 25.833333333333353,
+            "from": 19.9997500705719,
+            "to": 23.993583364486692
           },
           {
             "status": "alarm",
             "label": "危機級",
             "start_pct": 79.58333333333333,
             "width_pct": 20.41666666666667,
-            "from": 24.026249999999997,
+            "from": 23.993583364486692,
             "to": 27.15
           }
         ],
-        "next_edge": 20,
-        "next_distance": 3.9200000762939453,
-        "prev_edge": 15,
-        "prev_distance": 1.0799999237060547
+        "next_edge": 15,
+        "next_distance": 2.4099998474121094,
+        "prev_edge": null,
+        "prev_distance": null
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": null,
-      "span_years": null,
-      "range_text": "",
-      "distance_text": "離 20.0 還有 3.9",
-      "severity": 2,
+      "pct_rank": 28.74251497005988,
+      "span_years": 1.995893223819302,
+      "range_text": "近 2.0 年區間第 29 百分位",
+      "distance_text": "離 15.0 還有 2.4",
+      "severity": 1,
       "label": "VXTLT（MOVE 備援）",
       "tier": 3,
       "ext": true,
@@ -922,19 +980,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 16.079999923706055,
-      "display": "16.1",
-      "date": "2026-10-06",
-      "points": 42,
-      "status": "watch",
-      "status_label": "警示",
+      "value": 12.59000015258789,
+      "display": "12.6",
+      "date": "2026-12-08",
+      "points": 501,
+      "status": "ok",
+      "status_label": "正常",
       "basis": "水位",
-      "change_1": -1.2600000762939452,
-      "change_display": "-1.3",
+      "change_1": -0.7100000381469727,
+      "change_display": "-0.7",
       "threshold_text": "🟢 <15 ／ 🟡 15–20 ／ 🟠 20–24 ／ 🔴 >24",
       "freq": "每日",
       "source_label": "^VXTLT（Cboe TLT 波動率）",
       "note": "MOVE 停更時的替代讀數。量的是 TLT（20 年期公債 ETF）的隱含波動，單位是百分比，跟 MOVE 的基點波動不同尺標，兩個數字不能直接比大小——看的是「同時間它在自己的區間裡站多高」。",
+      "explain": {
+        "what": "20 年期以上公債 ETF（TLT）選擇權的隱含波動率。",
+        "why": "MOVE 的資料來源偶爾停更，這格是替代讀數，一樣反映債市有多緊張。",
+        "read": "單位跟 MOVE 不同，兩個數字不能直接比大小，要看它在自己區間裡的位置。15 以下正常，15–20 警示，20–24 債市失序，24 以上是危機級。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -942,56 +1005,56 @@
     {
       "key": "vix",
       "track": {
-        "lo": 14.010000228881836,
+        "lo": 16.5,
         "hi": 33.5,
-        "marker_pct": 5.130836386575436,
+        "marker_pct": 31.352940727682675,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 30.833333333333368,
-            "from": 14.010000228881836,
-            "to": 20.019416824976602
+            "width_pct": 20.41666666666667,
+            "from": 16.5,
+            "to": 19.97083333333333
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 30.833333333333336,
-            "width_pct": 25.416666666666686,
-            "from": 20.019416824976602,
-            "to": 24.973125100135803
+            "start_pct": 20.416666666666668,
+            "width_pct": 29.583333333333364,
+            "from": 19.97083333333333,
+            "to": 25.0
           },
           {
             "status": "press",
             "label": "壓力",
-            "start_pct": 56.25,
-            "width_pct": 25.833333333333353,
-            "from": 24.973125100135803,
-            "to": 30.008041707674664
+            "start_pct": 50.0,
+            "width_pct": 29.583333333333364,
+            "from": 25.0,
+            "to": 30.029166666666665
           },
           {
             "status": "alarm",
             "label": "恐慌",
-            "start_pct": 82.08333333333333,
-            "width_pct": 17.916666666666664,
-            "from": 30.008041707674664,
+            "start_pct": 79.58333333333333,
+            "width_pct": 20.41666666666667,
+            "from": 30.029166666666665,
             "to": 33.5
           }
         ],
-        "next_edge": 20,
-        "next_distance": 4.989999771118164,
-        "prev_edge": null,
-        "prev_distance": null
+        "next_edge": 25,
+        "next_distance": 3.1700000762939453,
+        "prev_edge": 20,
+        "prev_distance": 1.8299999237060547
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 12.0,
-      "span_years": 2.1820670773442847,
-      "range_text": "近 2.2 年區間第 12 百分位",
-      "distance_text": "離 20.00 還有 4.99",
-      "severity": 1,
+      "pct_rank": 84.03361344537815,
+      "span_years": 2.3545516769336072,
+      "range_text": "近 2.4 年區間第 84 百分位",
+      "distance_text": "離 25.00 還有 3.17",
+      "severity": 2,
       "label": "VIX",
       "tier": 3,
       "ext": false,
@@ -999,19 +1062,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 15.010000228881836,
-      "display": "15.01",
-      "date": "2026-10-06",
-      "points": 550,
-      "status": "ok",
-      "status_label": "正常",
+      "value": 21.829999923706055,
+      "display": "21.83",
+      "date": "2026-12-08",
+      "points": 595,
+      "status": "watch",
+      "status_label": "警示",
       "basis": "水位",
-      "change_1": -0.5100002288818359,
-      "change_display": "-0.51",
+      "change_1": -1.4300003051757812,
+      "change_display": "-1.43",
       "threshold_text": "🟢 <20 ／ 🟡 20–25 ／ 🟠 >25 持續 ／ 🔴 >30",
       "freq": "每日",
       "source_label": "^VIX ／ VIXCLS",
       "note": "16 以下是順風區；破 30 才進入去槓桿階。",
+      "explain": {
+        "what": "標普 500 指數未來 30 天預期波動的定價，俗稱恐慌指數。",
+        "why": "波動一大，依波動率調整部位的基金就會被迫減碼，形成連鎖賣壓。",
+        "read": "16 以下很平靜，20–25 開始緊張，25–30 是壓力，超過 30 代表被迫去槓桿（第 3 階）。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1019,56 +1087,56 @@
     {
       "key": "vvix",
       "track": {
-        "lo": 79.58999633789062,
+        "lo": 89.5,
         "hi": 140.5,
-        "marker_pct": 4.925299326268513,
+        "marker_pct": 22.11764466528799,
         "segments": [
           {
             "status": "ok",
             "label": "穩定",
             "start_pct": 0.0,
-            "width_pct": 33.333333333333364,
-            "from": 79.58999633789062,
-            "to": 99.89333089192708
+            "width_pct": 20.41666666666667,
+            "from": 89.5,
+            "to": 99.9125
           },
           {
             "status": "watch",
             "label": "留意",
-            "start_pct": 33.33333333333333,
-            "width_pct": 16.66666666666666,
-            "from": 99.89333089192708,
-            "to": 110.04499816894531
+            "start_pct": 20.416666666666668,
+            "width_pct": 19.583333333333336,
+            "from": 99.9125,
+            "to": 109.9
           },
           {
             "status": "press",
             "label": "risk-off",
-            "start_pct": 50.0,
-            "width_pct": 32.9166666666667,
-            "from": 110.04499816894531,
-            "to": 130.09454104105632
+            "start_pct": 40.0,
+            "width_pct": 39.58333333333333,
+            "from": 109.9,
+            "to": 130.0875
           },
           {
             "status": "alarm",
             "label": "恐慌",
-            "start_pct": 82.91666666666667,
-            "width_pct": 17.08333333333333,
-            "from": 130.09454104105632,
+            "start_pct": 79.58333333333333,
+            "width_pct": 20.41666666666667,
+            "from": 130.0875,
             "to": 140.5
           }
         ],
-        "next_edge": 100,
-        "next_distance": 17.410003662109375,
-        "prev_edge": null,
-        "prev_distance": null
+        "next_edge": 110,
+        "next_distance": 9.220001220703125,
+        "prev_edge": 100,
+        "prev_distance": 0.779998779296875
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 0.3656307129798903,
-      "span_years": 2.1793292265571527,
-      "range_text": "近 2.2 年區間第 0 百分位",
-      "distance_text": "離 100.0 還有 17.4",
-      "severity": 1,
+      "pct_rank": 58.544839255499156,
+      "span_years": 2.351813826146475,
+      "range_text": "近 2.4 年區間第 59 百分位",
+      "distance_text": "離 110.0 還有 9.2",
+      "severity": 2,
       "label": "VVIX",
       "tier": 3,
       "ext": false,
@@ -1076,19 +1144,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 82.58999633789062,
-      "display": "82.6",
-      "date": "2026-10-06",
-      "points": 547,
-      "status": "ok",
-      "status_label": "穩定",
+      "value": 100.77999877929688,
+      "display": "100.8",
+      "date": "2026-12-08",
+      "points": 591,
+      "status": "watch",
+      "status_label": "留意",
       "basis": "水位",
-      "change_1": -2.8700027465820312,
-      "change_display": "-2.9",
+      "change_1": -4.790000915527344,
+      "change_display": "-4.8",
       "threshold_text": "🟢 <100 ／ 🟡 100–110 ／ 🟠 110–130 ／ 🔴 >130",
       "freq": "每日",
       "source_label": "^VVIX",
       "note": "尾部風險定價（對恐慌的恐慌）。VIX 低但 VVIX 高＝市場在偷買保險。",
+      "explain": {
+        "what": "VIX 自己的波動率，也就是「對恐慌的恐慌」。",
+        "why": "VIX 還低、VVIX 卻先上升，代表有人在偷偷買保險，常出現在事件之前。",
+        "read": "100 以下穩定，110 以上進入避險模式，130 以上是恐慌。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1097,54 +1170,54 @@
       "key": "y30",
       "track": {
         "lo": 4.6425,
-        "hi": 5.685999794006348,
-        "marker_pct": 95.68758899058047,
+        "hi": 5.412000102996826,
+        "marker_pct": 94.15204756636848,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 14.999999999999993,
+            "width_pct": 20.41666666666667,
             "from": 4.6425,
-            "to": 4.7990249691009526
+            "to": 4.799606271028519
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 15.0,
-            "width_pct": 19.166666666666668,
-            "from": 4.7990249691009526,
-            "to": 4.999029096285502
+            "start_pct": 20.416666666666668,
+            "width_pct": 26.25000000000002,
+            "from": 4.799606271028519,
+            "to": 5.001600048065185
           },
           {
             "status": "press",
             "label": "明確壓力",
-            "start_pct": 34.166666666666664,
-            "width_pct": 24.166666666666682,
-            "from": 4.999029096285502,
-            "to": 5.2512082131703695
+            "start_pct": 46.666666666666664,
+            "width_pct": 32.08333333333337,
+            "from": 5.001600048065185,
+            "to": 5.248481331110001
           },
           {
             "status": "alarm",
             "label": "失控區",
-            "start_pct": 58.333333333333336,
-            "width_pct": 41.66666666666665,
-            "from": 5.2512082131703695,
-            "to": 5.685999794006348
+            "start_pct": 78.75,
+            "width_pct": 21.250000000000007,
+            "from": 5.248481331110001,
+            "to": 5.412000102996826
           }
         ],
         "next_edge": null,
         "next_distance": null,
         "prev_edge": 5.25,
-        "prev_distance": 0.39099979400634766
+        "prev_distance": 0.11700010299682617
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 99.63503649635037,
-      "span_years": 2.1820670773442847,
-      "range_text": "近 2.2 年區間第 100 百分位",
-      "distance_text": "已超過 5.250% 門檻 0.391%",
+      "pct_rank": 94.5945945945946,
+      "span_years": 2.3545516769336072,
+      "range_text": "近 2.4 年區間第 95 百分位",
+      "distance_text": "已超過 5.250% 門檻 0.117%",
       "severity": 4,
       "label": "30Y 殖利率",
       "tier": 4,
@@ -1153,19 +1226,24 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 5.640999794006348,
-      "display": "5.641%",
-      "date": "2026-10-06",
-      "points": 548,
+      "value": 5.367000102996826,
+      "display": "5.367%",
+      "date": "2026-12-08",
+      "points": 592,
       "status": "alarm",
       "status_label": "失控區",
       "basis": "水位",
-      "change_1": -0.024000167846679688,
-      "change_display": "-2bps",
+      "change_1": 0.0009999275207519531,
+      "change_display": "+0bps",
       "threshold_text": "🟢 <4.8 ／ 🟡 4.8–5.0 ／ 🟠 5.0–5.25 ／ 🔴 >5.25",
       "freq": "每日",
       "source_label": "^TYX ／ DGS30",
       "note": "單日 +10bps ＝ 即時 risk-off（見盤中引信）。水位重要，但黏著度更重要。",
+      "explain": {
+        "what": "美國 30 年期公債的殖利率。",
+        "why": "它是長期資產的折現率：殖利率上升，未來的獲利折回現在就變少，高估值的股票最先被壓縮。",
+        "read": "4.8% 以下順風，5% 以上壓力明確，5.25% 以上是失控區。除了水位，也看單日跳升（+10 bps 是引信）和在高檔停留多久。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1174,54 +1252,54 @@
       "key": "y10",
       "track": {
         "lo": 4.325,
-        "hi": 5.3190000534057615,
-        "marker_pct": 94.96981918374311,
+        "hi": 5.175,
+        "marker_pct": 79.88237493178426,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 17.499999999999996,
+            "width_pct": 20.41666666666667,
             "from": 4.325,
-            "to": 4.498950009346008
+            "to": 4.498541666666667
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 17.5,
-            "width_pct": 30.4166666666667,
-            "from": 4.498950009346008,
-            "to": 4.801291692256927
+            "start_pct": 20.416666666666668,
+            "width_pct": 35.416666666666686,
+            "from": 4.498541666666667,
+            "to": 4.7995833333333335
           },
           {
             "status": "press",
             "label": "明確壓力",
-            "start_pct": 47.91666666666667,
-            "width_pct": 20.000000000000004,
-            "from": 4.801291692256927,
-            "to": 5.00009170293808
+            "start_pct": 55.833333333333336,
+            "width_pct": 23.750000000000014,
+            "from": 4.7995833333333335,
+            "to": 5.001458333333333
           },
           {
             "status": "alarm",
             "label": "失控區",
-            "start_pct": 67.91666666666667,
-            "width_pct": 32.08333333333337,
-            "from": 5.00009170293808,
-            "to": 5.3190000534057615
+            "start_pct": 79.58333333333333,
+            "width_pct": 20.41666666666667,
+            "from": 5.001458333333333,
+            "to": 5.175
           }
         ],
         "next_edge": null,
         "next_distance": null,
         "prev_edge": 5.0,
-        "prev_distance": 0.2690000534057617
+        "prev_distance": 0.004000186920166016
       },
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 99.27007299270073,
-      "span_years": 2.1820670773442847,
-      "range_text": "近 2.2 年區間第 99 百分位",
-      "distance_text": "已超過 5.000% 門檻 0.269%",
+      "pct_rank": 94.08783783783784,
+      "span_years": 2.3545516769336072,
+      "range_text": "近 2.4 年區間第 94 百分位",
+      "distance_text": "已超過 5.000% 門檻 0.004%",
       "severity": 4,
       "label": "10Y 殖利率",
       "tier": 4,
@@ -1230,19 +1308,24 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 5.269000053405762,
-      "display": "5.269%",
-      "date": "2026-10-06",
-      "points": 548,
+      "value": 5.004000186920166,
+      "display": "5.004%",
+      "date": "2026-12-08",
+      "points": 592,
       "status": "alarm",
       "status_label": "失控區",
       "basis": "水位",
-      "change_1": -0.04199981689453125,
-      "change_display": "-4bps",
+      "change_1": 0.0,
+      "change_display": "+0bps",
       "threshold_text": "🟢 <4.5 ／ 🟡 4.5–4.8 ／ 🟠 4.8–5.0 ／ 🔴 >5.0",
       "freq": "每日",
       "source_label": "^TNX ／ DGS10",
       "note": "房貸基準利率。與 30Y 的關係決定壓力是「升息預期」還是「期限溢價」。",
+      "explain": {
+        "what": "美國 10 年期公債殖利率，也是房貸利率的基準。",
+        "why": "它和 30 年期、2 年期的相對走勢，能分辨壓力是來自「預期升息」還是「期限溢價」。",
+        "read": "4.5% 以下正常，4.8% 以上明確壓力，5% 以上是失控區。單日 +10 bps 一樣是引信。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1253,9 +1336,9 @@
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 97.63113367174282,
-      "span_years": 2.3682409308692676,
-      "range_text": "近 2.4 年區間第 98 百分位",
+      "pct_rank": 94.62875197472354,
+      "span_years": 2.54072553045859,
+      "range_text": "近 2.5 年區間第 95 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "2Y 殖利率",
@@ -1265,19 +1348,24 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 4.84,
-      "display": "4.840%",
-      "date": "2026-10-05",
-      "points": 591,
+      "value": 4.79,
+      "display": "4.790%",
+      "date": "2026-12-07",
+      "points": 633,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.009999999999999787,
-      "change_display": "+1bps",
+      "change_1": 0.0,
+      "change_display": "+0bps",
       "threshold_text": "觀察與長端的方向差",
       "freq": "每日",
       "source_label": "^FVX ／ DGS2",
       "note": "2Y 跌而 30Y 噴 ＝ 期限溢價；兩者同漲 ＝ 升息預期。",
+      "explain": {
+        "what": "美國 2 年期公債殖利率，最能反映市場對 Fed 未來一兩年利率的預期。",
+        "why": "拿它跟長天期利率比，就能看出長端上升是因為預期升息，還是投資人要求更多補償。",
+        "read": "這格不設門檻，只拿來對照：2 年期跟 30 年期一起漲＝市場在定價升息；2 年期跌、30 年期漲＝期限溢價在擴大。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1287,7 +1375,7 @@
       "track": {
         "lo": 49.5,
         "hi": 100.5,
-        "marker_pct": 64.70587487314265,
+        "marker_pct": 15.882387348249846,
         "segments": [
           {
             "status": "ok",
@@ -1314,19 +1402,19 @@
             "to": 100.5
           }
         ],
-        "next_edge": 90,
-        "next_distance": 7.500003814697251,
-        "prev_edge": 60,
-        "prev_distance": 22.49999618530275
+        "next_edge": 60,
+        "next_distance": 2.399982452392578,
+        "prev_edge": null,
+        "prev_distance": null
       },
       "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 36.46408839779006,
-      "span_years": 2.1793292265571527,
-      "range_text": "近 2.2 年區間第 36 百分位",
-      "distance_text": "離 90 bps 還有 8 bps",
-      "severity": 2,
+      "pct_rank": 24.273504273504273,
+      "span_years": 2.351813826146475,
+      "range_text": "近 2.4 年區間第 24 百分位",
+      "distance_text": "離 60 bps 還有 2 bps",
+      "severity": 1,
       "label": "2s30s 斜率",
       "tier": 4,
       "ext": true,
@@ -1334,19 +1422,24 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 82.49999618530275,
-      "display": "82 bps",
-      "date": "2026-10-05",
-      "points": 543,
-      "status": "watch",
-      "status_label": "陡化中",
+      "value": 57.60001754760742,
+      "display": "58 bps",
+      "date": "2026-12-07",
+      "points": 585,
+      "status": "ok",
+      "status_label": "正常",
       "basis": "水位",
-      "change_1": 2.4999847412109517,
-      "change_display": "+2bps",
+      "change_1": -1.199960708618164,
+      "change_display": "-1bps",
       "threshold_text": "短端跌＋長端噴＝熊市陡化",
       "freq": "每日",
       "source_label": "DGS30 − DGS2",
       "note": "只看 10Y 水位會錯過重點——是曲線形狀在告訴你壓力來自哪裡。",
+      "explain": {
+        "what": "30 年期減 2 年期公債殖利率的差距，也就是殖利率曲線的陡峭程度。",
+        "why": "曲線的形狀說明壓力從哪裡來，比只看一個利率水位更準。",
+        "read": "60 bps 以下正常，90 以上明顯陡化。短端跌、長端漲（熊市陡化）＝長期資金在撤、期限溢價上升，對股市估值最不利。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -1356,7 +1449,7 @@
       "track": {
         "lo": 0.325,
         "hi": 1.175,
-        "marker_pct": 89.37647058823529,
+        "marker_pct": 64.50588235294117,
         "segments": [
           {
             "status": "ok",
@@ -1383,19 +1476,19 @@
             "to": 1.175
           }
         ],
-        "next_edge": null,
-        "next_distance": null,
-        "prev_edge": 1.0,
-        "prev_distance": 0.0847
+        "next_edge": 1.0,
+        "next_distance": 0.12670000000000003,
+        "prev_edge": 0.5,
+        "prev_distance": 0.37329999999999997
       },
-      "stale_days": 5,
+      "stale_days": 12,
       "stale_limit": 40,
       "stale": false,
-      "pct_rank": 99.83050847457628,
-      "span_years": 2.3600273785078714,
-      "range_text": "近 2.4 年區間第 100 百分位",
-      "distance_text": "已超過 1.00% 門檻 0.08%",
-      "severity": 3,
+      "pct_rank": 90.59011164274322,
+      "span_years": 2.513347022587269,
+      "range_text": "近 2.5 年區間第 91 百分位",
+      "distance_text": "離 1.00% 還有 0.13%",
+      "severity": 2,
       "label": "10Y 期限溢價",
       "tier": 4,
       "ext": true,
@@ -1403,19 +1496,24 @@
       "hidden": false,
       "unit": "%",
       "decimals": 2,
-      "value": 1.0847,
-      "display": "1.08%",
-      "date": "2026-10-02",
-      "points": 590,
-      "status": "press",
-      "status_label": "明確壓力",
+      "value": 0.8733,
+      "display": "0.87%",
+      "date": "2026-11-27",
+      "points": 627,
+      "status": "watch",
+      "status_label": "升高",
       "basis": "水位",
-      "change_1": 0.01970000000000005,
-      "change_display": "+2bps",
+      "change_1": 0.030399999999999983,
+      "change_display": "+3bps",
       "threshold_text": "趨勢與黏著度，非單日",
       "freq": "每日",
       "source_label": "THREEFYTP10（Kim-Wright）",
       "note": "NY Fed ACM 只有 xls，這裡改用 FRED 的 Kim-Wright 模型（THREEFYTP10），口徑不同但方向一致。慢變數，不會像 VIX 隔天回落。",
+      "explain": {
+        "what": "投資人持有長天期公債、承擔未來不確定性所額外要求的補償。",
+        "why": "它上升時，就算 Fed 沒有升息，長期利率也會往上走。通常跟財政赤字、公債供給和通膨的不確定性有關。",
+        "read": "0.5% 以下正常，1% 以上是明確壓力。它變化很慢，重要的是趨勢有沒有持續往上，不是單日漲跌。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1426,9 +1524,9 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 79.86230636833047,
-      "span_years": 2.187542778918549,
-      "range_text": "近 2.2 年區間第 80 百分位",
+      "pct_rank": 95.08716323296355,
+      "span_years": 2.3600273785078714,
+      "range_text": "近 2.4 年區間第 95 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "USD/JPY",
@@ -1438,19 +1536,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 158.4429931640625,
-      "display": "158.44",
-      "date": "2026-10-07",
-      "points": 581,
+      "value": 161.1230010986328,
+      "display": "161.12",
+      "date": "2026-12-09",
+      "points": 631,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.5419921640624921,
-      "change_display": "+0.54",
+      "change_1": 0.7910003662109375,
+      "change_display": "+0.79",
       "threshold_text": "水位不設閾值；警報看速度（單日 −2% ＝ carry unwind）",
       "freq": "每日",
       "source_label": "USDJPY=X",
       "note": "水位高本身不是警報，但代表引信更長更滿。危險在速度的兩個極端。",
+      "explain": {
+        "what": "1 美元可以換多少日圓。",
+        "why": "很多人借利率很低的日圓，去買其他報酬較高的資產（日圓套利交易）。日圓急升時，這些部位會被迫一起平倉。",
+        "read": "數字高本身不是警報，只代表這類部位堆得更多。危險在速度：單日跌 2%（日圓急升）是引信，也直接觸發第 3 階。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1461,9 +1564,9 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 73.96768402154399,
-      "span_years": 2.1820670773442847,
-      "range_text": "近 2.2 年區間第 74 百分位",
+      "pct_rank": 86.09271523178808,
+      "span_years": 2.3545516769336072,
+      "range_text": "近 2.4 年區間第 86 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "DXY 美元指數",
@@ -1473,19 +1576,24 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 101.96800231933594,
-      "display": "101.97",
-      "date": "2026-10-07",
-      "points": 557,
+      "value": 104.75800323486328,
+      "display": "104.76",
+      "date": "2026-12-09",
+      "points": 604,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.13800048828125,
-      "change_display": "+0.14",
+      "change_1": 0.01800537109375,
+      "change_display": "+0.02",
       "threshold_text": "與 30Y 同向＝正常；反向＝質變",
       "freq": "每日",
       "source_label": "DX-Y.NYB",
       "note": "若變成殖利率升＋美元跌，即升級為主權信譽問題（見升級觸發器）。",
+      "explain": {
+        "what": "美元對一籃子主要貨幣的強弱。",
+        "why": "跟美債殖利率的方向一起看，可以分辨「正常的緊縮」和「市場在拋售美國資產」。",
+        "read": "殖利率漲、美元也漲＝正常緊縮；殖利率漲、美元反而跌＝資金在撤離美國資產。5 天內 30 年期升 15 bps 且美元跌 1%，就是第 5 階（主權信譽）。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1495,7 +1603,7 @@
       "track": {
         "lo": 79.75,
         "hi": 105.25,
-        "marker_pct": 41.17647058823529,
+        "marker_pct": 8.941171683517158,
         "segments": [
           {
             "status": "ok",
@@ -1522,19 +1630,19 @@
             "to": 105.25
           }
         ],
-        "next_edge": 100,
-        "next_distance": 9.75,
-        "prev_edge": 85,
-        "prev_distance": 5.25
+        "next_edge": 85,
+        "next_distance": 2.970001220703125,
+        "prev_edge": null,
+        "prev_distance": null
       },
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 84.91921005385996,
-      "span_years": 2.1820670773442847,
-      "range_text": "近 2.2 年區間第 85 百分位",
-      "distance_text": "離 $100.00 還有 $9.75",
-      "severity": 2,
+      "pct_rank": 71.68874172185431,
+      "span_years": 2.3545516769336072,
+      "range_text": "近 2.4 年區間第 72 百分位",
+      "distance_text": "離 $85.00 還有 $2.97",
+      "severity": 1,
       "label": "WTI 油價",
       "tier": 4,
       "ext": true,
@@ -1542,19 +1650,24 @@
       "hidden": false,
       "unit": "$",
       "decimals": 2,
-      "value": 90.25,
-      "display": "$90.25",
-      "date": "2026-10-07",
-      "points": 557,
-      "status": "watch",
-      "status_label": "反覆",
+      "value": 82.02999877929688,
+      "display": "$82.03",
+      "date": "2026-12-09",
+      "points": 604,
+      "status": "ok",
+      "status_label": "正常",
       "basis": "水位",
-      "change_1": 0.7399979999999999,
-      "change_display": "+0.74",
+      "change_1": -0.26000213623046875,
+      "change_display": "-0.26",
       "threshold_text": "單日 ±5% 進盤中引信",
       "freq": "每日",
       "source_label": "CL=F ／ DCOILWTICO",
       "note": "幾乎是所有地緣風險的總開關。",
+      "explain": {
+        "what": "美國原油的價格（美元／桶）。",
+        "why": "幾乎所有地緣風險都會反映在油價上。油價也直接推高通膨，影響 Fed 能不能降息。",
+        "read": "85 美元以下正常，100 以上形成通膨壓力。也看速度：單日漲跌超過 5%，代表有地緣事件在發酵。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1565,9 +1678,9 @@
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 99.81718464351006,
-      "span_years": 2.1793292265571527,
-      "range_text": "近 2.2 年區間第 100 百分位",
+      "pct_rank": 73.9424703891709,
+      "span_years": 2.351813826146475,
+      "range_text": "近 2.4 年區間第 74 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "Nasdaq 100",
@@ -1577,19 +1690,20 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 31224.685546875,
-      "display": "31225",
-      "date": "2026-10-06",
-      "points": 547,
+      "value": 26691.380859375,
+      "display": "26691",
+      "date": "2026-12-08",
+      "points": 591,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 148.24609375,
-      "change_display": "+148",
+      "change_1": 237.201171875,
+      "change_display": "+237",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^NDX",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1600,9 +1714,9 @@
       "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 97.07495429616088,
-      "span_years": 2.1793292265571527,
-      "range_text": "近 2.2 年區間第 97 百分位",
+      "pct_rank": 72.25042301184433,
+      "span_years": 2.351813826146475,
+      "range_text": "近 2.4 年區間第 72 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "費城半導體",
@@ -1612,19 +1726,20 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 13217.8232421875,
-      "display": "13218",
-      "date": "2026-10-06",
-      "points": 547,
+      "value": 8933.8203125,
+      "display": "8934",
+      "date": "2026-12-08",
+      "points": 591,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 45.0830078125,
-      "change_display": "+45",
+      "change_1": -58.029296875,
+      "change_display": "-58",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^SOX",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1635,9 +1750,9 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 98.68421052631578,
-      "span_years": 2.184804928131417,
-      "range_text": "近 2.2 年區間第 99 百分位",
+      "pct_rank": 74.73867595818815,
+      "span_years": 2.3572895277207393,
+      "range_text": "近 2.4 年區間第 75 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "日經 225",
@@ -1647,19 +1762,20 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 70460.4609375,
-      "display": "70460",
-      "date": "2026-10-07",
-      "points": 532,
+      "value": 59327.8515625,
+      "display": "59328",
+      "date": "2026-12-09",
+      "points": 574,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -223.515625,
-      "change_display": "-224",
+      "change_1": -684.4765625,
+      "change_display": "-684",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^N225",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "yahoo"
@@ -1667,55 +1783,55 @@
     {
       "key": "claims",
       "track": {
-        "lo": 195.0,
+        "lo": 189.0,
         "hi": 297.5,
-        "marker_pct": 4.878048780487805,
+        "marker_pct": 4.6082949308755765,
         "segments": [
           {
             "status": "ok",
             "label": "穩定",
             "start_pct": 0.0,
-            "width_pct": 34.16666666666669,
-            "from": 195.0,
-            "to": 230.02083333333334
+            "width_pct": 37.91666666666667,
+            "from": 189.0,
+            "to": 230.13958333333335
           },
           {
             "status": "watch",
             "label": "轉弱",
-            "start_pct": 34.166666666666664,
-            "width_pct": 19.583333333333336,
-            "from": 230.02083333333334,
-            "to": 250.09375
+            "start_pct": 37.916666666666664,
+            "width_pct": 18.333333333333332,
+            "from": 230.13958333333335,
+            "to": 250.03125
           },
           {
             "status": "press",
             "label": "明確走弱",
-            "start_pct": 53.75,
-            "width_pct": 29.166666666666696,
-            "from": 250.09375,
-            "to": 279.98958333333337
+            "start_pct": 56.25,
+            "width_pct": 27.500000000000025,
+            "from": 250.03125,
+            "to": 279.86875
           },
           {
             "status": "alarm",
             "label": "衰退訊號",
-            "start_pct": 82.91666666666667,
-            "width_pct": 17.08333333333333,
-            "from": 279.98958333333337,
+            "start_pct": 83.75,
+            "width_pct": 16.249999999999993,
+            "from": 279.86875,
             "to": 297.5
           }
         ],
         "next_edge": 230,
-        "next_distance": 30.0,
+        "next_distance": 36.0,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 11,
       "stale_limit": 14,
       "stale": false,
-      "pct_rank": 1.6260162601626018,
-      "span_years": 2.3381245722108144,
-      "range_text": "近 2.3 年區間第 2 百分位",
-      "distance_text": "離 230K 還有 30K",
+      "pct_rank": 0.0,
+      "span_years": 2.510609171800137,
+      "range_text": "近 2.5 年區間第 0 百分位",
+      "distance_text": "離 230K 還有 36K",
       "severity": 1,
       "label": "初領失業金 4 週均",
       "tier": 5,
@@ -1724,10 +1840,10 @@
       "hidden": false,
       "unit": "K",
       "decimals": 0,
-      "value": 200.0,
-      "display": "200K",
-      "date": "2026-09-26",
-      "points": 123,
+      "value": 194.0,
+      "display": "194K",
+      "date": "2026-11-28",
+      "points": 132,
       "status": "ok",
       "status_label": "穩定",
       "basis": "水位",
@@ -1737,6 +1853,11 @@
       "freq": "每週四",
       "source_label": "IC4WSA",
       "note": "反方向意外（數據突然轉壞）常是最未被定價的風險。",
+      "explain": {
+        "what": "每週新申請失業救濟的人數，取 4 週平均。",
+        "why": "這是最快反映裁員的數據，比每月的就業報告早。",
+        "read": "23 萬人以下穩定，23–25 萬轉弱，25 萬以上明確走弱（連續 3 週更要注意），28 萬人以上是衰退訊號。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1746,7 +1867,7 @@
       "track": {
         "lo": -26.25,
         "hi": 101.25,
-        "marker_pct": 43.333333333333336,
+        "marker_pct": 15.88235294117647,
         "segments": [
           {
             "status": "press",
@@ -1773,19 +1894,19 @@
             "to": 101.25
           }
         ],
-        "next_edge": 75,
-        "next_distance": 46.0,
-        "prev_edge": 0,
-        "prev_distance": 29.0
+        "next_edge": 0,
+        "next_distance": 6.0,
+        "prev_edge": null,
+        "prev_distance": null
       },
-      "stale_days": 36,
+      "stale_days": 38,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
       "span_years": null,
       "range_text": "",
-      "distance_text": "離 75K 還有 46K",
-      "severity": 2,
+      "distance_text": "離 0K 還有 6K",
+      "severity": 3,
       "label": "非農就業（月增）",
       "tier": 5,
       "ext": false,
@@ -1793,19 +1914,24 @@
       "hidden": false,
       "unit": "K",
       "decimals": 0,
-      "value": 29.0,
-      "display": "29K",
-      "date": "2026-09-01",
-      "points": 28,
-      "status": "watch",
-      "status_label": "趨近停滯",
+      "value": -6.0,
+      "display": "-6K",
+      "date": "2026-11-01",
+      "points": 30,
+      "status": "press",
+      "status_label": "轉負",
       "basis": "水位",
-      "change_1": -104.0,
-      "change_display": "-104",
+      "change_1": -150.0,
+      "change_display": "-150",
       "threshold_text": "正成長放緩＝鴿派解壓 ／ 趨近 0 或負＝衰退恐慌",
       "freq": "每月",
       "source_label": "PAYEMS 月差",
       "note": "在「怕升息」的 regime 下，偏軟＝鴿派利多；崩至趨零則翻為衰退恐慌。",
+      "explain": {
+        "what": "每個月新增的非農業就業人數。",
+        "why": "Fed 判斷經濟冷熱最重要的依據之一。",
+        "read": "7.5 萬以上算正常成長，以下趨近停滯。在市場擔心升息的時期，數字偏弱反而被當成好消息；跌到 0 附近或轉負，就會變成衰退恐慌。"
+      },
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": null
@@ -1813,7 +1939,7 @@
     {
       "key": "payems_level",
       "track": null,
-      "stale_days": 36,
+      "stale_days": 38,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1828,19 +1954,20 @@
       "hidden": true,
       "unit": "K",
       "decimals": 0,
-      "value": 159044.0,
-      "display": "159044K",
-      "date": "2026-09-01",
-      "points": 29,
+      "value": 159209.0,
+      "display": "159209K",
+      "date": "2026-11-01",
+      "points": 31,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 29.0,
-      "change_display": "+29",
+      "change_1": -6.0,
+      "change_display": "-6",
       "threshold_text": "",
       "freq": "每月",
       "source_label": "PAYEMS",
       "note": "",
+      "explain": {},
       "fetch_ok": true,
       "fetch_detail": "",
       "fetch_provider": "fred"
@@ -1853,7 +1980,7 @@
       "code": "HY OAS > 350bps",
       "desc": "高利率開始咬進企業再融資。這是本次事件從「板塊」變成「系統」的第一個門檻。",
       "expr": "hy_oas > 350",
-      "state": false
+      "state": true
     },
     {
       "id": "sofr_flip",
@@ -1861,7 +1988,7 @@
       "code": "SOFR − IORB 由負轉正並持續 3 日",
       "desc": "槓桿長債部位開始搶現金。這是第 4 階的入口，也是唯一真正定義流動性危機的訊號。",
       "expr": "sofr_iorb_pos_streak >= 3",
-      "state": false
+      "state": true
     },
     {
       "id": "yield_up_dollar_down",
@@ -1902,15 +2029,33 @@
       "title": "折現率／估值重定價",
       "signal": "長債殖利率 · 期限溢價 · 曲線形狀",
       "state": true,
-      "readout": "y30 5.64% · 2s30s 82bps",
-      "here": true
+      "readout": "y30 5.37% · 2s30s 58bps",
+      "proximity": null,
+      "here": false
     },
     {
       "level": 2,
       "title": "信用事件",
       "signal": "HY OAS > 450bps",
       "state": false,
-      "readout": "現 312bps",
+      "readout": "現 363bps",
+      "proximity": {
+        "mode": "any",
+        "position": 0.46,
+        "gauges": [
+          {
+            "var": "hy_oas",
+            "label": "HY OAS",
+            "op": ">",
+            "current": 363.0,
+            "trigger": 450.0,
+            "anchor": 289.0,
+            "position": 0.46,
+            "current_text": "363 bps",
+            "trigger_text": "450 bps"
+          }
+        ]
+      },
       "here": false
     },
     {
@@ -1918,16 +2063,72 @@
       "title": "去槓桿事件",
       "signal": "VIX > 30 · carry unwind · 相關性 = 1",
       "state": false,
-      "readout": "現 VIX 15.01",
+      "readout": "現 VIX 21.83",
+      "proximity": {
+        "mode": "any",
+        "position": 0.356,
+        "gauges": [
+          {
+            "var": "vix",
+            "label": "VIX",
+            "op": ">",
+            "current": 21.829999923706055,
+            "trigger": 30.0,
+            "anchor": 17.304999351501465,
+            "position": 0.356,
+            "current_text": "21.83",
+            "trigger_text": "30.00"
+          },
+          {
+            "var": "usdjpy_pct1",
+            "label": "USD/JPY 單日",
+            "op": "<=",
+            "current": 0.4933515222148577,
+            "trigger": -2.0,
+            "anchor": -0.27817456035504895,
+            "position": 0.0,
+            "current_text": "+0.5%",
+            "trigger_text": "-2.0%"
+          }
+        ]
+      },
       "here": false
     },
     {
       "level": 4,
       "title": "資金流動性危機",
       "signal": "SOFR−IORB 轉正 · SRF 暴用",
-      "state": false,
-      "readout": "現 -1bps",
-      "here": false
+      "state": true,
+      "readout": "現 1bps",
+      "proximity": {
+        "mode": "any",
+        "position": 1.0,
+        "gauges": [
+          {
+            "var": "sofr_iorb_pos_streak",
+            "label": "SOFR − IORB 連續為正",
+            "op": ">=",
+            "current": 12,
+            "trigger": 3.0,
+            "anchor": 0.0,
+            "position": 1.0,
+            "current_text": "12 天",
+            "trigger_text": "3 天"
+          },
+          {
+            "var": "srf",
+            "label": "SRF 使用量",
+            "op": ">",
+            "current": 0.106,
+            "trigger": 50.0,
+            "anchor": 0.001,
+            "position": 0.002,
+            "current_text": "$0.1B",
+            "trigger_text": "$50.0B"
+          }
+        ]
+      },
+      "here": true
     },
     {
       "level": 5,
@@ -1935,6 +2136,34 @@
       "signal": "標售失敗 · 殖利率升＋美元跌",
       "state": false,
       "readout": "未到",
+      "proximity": {
+        "mode": "all",
+        "position": 0.0,
+        "gauges": [
+          {
+            "var": "y30_d5",
+            "label": "30Y 殖利率 5 日",
+            "op": ">=",
+            "current": -0.04799985885620117,
+            "trigger": 0.15,
+            "anchor": 0.06049990653991699,
+            "position": 0.0,
+            "current_text": "-5 bps",
+            "trigger_text": "+15 bps"
+          },
+          {
+            "var": "dxy_pct5",
+            "label": "DXY 美元指數 5 日",
+            "op": "<=",
+            "current": -0.07820784613831178,
+            "trigger": -1.0,
+            "anchor": -0.5441025682509815,
+            "position": 0.0,
+            "current_text": "-0.1%",
+            "trigger_text": "-1.0%"
+          }
+        ]
+      },
       "here": false
     }
   ],
@@ -1964,14 +2193,14 @@
           "label": "高倍數股估值壓縮",
           "cond": "觸發條件：Nasdaq 100 自 60 日高點回落 > 5%",
           "jump": "g-y10",
-          "state": "cold"
+          "state": "live"
         },
         {
           "step": "04",
           "label": "企業再融資成本上升",
           "cond": "觸發條件：HY OAS > 350bps",
           "jump": "g-hy_oas",
-          "state": "cold"
+          "state": "live"
         },
         {
           "step": "05",
@@ -1985,13 +2214,13 @@
           "label": "資金水管斷裂",
           "cond": "觸發條件：SOFR−IORB 由負轉正",
           "jump": "g-sofr_iorb",
-          "state": "cold"
+          "state": "live"
         }
       ],
-      "live": 2,
+      "live": 5,
       "total": 6,
-      "state": "ACTIVE",
-      "status": "press"
+      "state": "CRITICAL",
+      "status": "alarm"
     },
     {
       "id": "B",
@@ -2241,14 +2470,14 @@
           "label": "準備金下降至稀缺",
           "cond": "觸發條件：WRESBAL 20 期變動 < −$200B",
           "jump": "g-reserves",
-          "state": "cold"
+          "state": "live"
         },
         {
           "step": "04",
           "label": "SOFR−IORB 由負轉正",
           "cond": "觸發條件：翻正並持續 3 日以上",
           "jump": "g-sofr_iorb",
-          "state": "cold"
+          "state": "live"
         },
         {
           "step": "05",
@@ -2258,20 +2487,20 @@
           "state": "cold"
         }
       ],
-      "live": 2,
+      "live": 4,
       "total": 5,
-      "state": "ACTIVE",
-      "status": "press"
+      "state": "CRITICAL",
+      "status": "alarm"
     }
   ],
   "crowding": [
     {
       "title": "AI／半導體估值 ＋ 債務融資",
-      "level": "watch",
-      "state_text": "引信累積中",
+      "level": "press",
+      "state_text": "進行中",
       "density": "超大規模業者 capex 以發債支應；信用利差已開始跑輸大盤。",
       "trigger": "guidance 不再上調；中國 DUV 微影機進展；單一名字失望。",
-      "readout": "SOX 自 60 日高點 0.0% · Nasdaq 100 0.0%"
+      "readout": "SOX 自 60 日高點 -32.4% · Nasdaq 100 -14.5%"
     },
     {
       "title": "日圓 carry trade",
@@ -2279,7 +2508,7 @@
       "state_text": "引信極滿",
       "density": "利差極大 → 部位持續累積。水位越高，引信越長越滿。",
       "trigger": "BOJ 升息或當局干預造成日圓瞬間急升。",
-      "readout": "USD/JPY 158.44 · 5 日 +0.39%"
+      "readout": "USD/JPY 161.12 · 5 日 +0.26%"
     },
     {
       "title": "公債基差交易",
@@ -2287,7 +2516,7 @@
       "state_text": "需留意",
       "density": "對沖基金高槓桿的長債多基差部位。現代版的英國 LDI。",
       "trigger": "長端續噴 → 追繳保證金 → 被迫拋售長債 → 螺旋。",
-      "readout": "MOVE 105.2 · 30Y 5.64%"
+      "readout": "MOVE 93.5 · 30Y 5.37%"
     },
     {
       "title": "銀行 AFS／HTM 債券帳",
@@ -2295,15 +2524,15 @@
       "state_text": "未實現虧損擴大",
       "density": "長天期債券未實現虧損隨 30Y 上升擴大。2023 SVB 的完整機制。",
       "trigger": "30Y 站穩 5.2% 以上並黏著；區域銀行存款外流。",
-      "readout": "30Y 5.64% · 20 日 +38bps"
+      "readout": "30Y 5.37% · 20 日 +11bps"
     },
     {
       "title": "指數集中度",
-      "level": "watch",
-      "state_text": "需留意",
+      "level": "press",
+      "state_text": "進行中",
       "density": "領漲高度集中於 AI 權值股；非權值股獲利成長預期偏高。",
       "trigger": "單一 AI 名字的失望即可瀑布化。",
-      "readout": "Nasdaq 100 自 60 日高點 0.0%"
+      "readout": "Nasdaq 100 自 60 日高點 -14.5%"
     },
     {
       "title": "私募信用／BDC",
@@ -2311,19 +2540,258 @@
       "state_text": "早期分化",
       "density": "贖回隊伍變長；AI 取代 SaaS 的敘事已寫進部分公司的前瞻指引。",
       "trigger": "再融資窗口；AI 供給潮推升整體信用利差。",
-      "readout": "HY − IG 228bps · CCC 1211bps"
+      "readout": "HY − IG 267bps · CCC 1364bps"
     }
   ],
   "data_notes": [],
+  "early_warning": {
+    "as_of": "2026-12-08",
+    "count": 0,
+    "total": 5,
+    "min_signals": 2,
+    "active": false,
+    "since": null,
+    "days": 0,
+    "signals": [
+      {
+        "id": "ccc_speed",
+        "code": "CCC 速度",
+        "desc": "最弱企業的借錢成本在加速惡化",
+        "expr": "ccc_oas_d20 >= 75",
+        "state": false,
+        "since": null,
+        "terms": {
+          "mode": "any",
+          "terms": [
+            {
+              "var": "ccc_oas_d20",
+              "label": "CCC OAS 20 期",
+              "current_text": "+53 bps",
+              "rule_text": "≥ +75 bps",
+              "met": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "hy_speed",
+        "code": "HY 速度",
+        "desc": "整體垃圾債開始跟上",
+        "expr": "hy_oas_d20 >= 30",
+        "state": false,
+        "since": null,
+        "terms": {
+          "mode": "any",
+          "terms": [
+            {
+              "var": "hy_oas_d20",
+              "label": "HY OAS 20 期",
+              "current_text": "+29 bps",
+              "rule_text": "≥ +30 bps",
+              "met": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "divergence",
+        "code": "股債背離",
+        "desc": "信用在惡化，股市還沒反應",
+        "expr": "ccc_oas_d20 >= 50 and ndx_dd60 > -3",
+        "state": false,
+        "since": null,
+        "terms": {
+          "mode": "all",
+          "terms": [
+            {
+              "var": "ccc_oas_d20",
+              "label": "CCC OAS 20 期",
+              "current_text": "+53 bps",
+              "rule_text": "≥ +50 bps",
+              "met": true
+            },
+            {
+              "var": "ndx_dd60",
+              "label": "Nasdaq 100 自 60 日高點",
+              "current_text": "-14.5%",
+              "rule_text": "> -3.0%",
+              "met": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "long_speed",
+        "code": "長端速度",
+        "desc": "折現率在加速上升",
+        "expr": "y30_d20_bps >= 25",
+        "state": false,
+        "since": null,
+        "terms": {
+          "mode": "any",
+          "terms": [
+            {
+              "var": "y30_d20_bps",
+              "label": "30Y 殖利率 20 期",
+              "current_text": "+11 bps",
+              "rule_text": "≥ +25 bps",
+              "met": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "bondvol_speed",
+        "code": "債市波動",
+        "desc": "債市的恐慌在升溫",
+        "expr": "move_d20 >= 15",
+        "state": false,
+        "since": null,
+        "terms": {
+          "mode": "any",
+          "terms": [
+            {
+              "var": "move_d20",
+              "label": "MOVE 20 期",
+              "current_text": "+0.7",
+              "rule_text": "≥ +15.0",
+              "met": false
+            }
+          ]
+        }
+      }
+    ],
+    "record": {
+      "from": "2024-08-29",
+      "calm_label": "NDX 離 60 日高點不到 3%",
+      "outcome_label": "NDX 自 60 日高點跌破 −5%",
+      "window": 30,
+      "summary": {
+        "hit": 3,
+        "miss": 1,
+        "pending": 0,
+        "concurrent": 7
+      },
+      "episodes": [
+        {
+          "start": "2024-10-07",
+          "end": "2024-11-01",
+          "ongoing": false,
+          "peak": 2,
+          "result": "miss"
+        },
+        {
+          "start": "2025-01-07",
+          "end": "2025-01-14",
+          "ongoing": false,
+          "peak": 2,
+          "result": "concurrent"
+        },
+        {
+          "start": "2025-03-06",
+          "end": "2025-04-30",
+          "ongoing": false,
+          "peak": 4,
+          "result": "concurrent"
+        },
+        {
+          "start": "2025-10-10",
+          "end": "2025-10-22",
+          "ongoing": false,
+          "peak": 3,
+          "result": "concurrent"
+        },
+        {
+          "start": "2025-11-03",
+          "end": "2025-11-04",
+          "ongoing": false,
+          "peak": 3,
+          "result": "hit",
+          "lead": 10,
+          "hit_date": "2025-11-17"
+        },
+        {
+          "start": "2025-11-21",
+          "end": "2025-11-24",
+          "ongoing": false,
+          "peak": 2,
+          "result": "concurrent"
+        },
+        {
+          "start": "2026-03-03",
+          "end": "2026-03-30",
+          "ongoing": false,
+          "peak": 3,
+          "result": "concurrent"
+        },
+        {
+          "start": "2026-05-18",
+          "end": "2026-05-18",
+          "ongoing": false,
+          "peak": 2,
+          "result": "hit",
+          "lead": 14,
+          "hit_date": "2026-06-05"
+        },
+        {
+          "start": "2026-07-31",
+          "end": "2026-07-31",
+          "ongoing": false,
+          "peak": 2,
+          "result": "concurrent"
+        },
+        {
+          "start": "2026-09-23",
+          "end": "2026-11-03",
+          "ongoing": false,
+          "peak": 5,
+          "result": "hit",
+          "lead": 17,
+          "hit_date": "2026-10-16"
+        },
+        {
+          "start": "2026-11-24",
+          "end": "2026-11-26",
+          "ongoing": false,
+          "peak": 2,
+          "result": "concurrent"
+        }
+      ]
+    },
+    "new_onset": false
+  },
   "changes": [
     [
-      "warn",
-      "MOVE 113.6 → 105.2（-8.4）"
+      "info",
+      "與上次掃描相比沒有實質變化。"
     ]
   ],
   "tripwire_delta": {
     "new": [],
     "cleared": [],
-    "ongoing": []
+    "ongoing": [
+      "HY OAS > 350bps",
+      "SOFR − IORB 由負轉正並持續 3 日"
+    ]
+  },
+  "breadth": {
+    "days": 30,
+    "then_date": "2026-11-09",
+    "now": {
+      "alarm": 2,
+      "press": 2,
+      "watch": 6,
+      "ok": 11,
+      "lit": 10,
+      "rated": 21
+    },
+    "then": {
+      "alarm": 1,
+      "press": 3,
+      "watch": 4,
+      "ok": 13,
+      "lit": 8,
+      "rated": 21
+    }
   }
 }
