@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0E13">
-<title>系統壓力盤 — 流動性與尾部風險監測 2026-12-12</title>
+<title>系統壓力盤 — 流動性與尾部風險監測 2026-12-13</title>
 <style>
 /* 深色主題，與公開版同一組值（lrconsole/public_page.py 的 _CSS）。所有顏色
    都在這一塊，下面的規則只用變數——包括半透明的底色。四個狀態色是用 dataviz
@@ -471,8 +471,8 @@ tbody tr.ex:hover td{background:var(--node-bg)}
       <h1>流動性與尾部風險監測 <span>AUTO</span></h1>
     </div>
     <div class="tb-meta anno">
-      <div>資料截至 &nbsp;2026-12-12</div>
-      <div>掃描時間 &nbsp;2026-12-12 11:41</div>
+      <div>資料截至 &nbsp;2026-12-13</div>
+      <div>掃描時間 &nbsp;2026-12-13 09:24</div>
       <div>層級 &nbsp;TIER 1–5 ＋ 擁擠層</div>
       <div>判定 &nbsp;<span class="t-alarm">第 1 階</span></div>
       <div><button id="toggle-notes" class="nbtn" type="button">顯示說明</button></div>
@@ -564,12 +564,7 @@ tbody tr.ex:hover td{background:var(--node-bg)}
   <div class="shead"><h3>本次變化</h3><span class="anno">DELTA · 與上次掃描相比</span><span class="anno">SECTION 0</span></div>
   <p class="lede note-only">自動掃描的重點不在重印水位，而在標出<strong>移動</strong>：階梯升降、引信開關、傳導鏈節點推進，以及超過門檻的數值變動。</p>
   <div class="changes">
-    <div class="chg-row"><span class="sev sev-info">記錄</span><span>升級階梯降級：第 4 階 → 第 1 階（沒有流動性危機。壓力集中在利率／匯率，性質是重定價。）</span></div>
-    <div class="chg-row"><span class="sev sev-info">記錄</span><span>引信解除：SOFR − IORB 由負轉正並持續 3 日</span></div>
-    <div class="chg-row"><span class="sev sev-info">記錄</span><span>鏈 A — 期限溢價衝擊 回退：5/6 → 4/6 節點</span></div>
-    <div class="chg-row"><span class="sev sev-info">記錄</span><span>鏈 D — 縮表 → 準備金 → 水管 回退：3/5 → 2/5 節點</span></div>
-    <div class="chg-row"><span class="sev sev-info">記錄</span><span>VIX 燈號 壓力 → 警示（25.77 → 23.25）</span></div>
-    <div class="chg-row"><span class="sev sev-info">記錄</span><span>VVIX 燈號 risk-off → 留意（115.5 → 106.2）</span></div>
+    <div class="chg-row"><span class="sev sev-info">記錄</span><span>與上次掃描相比沒有實質變化。</span></div>
   </div>
 </section>
 
@@ -1191,7 +1186,7 @@ tbody tr.ex:hover td{background:var(--node-bg)}
 <section>
   <div class="shead"><h3>升級階梯</h3><span class="anno">ESCALATION · 現在在第幾階</span><span class="anno">SECTION D</span></div>
   <p class="lede note-only">「危機」有幾個標誌：資金斷裂、信用擴張、被迫去槓桿、相關性衝到 1。階梯由下方規則自動判定，取最高成立者。每階右側的刻度是「離觸發還有多遠」：左端＝平常（近兩年中位數，或同一種變動的典型幅度），紅線＝觸發。</p>
-  <div class="breadth-line">整盤亮燈 <b>9</b>／21（警報 1 · 明確壓力 3 · 警示 5） · 30 天前（2026-11-12）7／21</div>
+  <div class="breadth-line">整盤亮燈 <b>9</b>／21（警報 1 · 明確壓力 3 · 警示 5） · 30 天前（2026-11-13）9／21</div>
   <div class="ladder">
     <div class="rung here">
       <div class="lv">1</div>
@@ -1275,7 +1270,7 @@ tbody tr.ex:hover td{background:var(--node-bg)}
     <div><h5>已知資料坑</h5><ul><li>—</li></ul></div>
     <div><h5>下次檢查重點</h5><ul><li>鏈 A 的下一個節點：槓桿長債部位追繳（觸發條件：MOVE &gt; 130 或 SRF &gt; $20B）</li><li>鏈 B 的下一個節點：日圓急升（觸發條件：USD/JPY 單日 −2% 以上（7/31 盤中 −3.5%，但日收盤 −1.74% 未達標——收盤價會抹平盤中動作））</li><li>鏈 C 的下一個節點：科技／超大規模業者利差跑輸（觸發條件：IG OAS 20 日擴張 &gt; 10bps）</li><li>鏈 D 的下一個節點：準備金下降至稀缺（觸發條件：WRESBAL 20 期變動 &lt; −$200B）</li></ul></div>
   </div>
-  <p class="disc">本表由 scan.py 自動產生（掃描時間 2026-12-12T11:41:15+0000）。數值取自公開資料源並可能有時間落差或修正，不構成投資建議。閾值需隨 regime 校準；判定為「重定價」不代表不會升級，只代表升級所需的條件目前尚未成立。</p>
+  <p class="disc">本表由 scan.py 自動產生（掃描時間 2026-12-13T09:24:53+0000）。數值取自公開資料源並可能有時間落差或修正，不構成投資建議。閾值需隨 regime 校準；判定為「重定價」不代表不會升級，只代表升級所需的條件目前尚未成立。</p>
 </footer>
 
 </div>

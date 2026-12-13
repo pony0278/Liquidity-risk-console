@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-12T11:41:15+0000",
-  "data_as_of": "2026-12-12",
+  "scan_time": "2026-12-13T09:24:53+0000",
+  "data_as_of": "2026-12-13",
   "level": 1,
   "overall_status": "alarm",
   "verdict": {
@@ -113,7 +113,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 68.81889763779527,
@@ -153,7 +153,7 @@
     {
       "key": "sofr",
       "track": null,
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 44.724409448818896,
@@ -192,8 +192,8 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 43.46895074946467,
-      "span_years": 2.5544147843942504,
+      "pct_rank": 43.42245989304813,
+      "span_years": 2.5571526351813825,
       "range_text": "近 2.6 年區間第 43 百分位",
       "distance_text": "",
       "severity": 0,
@@ -206,8 +206,8 @@
       "decimals": 2,
       "value": 4.15,
       "display": "4.15%",
-      "date": "2026-12-12",
-      "points": 934,
+      "date": "2026-12-13",
+      "points": 935,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
@@ -267,7 +267,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 35.23809523809524,
@@ -307,7 +307,7 @@
     {
       "key": "tga",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 69.17293233082707,
@@ -347,7 +347,7 @@
     {
       "key": "reserves",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 27.819548872180448,
@@ -413,7 +413,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 9.433962264150944,
@@ -453,7 +453,7 @@
     {
       "key": "walcl",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 57.89473684210527,
@@ -489,7 +489,7 @@
     {
       "key": "net_liquidity",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 44.96124031007752,
@@ -571,7 +571,7 @@
         "prev_edge": 350,
         "prev_distance": 26.0
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 97.01492537313433,
@@ -645,7 +645,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 90.13452914798206,
@@ -727,7 +727,7 @@
         "prev_edge": 1300,
         "prev_distance": 81.0
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 98.955223880597,
@@ -801,7 +801,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 97.60837070254111,
@@ -883,7 +883,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 51.02040816326531,
@@ -965,7 +965,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 16.865079365079367,
@@ -1047,7 +1047,7 @@
         "prev_edge": 20,
         "prev_distance": 3.25
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 86.78929765886288,
@@ -1129,7 +1129,7 @@
         "prev_edge": 100,
         "prev_distance": 6.25
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 72.72727272727273,
@@ -1211,7 +1211,7 @@
         "prev_edge": 5.25,
         "prev_distance": 0.017000198364257812
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 88.40336134453781,
@@ -1293,7 +1293,7 @@
         "prev_edge": 4.8,
         "prev_distance": 0.082999897003174
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 89.57983193277312,
@@ -1333,7 +1333,7 @@
     {
       "key": "y2",
       "track": null,
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 94.0251572327044,
@@ -1407,7 +1407,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 20.068027210884352,
@@ -1481,7 +1481,7 @@
         "prev_edge": 0.5,
         "prev_distance": 0.40480000000000005
       },
-      "stale_days": 8,
+      "stale_days": 9,
       "stale_limit": 40,
       "stale": false,
       "pct_rank": 92.24683544303798,
@@ -1521,7 +1521,7 @@
     {
       "key": "usdjpy",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 95.73459715639811,
@@ -1561,7 +1561,7 @@
     {
       "key": "dxy",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 86.79867986798679,
@@ -1635,7 +1635,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 67.65676567656766,
@@ -1675,7 +1675,7 @@
     {
       "key": "ndx",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 72.55892255892256,
@@ -1711,7 +1711,7 @@
     {
       "key": "sox",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 72.72727272727273,
@@ -1747,7 +1747,7 @@
     {
       "key": "n225",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 71.52777777777779,
@@ -1825,7 +1825,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 7,
+      "stale_days": 8,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 0.0,
@@ -1899,7 +1899,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 41,
+      "stale_days": 42,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1939,7 +1939,7 @@
     {
       "key": "payems_level",
       "track": null,
-      "stale_days": 41,
+      "stale_days": 42,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -2763,41 +2763,19 @@
   "changes": [
     [
       "info",
-      "升級階梯降級：第 4 階 → 第 1 階（沒有流動性危機。壓力集中在利率／匯率，性質是重定價。）"
-    ],
-    [
-      "info",
-      "引信解除：SOFR − IORB 由負轉正並持續 3 日"
-    ],
-    [
-      "info",
-      "鏈 A — 期限溢價衝擊 回退：5/6 → 4/6 節點"
-    ],
-    [
-      "info",
-      "鏈 D — 縮表 → 準備金 → 水管 回退：3/5 → 2/5 節點"
-    ],
-    [
-      "info",
-      "VIX 燈號 壓力 → 警示（25.77 → 23.25）"
-    ],
-    [
-      "info",
-      "VVIX 燈號 risk-off → 留意（115.5 → 106.2）"
+      "與上次掃描相比沒有實質變化。"
     ]
   ],
   "tripwire_delta": {
     "new": [],
-    "cleared": [
-      "SOFR − IORB 由負轉正並持續 3 日"
-    ],
+    "cleared": [],
     "ongoing": [
       "HY OAS > 350bps"
     ]
   },
   "breadth": {
     "days": 30,
-    "then_date": "2026-11-12",
+    "then_date": "2026-11-13",
     "now": {
       "alarm": 1,
       "press": 3,
@@ -2809,9 +2787,9 @@
     "then": {
       "alarm": 2,
       "press": 2,
-      "watch": 3,
-      "ok": 14,
-      "lit": 7,
+      "watch": 5,
+      "ok": 12,
+      "lit": 9,
       "rated": 21
     }
   }
