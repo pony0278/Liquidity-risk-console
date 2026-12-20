@@ -1,5 +1,5 @@
 {
-  "scan_time": "2026-12-19T00:59:37+0000",
+  "scan_time": "2026-12-20T00:25:29+0000",
   "data_as_of": "2026-12-18",
   "level": 1,
   "overall_status": "alarm",
@@ -113,7 +113,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 86.2284820031299,
@@ -153,7 +153,7 @@
     {
       "key": "sofr",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 45.539906103286384,
@@ -183,13 +183,13 @@
       "note": "",
       "explain": {},
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
       "key": "iorb",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 43.19148936170213,
@@ -219,7 +219,7 @@
       "note": "",
       "explain": {},
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
@@ -267,7 +267,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 93.63636363636364,
@@ -307,7 +307,7 @@
     {
       "key": "tga",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 67.16417910447761,
@@ -341,13 +341,13 @@
         "read": "看每週變化，不看餘額：一週增加 500 億美元以上＝急抽，等於從市場抽走一大筆現金；緩降或持平沒有壓力。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
       "key": "reserves",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 29.850746268656714,
@@ -381,7 +381,7 @@
         "read": "看下降速度，不看絕對數字：4 週內少了 2,000 億美元以上＝下降中，少 4,000 億以上＝快速流失。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
@@ -413,7 +413,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 47.1875,
@@ -447,13 +447,13 @@
         "read": "低於 500 億美元＝緩衝墊已經沒了。之後縮表或財政部回補現金，都會直接減少準備金。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
       "key": "walcl",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 64.17910447761194,
@@ -482,14 +482,14 @@
       "source_label": "WALCL",
       "note": "",
       "explain": {},
-      "fetch_ok": true,
-      "fetch_detail": "",
+      "fetch_ok": false,
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
       "key": "net_liquidity",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 46.15384615384615,
@@ -571,7 +571,7 @@
         "prev_edge": 350,
         "prev_distance": 39.0
       },
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 97.47774480712165,
@@ -605,7 +605,7 @@
         "read": "越低＝市場越願意借錢。超過 350 是引信，超過 450 升到第 2 階（信用事件），600 以上是全面緊縮。一旦開始動，通常動得很快。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
@@ -645,7 +645,7 @@
         "prev_edge": 100,
         "prev_distance": 3.0
       },
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 94.94799405646359,
@@ -679,7 +679,7 @@
         "read": "100 以下正常，100–150 擴張中，150 以上是信用事件。也看速度：20 個交易日擴大超過 10 bps，是傳導鏈 C 的第一個節點。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
@@ -727,7 +727,7 @@
         "prev_edge": 1300,
         "prev_distance": 70.0
       },
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 98.21958456973294,
@@ -761,7 +761,7 @@
         "read": "1,100 以下正常，1,300 以上明確擴張，1,600 以上是信用事件。跟 HY 一起看：CCC 變寬、HY 不動，代表問題還侷限在最底層。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
@@ -801,7 +801,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 3,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 97.77117384843982,
@@ -841,49 +841,49 @@
     {
       "key": "move",
       "track": {
-        "lo": 82.04039764404297,
+        "lo": 82.04000091552734,
         "hi": 167.5,
-        "marker_pct": 5.850717604762493,
+        "marker_pct": 5.850690444143074,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
             "width_pct": 20.83333333333334,
-            "from": 82.04039764404297,
-            "to": 99.84448146820068
+            "from": 82.04000091552734,
+            "to": 99.84416739145915
           },
           {
             "status": "watch",
             "label": "警示",
             "start_pct": 20.833333333333336,
             "width_pct": 35.416666666666686,
-            "from": 99.84448146820068,
-            "to": 130.1114239692688
+            "from": 99.84416739145915,
+            "to": 130.1112504005432
           },
           {
             "status": "press",
             "label": "債市失序",
             "start_pct": 56.25,
             "width_pct": 23.333333333333346,
-            "from": 130.1114239692688,
-            "to": 150.05199785232543
+            "from": 130.1112504005432,
+            "to": 150.05191685358682
           },
           {
             "status": "alarm",
             "label": "危機級",
             "start_pct": 79.58333333333333,
             "width_pct": 20.41666666666667,
-            "from": 150.05199785232543,
+            "from": 150.05191685358682,
             "to": 167.5
           }
         ],
         "next_edge": 100,
-        "next_distance": 12.959602355957031,
+        "next_distance": 12.959999084472656,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 50.5902192242833,
@@ -898,14 +898,14 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 87.04039764404297,
+      "value": 87.04000091552734,
       "display": "87.0",
       "date": "2026-12-18",
       "points": 593,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.7995986938476562,
+      "change_1": -0.7999954223632812,
       "change_display": "-0.8",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🟠 130–150 ／ 🔴 >150",
       "freq": "每日",
@@ -965,7 +965,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 14.931237721021612,
@@ -1047,7 +1047,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 50.58043117744611,
@@ -1129,7 +1129,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 7.345575959933222,
@@ -1211,7 +1211,7 @@
         "prev_edge": 5.25,
         "prev_distance": 0.12200021743774414
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 94.66666666666667,
@@ -1293,7 +1293,7 @@
         "prev_edge": 4.8,
         "prev_distance": 0.17900009155273455
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 92.66666666666666,
@@ -1333,7 +1333,7 @@
     {
       "key": "y2",
       "track": null,
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 95.63182527301092,
@@ -1366,8 +1366,8 @@
         "why": "拿它跟長天期利率比，就能看出長端上升是因為預期升息，還是投資人要求更多補償。",
         "read": "這格不設門檻，只拿來對照：2 年期跟 30 年期一起漲＝市場在定價升息；2 年期跌、30 年期漲＝期限溢價在擴大。"
       },
-      "fetch_ok": true,
-      "fetch_detail": "",
+      "fetch_ok": false,
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
@@ -1407,7 +1407,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 2,
+      "stale_days": 3,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 22.93423271500843,
@@ -1481,7 +1481,7 @@
         "prev_edge": 0.5,
         "prev_distance": 0.34740000000000004
       },
-      "stale_days": 8,
+      "stale_days": 9,
       "stale_limit": 40,
       "stale": false,
       "pct_rank": 87.12715855572999,
@@ -1515,13 +1515,13 @@
         "read": "0.5% 以下正常，1% 以上是明確壓力。它變化很慢，重要的是趨勢有沒有持續往上，不是單日漲跌。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
       "key": "usdjpy",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 95.141065830721,
@@ -1561,12 +1561,12 @@
     {
       "key": "dxy",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 89.68903436988543,
+      "pct_rank": 88.70703764320785,
       "span_years": 2.379192334017796,
-      "range_text": "近 2.4 年區間第 90 百分位",
+      "range_text": "近 2.4 年區間第 89 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "DXY 美元指數",
@@ -1576,15 +1576,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 106.44100189208984,
-      "display": "106.44",
+      "value": 106.29000091552734,
+      "display": "106.29",
       "date": "2026-12-18",
       "points": 611,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.39099884033203125,
-      "change_display": "+0.39",
+      "change_1": 0.23999786376953125,
+      "change_display": "+0.24",
       "threshold_text": "與 30Y 同向＝正常；反向＝質變",
       "freq": "每日",
       "source_label": "DX-Y.NYB",
@@ -1601,47 +1601,47 @@
     {
       "key": "wti",
       "track": {
-        "lo": 79.55000305175781,
+        "lo": 79.75,
         "hi": 105.25,
-        "marker_pct": 5.836576568553236,
+        "marker_pct": 5.88235294117647,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 21.250000000000007,
-            "from": 79.55000305175781,
-            "to": 85.01125240325928
+            "width_pct": 20.41666666666667,
+            "from": 79.75,
+            "to": 84.95625
           },
           {
             "status": "watch",
             "label": "反覆",
-            "start_pct": 21.25,
-            "width_pct": 58.33333333333322,
-            "from": 85.01125240325928,
-            "to": 100.00291728973389
+            "start_pct": 20.416666666666668,
+            "width_pct": 59.16666666666655,
+            "from": 84.95625,
+            "to": 100.04375
           },
           {
             "status": "press",
             "label": "通膨壓力",
             "start_pct": 79.58333333333333,
             "width_pct": 20.41666666666667,
-            "from": 100.00291728973389,
+            "from": 100.04375,
             "to": 105.25
           }
         ],
         "next_edge": 85,
-        "next_distance": 3.9499969482421875,
+        "next_distance": 3.75,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 71.19476268412438,
       "span_years": 2.379192334017796,
       "range_text": "近 2.4 年區間第 71 百分位",
-      "distance_text": "離 $85.00 還有 $3.95",
+      "distance_text": "離 $85.00 還有 $3.75",
       "severity": 1,
       "label": "WTI 油價",
       "tier": 4,
@@ -1650,15 +1650,15 @@
       "hidden": false,
       "unit": "$",
       "decimals": 2,
-      "value": 81.05000305175781,
-      "display": "$81.05",
+      "value": 81.25,
+      "display": "$81.25",
       "date": "2026-12-18",
       "points": 611,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.45999908447265625,
-      "change_display": "-0.46",
+      "change_1": -0.26000213623046875,
+      "change_display": "-0.26",
       "threshold_text": "單日 ±5% 進盤中引信",
       "freq": "每日",
       "source_label": "CL=F ／ DCOILWTICO",
@@ -1675,7 +1675,7 @@
     {
       "key": "ndx",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 78.13021702838063,
@@ -1690,14 +1690,14 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 27826.76171875,
+      "value": 27826.759765625,
       "display": "27827",
       "date": "2026-12-18",
       "points": 599,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 420.47265625,
+      "change_1": 420.470703125,
       "change_display": "+420",
       "threshold_text": "",
       "freq": "每日",
@@ -1711,7 +1711,7 @@
     {
       "key": "sox",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
       "pct_rank": 77.12854757929884,
@@ -1726,14 +1726,14 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 10194.412109375,
+      "value": 10194.41015625,
       "display": "10194",
       "date": "2026-12-18",
       "points": 599,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 14.3818359375,
+      "change_1": 14.3798828125,
       "change_display": "+14",
       "threshold_text": "",
       "freq": "每日",
@@ -1747,10 +1747,10 @@
     {
       "key": "n225",
       "track": null,
-      "stale_days": 1,
+      "stale_days": 2,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 78.14113597246127,
+      "pct_rank": 77.62478485370052,
       "span_years": 2.3819301848049284,
       "range_text": "近 2.4 年區間第 78 百分位",
       "distance_text": "",
@@ -1762,15 +1762,15 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 60810.671875,
-      "display": "60811",
+      "value": 60482.3515625,
+      "display": "60482",
       "date": "2026-12-18",
       "points": 581,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 1044.7109375,
-      "change_display": "+1045",
+      "change_1": 716.390625,
+      "change_display": "+716",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^N225",
@@ -1825,7 +1825,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 7,
+      "stale_days": 8,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 0.0,
@@ -1859,7 +1859,7 @@
         "read": "23 萬人以下穩定，23–25 萬轉弱，25 萬以上明確走弱（連續 3 週更要注意），28 萬人以上是衰退訊號。"
       },
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     },
     {
@@ -1899,7 +1899,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 48,
+      "stale_days": 49,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1939,7 +1939,7 @@
     {
       "key": "payems_level",
       "track": null,
-      "stale_days": 48,
+      "stale_days": 49,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1969,7 +1969,7 @@
       "note": "",
       "explain": {},
       "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2024-10-10：HTTP Error 403: Forbidden",
+      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2024-10-11：HTTP Error 403: Forbidden",
       "fetch_provider": "fred"
     }
   ],
@@ -2155,11 +2155,11 @@
             "var": "dxy_pct5",
             "label": "DXY 美元指數 5 日",
             "op": "<=",
-            "current": 0.8823805677278918,
+            "current": 0.7392652483219297,
             "trigger": -1.0,
             "anchor": -0.5518797150017518,
             "position": 0.0,
-            "current_text": "+0.9%",
+            "current_text": "+0.7%",
             "trigger_text": "-1.0%"
           }
         ]
@@ -2544,17 +2544,19 @@
     }
   ],
   "data_notes": [
-    "SOFR 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "IORB 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "TGA 財政部帳戶 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "準備金餘額 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "ON RRP 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "HY OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "IG OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "CCC OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "10Y 期限溢價 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "初領失業金 4 週均 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-10：HTTP Error 403: Forbidden",
-    "非農就業人數 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2024-10-10：HTTP Error 403: Forbidden"
+    "SOFR 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "IORB 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "TGA 財政部帳戶 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "準備金餘額 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "ON RRP 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "Fed 總資產 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "HY OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "IG OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "CCC OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "2Y 殖利率 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "10Y 期限溢價 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "初領失業金 4 週均 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-11：HTTP Error 403: Forbidden",
+    "非農就業人數 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2024-10-11：HTTP Error 403: Forbidden"
   ],
   "early_warning": {
     "as_of": "2026-12-18",
@@ -2775,43 +2777,39 @@
   "changes": [
     [
       "warn",
-      "2Y 殖利率 4.710% → 4.810%（+0.100）"
+      "TGA 財政部帳戶 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "TGA 財政部帳戶 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-10：HTTP Error 403: Forbidden"
+      "準備金餘額 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "準備金餘額 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-10：HTTP Error 403: Forbidden"
+      "ON RRP 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "ON RRP 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-10：HTTP Error 403: Forbidden"
+      "HY OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "HY OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-10：HTTP Error 403: Forbidden"
+      "IG OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "IG OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-10：HTTP Error 403: Forbidden"
+      "CCC OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "CCC OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-10：HTTP Error 403: Forbidden"
+      "2Y 殖利率 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "10Y 期限溢價 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-10：HTTP Error 403: Forbidden"
+      "10Y 期限溢價 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ],
     [
       "warn",
-      "初領失業金 4 週均 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-10：HTTP Error 403: Forbidden"
-    ],
-    [
-      "info",
-      "VIX 燈號 警示 → 正常（20.38 → 17.39）"
+      "初領失業金 4 週均 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-11：HTTP Error 403: Forbidden"
     ]
   ],
   "tripwire_delta": {
@@ -2823,7 +2821,7 @@
   },
   "breadth": {
     "days": 30,
-    "then_date": "2026-11-19",
+    "then_date": "2026-11-20",
     "now": {
       "alarm": 1,
       "press": 3,
@@ -2833,11 +2831,11 @@
       "rated": 21
     },
     "then": {
-      "alarm": 2,
-      "press": 4,
-      "watch": 4,
-      "ok": 11,
-      "lit": 10,
+      "alarm": 3,
+      "press": 3,
+      "watch": 5,
+      "ok": 10,
+      "lit": 11,
       "rated": 21
     }
   }
