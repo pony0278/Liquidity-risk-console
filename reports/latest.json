@@ -1,16 +1,16 @@
 {
-  "scan_time": "2026-12-21T00:53:25+0000",
-  "data_as_of": "2026-12-21",
-  "level": 1,
+  "scan_time": "2026-12-22T02:59:18+0000",
+  "data_as_of": "2026-12-22",
+  "level": 4,
   "overall_status": "alarm",
   "verdict": {
-    "level": 1,
-    "headline": "沒有流動性危機。壓力集中在利率／匯率，性質是重定價。",
+    "level": 4,
+    "headline": "資金水管出現緊張。這是真正的流動性事件，不是重定價。",
     "paragraphs": [
-      "SOFR 已站上 IORB 3 bps（連續 2 日為正）。這是水管層的直接訊號，優先度高於其他所有指標。",
-      "長端在 5.372%（單日 +1bps），曲線走平（2s30s 55 bps，單日 -3bps）。看曲線形狀而非單一水位：短端跌而長端噴是期限溢價，兩者同漲才是升息預期。",
-      "信用與波動率：HY OAS 389 bps（轉折觀察）、VIX 17.39、MOVE 87.0。信用是所有崩盤的領先指標，波動率是事件驅動——兩者同時轉向才代表事件在擴散。",
-      "本次觸發的升級／盤中引信：「HY OAS > 350bps」。任一成立即應重新評估。"
+      "SOFR 已站上 IORB 3 bps（連續 4 日為正）。這是水管層的直接訊號，優先度高於其他所有指標。",
+      "長端在 5.399%（單日 +3bps），曲線續陡（2s30s 56 bps，單日 +1bps）。看曲線形狀而非單一水位：短端跌而長端噴是期限溢價，兩者同漲才是升息預期。",
+      "信用與波動率：HY OAS 365 bps（轉折觀察）、VIX 17.00、MOVE 86.9。信用是所有崩盤的領先指標，波動率是事件驅動——兩者同時轉向才代表事件在擴散。",
+      "本次觸發的升級／盤中引信：「HY OAS > 350bps」、「SOFR − IORB 由負轉正並持續 3 日」。任一成立即應重新評估。"
     ]
   },
   "tiers": {
@@ -20,7 +20,7 @@
       "title": "TIER 1 — 資金水管 · 慢變數 · 落後但定義危機",
       "status": "watch",
       "label": "緩衝已失",
-      "readout": "ON RRP $20B",
+      "readout": "ON RRP $0B",
       "severity": 2,
       "driver_key": "rrp",
       "driver_label": "ON RRP",
@@ -32,7 +32,7 @@
       "title": "TIER 2 — 信用 · 中期領先 1–4 週 · 所有崩盤的領先指標",
       "status": "press",
       "label": "明確擴張",
-      "readout": "CCC OAS 1370 bps",
+      "readout": "CCC OAS 1349 bps",
       "severity": 3,
       "driver_key": "ccc_oas",
       "driver_label": "CCC OAS",
@@ -44,7 +44,7 @@
       "title": "TIER 3 — 波動率 · 事件驅動 · 可於數小時內動作",
       "status": "ok",
       "label": "正常",
-      "readout": "MOVE 87.0",
+      "readout": "MOVE 86.9",
       "severity": 1,
       "driver_key": "move",
       "driver_label": "MOVE",
@@ -56,7 +56,7 @@
       "title": "TIER 4 — 利率／匯率 · 市場流動性",
       "status": "alarm",
       "label": "失控區",
-      "readout": "30Y 殖利率 5.372%",
+      "readout": "30Y 殖利率 5.399%",
       "severity": 4,
       "driver_key": "y30",
       "driver_label": "30Y 殖利率",
@@ -113,11 +113,11 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 5,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 86.2284820031299,
-      "span_years": 2.565366187542779,
+      "pct_rank": 86.1154446177847,
+      "span_years": 2.5708418891170433,
       "range_text": "近 2.6 年區間第 86 百分位",
       "distance_text": "離 5 bps 還有 2 bps",
       "severity": 1,
@@ -130,13 +130,13 @@
       "decimals": 0,
       "value": 2.999999999999936,
       "display": "3 bps",
-      "date": "2026-12-16",
-      "points": 639,
+      "date": "2026-12-18",
+      "points": 641,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -2.000000000000046,
-      "change_display": "-2bps",
+      "change_1": 0.9999999999999787,
+      "change_display": "+1bps",
       "threshold_text": "🟢 <+5 ／ 🟡 +5~+10 持續 ／ 🔴 >+10 連 3 日",
       "freq": "每日",
       "source_label": "SOFR − IORB",
@@ -153,11 +153,11 @@
     {
       "key": "sofr",
       "track": null,
-      "stale_days": 5,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 45.539906103286384,
-      "span_years": 2.565366187542779,
+      "pct_rank": 45.55382215288611,
+      "span_years": 2.5708418891170433,
       "range_text": "近 2.6 年區間第 46 百分位",
       "distance_text": "",
       "severity": 0,
@@ -170,30 +170,30 @@
       "decimals": 2,
       "value": 4.18,
       "display": "4.18%",
-      "date": "2026-12-16",
-      "points": 639,
+      "date": "2026-12-18",
+      "points": 641,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -0.020000000000000462,
-      "change_display": "-2bps",
+      "change_1": 0.009999999999999787,
+      "change_display": "+1bps",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "SOFR",
       "note": "",
       "explain": {},
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
       "key": "iorb",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 43.19148936170213,
-      "span_years": 2.5708418891170433,
+      "pct_rank": 43.00847457627119,
+      "span_years": 2.5817932922655715,
       "range_text": "近 2.6 年區間第 43 百分位",
       "distance_text": "",
       "severity": 0,
@@ -206,8 +206,8 @@
       "decimals": 2,
       "value": 4.15,
       "display": "4.15%",
-      "date": "2026-12-18",
-      "points": 940,
+      "date": "2026-12-22",
+      "points": 944,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
@@ -218,8 +218,8 @@
       "source_label": "IORB",
       "note": "",
       "explain": {},
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
@@ -227,7 +227,7 @@
       "track": {
         "lo": -10.749999999999998,
         "hi": 65.75,
-        "marker_pct": 15.362091503267973,
+        "marker_pct": 14.054901960784314,
         "segments": [
           {
             "status": "ok",
@@ -263,17 +263,17 @@
           }
         ],
         "next_edge": 5,
-        "next_distance": 3.998,
+        "next_distance": 4.998,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 93.63636363636364,
-      "span_years": 0.4134154688569473,
-      "range_text": "近 0.4 年區間第 94 百分位",
-      "distance_text": "離 $5.0B 還有 $4.0B",
+      "pct_rank": 53.153153153153156,
+      "span_years": 0.4216290212183436,
+      "range_text": "近 0.4 年區間第 53 百分位",
+      "distance_text": "離 $5.0B 還有 $5.0B",
       "severity": 1,
       "label": "SRF 使用量",
       "tier": 1,
@@ -282,15 +282,15 @@
       "hidden": false,
       "unit": "$B",
       "decimals": 1,
-      "value": 1.002,
-      "display": "$1.0B",
-      "date": "2026-12-18",
-      "points": 110,
+      "value": 0.002,
+      "display": "$0.0B",
+      "date": "2026-12-21",
+      "points": 111,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": 1.0010000000000001,
-      "change_display": "+1.0",
+      "change_1": -1.0,
+      "change_display": "-1.0",
       "threshold_text": "🟢 <$5B 偶發 ／ 🟡 >$20B 連續 ／ 🔴 >$50B 或連 5 日",
       "freq": "每日",
       "source_label": "NY Fed",
@@ -307,7 +307,7 @@
     {
       "key": "tga",
       "track": null,
-      "stale_days": 5,
+      "stale_days": 6,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 67.16417910447761,
@@ -340,14 +340,14 @@
         "why": "財政部發債、收稅時，錢從銀行體系流進這個帳戶，銀行的準備金就少一塊；政府花錢時才把錢還給市場。",
         "read": "看每週變化，不看餘額：一週增加 500 億美元以上＝急抽，等於從市場抽走一大筆現金；緩降或持平沒有壓力。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
       "key": "reserves",
       "track": null,
-      "stale_days": 5,
+      "stale_days": 6,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 29.850746268656714,
@@ -380,46 +380,46 @@
         "why": "準備金太少時，銀行不願把錢借出去，隔夜利率就會被推高（SOFR 翻正）。它常在 SOFR 出事前幾週就開始往下走。",
         "read": "看下降速度，不看絕對數字：4 週內少了 2,000 億美元以上＝下降中，少 4,000 億以上＝快速流失。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
       "key": "rrp",
       "track": {
-        "lo": 14.501999999999999,
+        "lo": -4.704,
         "hi": 67.5,
-        "marker_pct": 9.434318276161363,
+        "marker_pct": 6.92482410946762,
         "segments": [
           {
             "status": "watch",
             "label": "緩衝已失",
             "start_pct": 0.0,
-            "width_pct": 67.08333333333323,
-            "from": 14.501999999999999,
-            "to": 50.054824999999994
+            "width_pct": 75.83333333333333,
+            "from": -4.704,
+            "to": 50.05069999999999
           },
           {
             "status": "ok",
             "label": "仍有緩衝",
-            "start_pct": 67.08333333333333,
-            "width_pct": 32.9166666666667,
-            "from": 50.054824999999994,
+            "start_pct": 75.83333333333333,
+            "width_pct": 24.166666666666682,
+            "from": 50.05069999999999,
             "to": 67.5
           }
         ],
         "next_edge": 50,
-        "next_distance": 30.498,
+        "next_distance": 49.704,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 4,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 47.1875,
-      "span_years": 2.568104038329911,
-      "range_text": "近 2.6 年區間第 47 百分位",
-      "distance_text": "離 $50B 還有 $30B",
+      "pct_rank": 6.5420560747663545,
+      "span_years": 2.5790554414784395,
+      "range_text": "近 2.6 年區間第 7 百分位",
+      "distance_text": "離 $50B 還有 $50B",
       "severity": 2,
       "label": "ON RRP",
       "tier": 1,
@@ -428,15 +428,15 @@
       "hidden": false,
       "unit": "$B",
       "decimals": 0,
-      "value": 19.502,
-      "display": "$20B",
-      "date": "2026-12-17",
-      "points": 640,
+      "value": 0.296,
+      "display": "$0B",
+      "date": "2026-12-21",
+      "points": 642,
       "status": "watch",
       "status_label": "緩衝已失",
       "basis": "水位",
-      "change_1": 9.630999999999998,
-      "change_display": "+10",
+      "change_1": -0.17200000000000004,
+      "change_display": "-0",
       "threshold_text": "歸零＝縮表緩衝墊消失",
       "freq": "每日",
       "source_label": "RRPONTSYD",
@@ -446,14 +446,14 @@
         "why": "這是金融體系裡「多出來的錢」。Fed 縮表時會先抽乾這裡，抽完之後才開始吃掉銀行準備金。",
         "read": "低於 500 億美元＝緩衝墊已經沒了。之後縮表或財政部回補現金，都會直接減少準備金。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
       "key": "walcl",
       "track": null,
-      "stale_days": 5,
+      "stale_days": 6,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 64.17910447761194,
@@ -482,14 +482,14 @@
       "source_label": "WALCL",
       "note": "",
       "explain": {},
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
       "key": "net_liquidity",
       "track": null,
-      "stale_days": 5,
+      "stale_days": 6,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 46.15384615384615,
@@ -531,7 +531,7 @@
       "track": {
         "lo": 262.5,
         "hi": 687.5,
-        "marker_pct": 29.764705882352942,
+        "marker_pct": 24.11764705882353,
         "segments": [
           {
             "status": "ok",
@@ -567,17 +567,17 @@
           }
         ],
         "next_edge": 450,
-        "next_distance": 61.0,
+        "next_distance": 85.0,
         "prev_edge": 350,
-        "prev_distance": 39.0
+        "prev_distance": 15.0
       },
-      "stale_days": 5,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 97.47774480712165,
-      "span_years": 2.565366187542779,
-      "range_text": "近 2.6 年區間第 97 百分位",
-      "distance_text": "離 450 bps 還有 61 bps",
+      "pct_rank": 94.37869822485207,
+      "span_years": 2.5708418891170433,
+      "range_text": "近 2.6 年區間第 94 百分位",
+      "distance_text": "離 450 bps 還有 85 bps",
       "severity": 2,
       "label": "HY OAS",
       "tier": 2,
@@ -586,15 +586,15 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 389.0,
-      "display": "389 bps",
-      "date": "2026-12-16",
-      "points": 674,
+      "value": 365.0,
+      "display": "365 bps",
+      "date": "2026-12-18",
+      "points": 676,
       "status": "watch",
       "status_label": "轉折觀察",
       "basis": "水位",
-      "change_1": -2.0,
-      "change_display": "-2bps",
+      "change_1": -6.0,
+      "change_display": "-6bps",
       "threshold_text": "🟢 <350 ／ 🟡 350–450 ／ 🟠 450–600（減倉）／ 🔴 >600",
       "freq": "每日",
       "source_label": "BAMLH0A0HYM2",
@@ -604,8 +604,8 @@
         "why": "這是市場借錢給體質較弱企業時要求的風險加價。歷史上多數崩盤，信用利差都比股市早 1–4 週開始變寬。",
         "read": "越低＝市場越願意借錢。超過 350 是引信，超過 450 升到第 2 階（信用事件），600 以上是全面緊縮。一旦開始動，通常動得很快。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
@@ -613,7 +613,7 @@
       "track": {
         "lo": 82.5,
         "hi": 167.5,
-        "marker_pct": 24.11764705882353,
+        "marker_pct": 17.058823529411764,
         "segments": [
           {
             "status": "ok",
@@ -640,19 +640,19 @@
             "to": 167.5
           }
         ],
-        "next_edge": 150,
-        "next_distance": 47.0,
-        "prev_edge": 100,
-        "prev_distance": 3.0
+        "next_edge": 100,
+        "next_distance": 3.0,
+        "prev_edge": null,
+        "prev_distance": null
       },
-      "stale_days": 5,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 94.94799405646359,
-      "span_years": 2.565366187542779,
-      "range_text": "近 2.6 年區間第 95 百分位",
-      "distance_text": "離 150 bps 還有 47 bps",
-      "severity": 2,
+      "pct_rank": 89.33333333333333,
+      "span_years": 2.5708418891170433,
+      "range_text": "近 2.6 年區間第 89 百分位",
+      "distance_text": "離 100 bps 還有 3 bps",
+      "severity": 1,
       "label": "IG OAS",
       "tier": 2,
       "ext": false,
@@ -660,15 +660,15 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 103.0,
-      "display": "103 bps",
-      "date": "2026-12-16",
-      "points": 673,
-      "status": "watch",
-      "status_label": "擴張中",
+      "value": 97.0,
+      "display": "97 bps",
+      "date": "2026-12-18",
+      "points": 675,
+      "status": "ok",
+      "status_label": "正常",
       "basis": "水位",
-      "change_1": 0.0,
-      "change_display": "+0bps",
+      "change_1": -2.0,
+      "change_display": "-2bps",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🔴 >150",
       "freq": "每日",
       "source_label": "BAMLC0A0CM",
@@ -678,8 +678,8 @@
         "why": "大型企業的借錢成本，包括正大舉發債蓋 AI 資料中心的科技公司。它動得慢，一動就代表問題擴散到體質好的公司。",
         "read": "100 以下正常，100–150 擴張中，150 以上是信用事件。也看速度：20 個交易日擴大超過 10 bps，是傳導鏈 C 的第一個節點。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
@@ -687,7 +687,7 @@
       "track": {
         "lo": 925.0,
         "hi": 1775.0,
-        "marker_pct": 52.352941176470594,
+        "marker_pct": 49.88235294117647,
         "segments": [
           {
             "status": "ok",
@@ -723,17 +723,17 @@
           }
         ],
         "next_edge": 1600,
-        "next_distance": 230.0,
+        "next_distance": 251.0,
         "prev_edge": 1300,
-        "prev_distance": 70.0
+        "prev_distance": 49.0
       },
-      "stale_days": 5,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 98.21958456973294,
-      "span_years": 2.565366187542779,
-      "range_text": "近 2.6 年區間第 98 百分位",
-      "distance_text": "離 1600 bps 還有 230 bps",
+      "pct_rank": 96.59763313609467,
+      "span_years": 2.5708418891170433,
+      "range_text": "近 2.6 年區間第 97 百分位",
+      "distance_text": "離 1600 bps 還有 251 bps",
       "severity": 3,
       "label": "CCC OAS",
       "tier": 2,
@@ -742,15 +742,15 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 1370.0,
-      "display": "1370 bps",
-      "date": "2026-12-16",
-      "points": 674,
+      "value": 1349.0,
+      "display": "1349 bps",
+      "date": "2026-12-18",
+      "points": 676,
       "status": "press",
       "status_label": "明確擴張",
       "basis": "水位",
-      "change_1": 0.0,
-      "change_display": "+0bps",
+      "change_1": -5.0,
+      "change_display": "-5bps",
       "threshold_text": "🟢 <1100 ／ 🟡 1100–1300 ／ 🟠 1300–1600 ／ 🔴 >1600",
       "freq": "每日",
       "source_label": "BAMLH0A3HYC",
@@ -760,54 +760,54 @@
         "why": "最弱的企業最先撐不住，所以裂縫通常先出現在這裡，比整體垃圾債指數更早。",
         "read": "1,100 以下正常，1,300 以上明確擴張，1,600 以上是信用事件。跟 HY 一起看：CCC 變寬、HY 不動，代表問題還侷限在最底層。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
       "key": "hy_ig",
       "track": {
-        "lo": 265.0,
+        "lo": 258.0,
         "hi": 435.0,
-        "marker_pct": 12.352941176470589,
+        "marker_pct": 5.649717514124294,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 20.41666666666667,
-            "from": 265.0,
-            "to": 299.7083333333333
+            "width_pct": 23.750000000000014,
+            "from": 258.0,
+            "to": 300.0375
           },
           {
             "status": "watch",
             "label": "分化中",
-            "start_pct": 20.416666666666668,
-            "width_pct": 59.16666666666655,
-            "from": 299.7083333333333,
-            "to": 400.29166666666663
+            "start_pct": 23.75,
+            "width_pct": 56.666666666666565,
+            "from": 300.0375,
+            "to": 400.3375
           },
           {
             "status": "press",
             "label": "循環轉折",
-            "start_pct": 79.58333333333333,
-            "width_pct": 20.41666666666667,
-            "from": 400.29166666666663,
+            "start_pct": 80.41666666666667,
+            "width_pct": 19.583333333333336,
+            "from": 400.3375,
             "to": 435.0
           }
         ],
         "next_edge": 300,
-        "next_distance": 14.0,
+        "next_distance": 32.0,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 5,
+      "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 97.77117384843982,
-      "span_years": 2.565366187542779,
-      "range_text": "近 2.6 年區間第 98 百分位",
-      "distance_text": "離 300 bps 還有 14 bps",
+      "pct_rank": 95.4074074074074,
+      "span_years": 2.5708418891170433,
+      "range_text": "近 2.6 年區間第 95 百分位",
+      "distance_text": "離 300 bps 還有 32 bps",
       "severity": 1,
       "label": "HY − IG 差",
       "tier": 2,
@@ -816,15 +816,15 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 286.0,
-      "display": "286 bps",
-      "date": "2026-12-16",
-      "points": 673,
+      "value": 268.0,
+      "display": "268 bps",
+      "date": "2026-12-18",
+      "points": 675,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -2.0,
-      "change_display": "-2bps",
+      "change_1": -4.0,
+      "change_display": "-4bps",
       "threshold_text": "持續擴張＝信用循環轉折",
       "freq": "每日",
       "source_label": "兩者相減",
@@ -841,55 +841,55 @@
     {
       "key": "move",
       "track": {
-        "lo": 82.04000091552734,
+        "lo": 81.93340301513672,
         "hi": 167.5,
-        "marker_pct": 5.850690444143074,
+        "marker_pct": 5.843401720047952,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 20.83333333333334,
-            "from": 82.04000091552734,
-            "to": 99.84416739145915
+            "width_pct": 21.250000000000007,
+            "from": 81.93340301513672,
+            "to": 100.11630487442017
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 20.833333333333336,
-            "width_pct": 35.416666666666686,
-            "from": 99.84416739145915,
-            "to": 130.1112504005432
+            "start_pct": 21.25,
+            "width_pct": 35.00000000000002,
+            "from": 100.11630487442017,
+            "to": 130.06461381912231
           },
           {
             "status": "press",
             "label": "債市失序",
             "start_pct": 56.25,
             "width_pct": 23.333333333333346,
-            "from": 130.1112504005432,
-            "to": 150.05191685358682
+            "from": 130.06461381912231,
+            "to": 150.0301531155904
           },
           {
             "status": "alarm",
             "label": "危機級",
             "start_pct": 79.58333333333333,
             "width_pct": 20.41666666666667,
-            "from": 150.05191685358682,
+            "from": 150.0301531155904,
             "to": 167.5
           }
         ],
         "next_edge": 100,
-        "next_distance": 12.959999084472656,
+        "next_distance": 13.066596984863281,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 50.5902192242833,
-      "span_years": 2.379192334017796,
+      "pct_rank": 50.505050505050505,
+      "span_years": 2.3874058863791925,
       "range_text": "近 2.4 年區間第 51 百分位",
-      "distance_text": "離 100.0 還有 13.0",
+      "distance_text": "離 100.0 還有 13.1",
       "severity": 1,
       "label": "MOVE",
       "tier": 3,
@@ -898,15 +898,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 87.04000091552734,
-      "display": "87.0",
-      "date": "2026-12-18",
-      "points": 593,
+      "value": 86.93340301513672,
+      "display": "86.9",
+      "date": "2026-12-21",
+      "points": 594,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.7999954223632812,
-      "change_display": "-0.8",
+      "change_1": -0.106597900390625,
+      "change_display": "-0.1",
       "threshold_text": "🟢 <100 ／ 🟡 100–130 ／ 🟠 130–150 ／ 🔴 >150",
       "freq": "每日",
       "source_label": "^MOVE",
@@ -923,55 +923,55 @@
     {
       "key": "vxtlt",
       "track": {
-        "lo": 10.919999694824218,
+        "lo": 11.1,
         "hi": 27.15,
-        "marker_pct": 5.545286402200428,
+        "marker_pct": 5.607476635514022,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 25.000000000000018,
-            "from": 10.919999694824218,
-            "to": 14.977499771118163
+            "width_pct": 24.166666666666682,
+            "from": 11.1,
+            "to": 14.978749999999998
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 25.0,
-            "width_pct": 30.833333333333368,
-            "from": 14.977499771118163,
-            "to": 19.981749865214027
+            "start_pct": 24.166666666666668,
+            "width_pct": 31.250000000000036,
+            "from": 14.978749999999998,
+            "to": 19.994374999999998
           },
           {
             "status": "press",
             "label": "債市失序",
-            "start_pct": 55.833333333333336,
-            "width_pct": 24.58333333333335,
-            "from": 19.981749865214027,
-            "to": 23.97162494023641
+            "start_pct": 55.41666666666667,
+            "width_pct": 25.000000000000018,
+            "from": 19.994374999999998,
+            "to": 24.006874999999997
           },
           {
             "status": "alarm",
             "label": "危機級",
             "start_pct": 80.41666666666667,
             "width_pct": 19.583333333333336,
-            "from": 23.97162494023641,
+            "from": 24.006874999999997,
             "to": 27.15
           }
         ],
         "next_edge": 15,
-        "next_distance": 3.1800003051757812,
+        "next_distance": 3.0,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 14.931237721021612,
-      "span_years": 2.023271731690623,
-      "range_text": "近 2.0 年區間第 15 百分位",
-      "distance_text": "離 15.0 還有 3.2",
+      "pct_rank": 18.235294117647058,
+      "span_years": 2.0314852840520192,
+      "range_text": "近 2.0 年區間第 18 百分位",
+      "distance_text": "離 15.0 還有 3.0",
       "severity": 1,
       "label": "VXTLT（MOVE 備援）",
       "tier": 3,
@@ -980,15 +980,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 11.819999694824219,
-      "display": "11.8",
-      "date": "2026-12-18",
-      "points": 509,
+      "value": 12.0,
+      "display": "12.0",
+      "date": "2026-12-21",
+      "points": 510,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.5600004196166992,
-      "change_display": "-0.6",
+      "change_1": 0.18000030517578125,
+      "change_display": "+0.2",
       "threshold_text": "🟢 <15 ／ 🟡 15–20 ／ 🟠 20–24 ／ 🔴 >24",
       "freq": "每日",
       "source_label": "^VXTLT（Cboe TLT 波動率）",
@@ -1005,55 +1005,55 @@
     {
       "key": "vix",
       "track": {
-        "lo": 16.389999389648438,
+        "lo": 16.0,
         "hi": 33.5,
-        "marker_pct": 5.8445351509514225,
+        "marker_pct": 5.714285714285714,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 21.250000000000007,
-            "from": 16.389999389648438,
-            "to": 20.025874519348143
+            "width_pct": 22.91666666666668,
+            "from": 16.0,
+            "to": 20.010416666666664
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 21.25,
-            "width_pct": 29.166666666666696,
-            "from": 20.025874519348143,
-            "to": 25.016291364034018
+            "start_pct": 22.916666666666664,
+            "width_pct": 28.33333333333336,
+            "from": 20.010416666666664,
+            "to": 24.96875
           },
           {
             "status": "press",
             "label": "壓力",
-            "start_pct": 50.416666666666664,
-            "width_pct": 29.166666666666696,
-            "from": 25.016291364034018,
-            "to": 30.00670820871989
+            "start_pct": 51.24999999999999,
+            "width_pct": 28.75000000000003,
+            "from": 24.96875,
+            "to": 30.0
           },
           {
             "status": "alarm",
             "label": "恐慌",
-            "start_pct": 79.58333333333333,
-            "width_pct": 20.41666666666667,
-            "from": 30.00670820871989,
+            "start_pct": 80.0,
+            "width_pct": 20.000000000000004,
+            "from": 30.0,
             "to": 33.5
           }
         ],
         "next_edge": 20,
-        "next_distance": 2.6100006103515625,
+        "next_distance": 3.0,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 50.58043117744611,
-      "span_years": 2.3819301848049284,
-      "range_text": "近 2.4 年區間第 51 百分位",
-      "distance_text": "離 20.00 還有 2.61",
+      "pct_rank": 44.867549668874176,
+      "span_years": 2.3901437371663246,
+      "range_text": "近 2.4 年區間第 45 百分位",
+      "distance_text": "離 20.00 還有 3.00",
       "severity": 1,
       "label": "VIX",
       "tier": 3,
@@ -1062,15 +1062,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 17.389999389648438,
-      "display": "17.39",
-      "date": "2026-12-18",
-      "points": 603,
+      "value": 17.0,
+      "display": "17.00",
+      "date": "2026-12-21",
+      "points": 604,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -2.989999771118164,
-      "change_display": "-2.99",
+      "change_1": -0.3899993896484375,
+      "change_display": "-0.39",
       "threshold_text": "🟢 <20 ／ 🟡 20–25 ／ 🟠 >25 持續 ／ 🔴 >30",
       "freq": "每日",
       "source_label": "^VIX ／ VIXCLS",
@@ -1087,55 +1087,55 @@
     {
       "key": "vvix",
       "track": {
-        "lo": 84.58000183105469,
+        "lo": 84.37999725341797,
         "hi": 140.5,
-        "marker_pct": 5.364807042619011,
+        "marker_pct": 5.345687550207245,
         "segments": [
           {
             "status": "ok",
             "label": "穩定",
             "start_pct": 0.0,
-            "width_pct": 27.500000000000025,
-            "from": 84.58000183105469,
-            "to": 99.95800132751465
+            "width_pct": 27.916666666666693,
+            "from": 84.37999725341797,
+            "to": 100.04683135350545
           },
           {
             "status": "watch",
             "label": "留意",
-            "start_pct": 27.500000000000004,
+            "start_pct": 27.916666666666668,
             "width_pct": 17.916666666666664,
-            "from": 99.95800132751465,
-            "to": 109.97700099945068
+            "from": 100.04683135350545,
+            "to": 110.10166517893472
           },
           {
             "status": "press",
             "label": "risk-off",
-            "start_pct": 45.416666666666664,
-            "width_pct": 35.83333333333335,
-            "from": 109.97700099945068,
-            "to": 130.01500034332275
+            "start_pct": 45.83333333333333,
+            "width_pct": 35.416666666666686,
+            "from": 110.10166517893472,
+            "to": 129.97749948501587
           },
           {
             "status": "alarm",
             "label": "恐慌",
             "start_pct": 81.25,
             "width_pct": 18.75,
-            "from": 130.01500034332275,
+            "from": 129.97749948501587,
             "to": 140.5
           }
         ],
         "next_edge": 100,
-        "next_distance": 12.419998168945312,
+        "next_distance": 12.620002746582031,
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 7.345575959933222,
-      "span_years": 2.379192334017796,
+      "pct_rank": 6.666666666666667,
+      "span_years": 2.3874058863791925,
       "range_text": "近 2.4 年區間第 7 百分位",
-      "distance_text": "離 100.0 還有 12.4",
+      "distance_text": "離 100.0 還有 12.6",
       "severity": 1,
       "label": "VVIX",
       "tier": 3,
@@ -1144,15 +1144,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 1,
-      "value": 87.58000183105469,
-      "display": "87.6",
-      "date": "2026-12-18",
-      "points": 599,
+      "value": 87.37999725341797,
+      "display": "87.4",
+      "date": "2026-12-21",
+      "points": 600,
       "status": "ok",
       "status_label": "穩定",
       "basis": "水位",
-      "change_1": -5.409996032714844,
-      "change_display": "-5.4",
+      "change_1": -0.20000457763671875,
+      "change_display": "-0.2",
       "threshold_text": "🟢 <100 ／ 🟡 100–110 ／ 🟠 110–130 ／ 🔴 >130",
       "freq": "每日",
       "source_label": "^VVIX",
@@ -1170,54 +1170,54 @@
       "key": "y30",
       "track": {
         "lo": 4.6425,
-        "hi": 5.417000217437744,
-        "marker_pct": 94.18980150207419,
+        "hi": 5.44400016784668,
+        "marker_pct": 94.38552831237735,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 20.41666666666667,
+            "width_pct": 19.583333333333336,
             "from": 4.6425,
-            "to": 4.800627127726873
+            "to": 4.7994604495366415
           },
           {
             "status": "watch",
             "label": "警示",
-            "start_pct": 20.416666666666668,
-            "width_pct": 25.833333333333353,
-            "from": 4.800627127726873,
-            "to": 5.000706350564957
+            "start_pct": 19.583333333333332,
+            "width_pct": 25.000000000000018,
+            "from": 4.7994604495366415,
+            "to": 4.999835491498311
           },
           {
             "status": "press",
             "label": "明確壓力",
-            "start_pct": 46.25,
-            "width_pct": 32.08333333333337,
-            "from": 5.000706350564957,
-            "to": 5.2491918369929
+            "start_pct": 44.583333333333336,
+            "width_pct": 31.250000000000036,
+            "from": 4.999835491498311,
+            "to": 5.250304293950399
           },
           {
             "status": "alarm",
             "label": "失控區",
-            "start_pct": 78.33333333333333,
-            "width_pct": 21.666666666666675,
-            "from": 5.2491918369929,
-            "to": 5.417000217437744
+            "start_pct": 75.83333333333333,
+            "width_pct": 24.166666666666682,
+            "from": 5.250304293950399,
+            "to": 5.44400016784668
           }
         ],
         "next_edge": null,
         "next_distance": null,
         "prev_edge": 5.25,
-        "prev_distance": 0.12200021743774414
+        "prev_distance": 0.1490001678466797
       },
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 94.66666666666667,
-      "span_years": 2.3819301848049284,
+      "pct_rank": 94.84193011647255,
+      "span_years": 2.3901437371663246,
       "range_text": "近 2.4 年區間第 95 百分位",
-      "distance_text": "已超過 5.250% 門檻 0.122%",
+      "distance_text": "已超過 5.250% 門檻 0.149%",
       "severity": 4,
       "label": "30Y 殖利率",
       "tier": 4,
@@ -1226,15 +1226,15 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 5.372000217437744,
-      "display": "5.372%",
-      "date": "2026-12-18",
-      "points": 600,
+      "value": 5.39900016784668,
+      "display": "5.399%",
+      "date": "2026-12-21",
+      "points": 601,
       "status": "alarm",
       "status_label": "失控區",
       "basis": "水位",
-      "change_1": 0.008000373840332031,
-      "change_display": "+1bps",
+      "change_1": 0.026999950408935547,
+      "change_display": "+3bps",
       "threshold_text": "🟢 <4.8 ／ 🟡 4.8–5.0 ／ 🟠 5.0–5.25 ／ 🔴 >5.25",
       "freq": "每日",
       "source_label": "^TYX ／ DGS30",
@@ -1253,7 +1253,7 @@
       "track": {
         "lo": 4.325,
         "hi": 5.175,
-        "marker_pct": 76.94118724149817,
+        "marker_pct": 80.58820612290327,
         "segments": [
           {
             "status": "ok",
@@ -1288,19 +1288,19 @@
             "to": 5.175
           }
         ],
-        "next_edge": 5.0,
-        "next_distance": 0.020999908447265625,
-        "prev_edge": 4.8,
-        "prev_distance": 0.17900009155273455
+        "next_edge": null,
+        "next_distance": null,
+        "prev_edge": 5.0,
+        "prev_distance": 0.009999752044677734
       },
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 92.66666666666666,
-      "span_years": 2.3819301848049284,
-      "range_text": "近 2.4 年區間第 93 百分位",
-      "distance_text": "離 5.000% 還有 0.021%",
-      "severity": 3,
+      "pct_rank": 94.50915141430949,
+      "span_years": 2.3901437371663246,
+      "range_text": "近 2.4 年區間第 95 百分位",
+      "distance_text": "已超過 5.000% 門檻 0.010%",
+      "severity": 4,
       "label": "10Y 殖利率",
       "tier": 4,
       "ext": false,
@@ -1308,15 +1308,15 @@
       "hidden": false,
       "unit": "%",
       "decimals": 3,
-      "value": 4.979000091552734,
-      "display": "4.979%",
-      "date": "2026-12-18",
-      "points": 600,
-      "status": "press",
-      "status_label": "明確壓力",
+      "value": 5.009999752044678,
+      "display": "5.010%",
+      "date": "2026-12-21",
+      "points": 601,
+      "status": "alarm",
+      "status_label": "失控區",
       "basis": "水位",
-      "change_1": 0.007999897003173828,
-      "change_display": "+1bps",
+      "change_1": 0.03099966049194336,
+      "change_display": "+3bps",
       "threshold_text": "🟢 <4.5 ／ 🟡 4.5–4.8 ／ 🟠 4.8–5.0 ／ 🔴 >5.0",
       "freq": "每日",
       "source_label": "^TNX ／ DGS10",
@@ -1336,9 +1336,9 @@
       "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 95.63182527301092,
-      "span_years": 2.568104038329911,
-      "range_text": "近 2.6 年區間第 96 百分位",
+      "pct_rank": 95.48286604361371,
+      "span_years": 2.5708418891170433,
+      "range_text": "近 2.6 年區間第 95 百分位",
       "distance_text": "",
       "severity": 0,
       "label": "2Y 殖利率",
@@ -1350,13 +1350,13 @@
       "decimals": 3,
       "value": 4.81,
       "display": "4.810%",
-      "date": "2026-12-17",
-      "points": 641,
+      "date": "2026-12-18",
+      "points": 642,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.09999999999999964,
-      "change_display": "+10bps",
+      "change_1": 0.0,
+      "change_display": "+0bps",
       "threshold_text": "觀察與長端的方向差",
       "freq": "每日",
       "source_label": "^FVX ／ DGS2",
@@ -1366,8 +1366,8 @@
         "why": "拿它跟長天期利率比，就能看出長端上升是因為預期升息，還是投資人要求更多補償。",
         "read": "這格不設門檻，只拿來對照：2 年期跟 30 年期一起漲＝市場在定價升息；2 年期跌、30 年期漲＝期限溢價在擴大。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
@@ -1375,7 +1375,7 @@
       "track": {
         "lo": 49.5,
         "hi": 100.5,
-        "marker_pct": 11.56859678380638,
+        "marker_pct": 13.137297536812662,
         "segments": [
           {
             "status": "ok",
@@ -1403,17 +1403,17 @@
           }
         ],
         "next_edge": 60,
-        "next_distance": 4.600015640258746,
+        "next_distance": 3.7999782562255433,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 4,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 22.93423271500843,
-      "span_years": 2.379192334017796,
-      "range_text": "近 2.4 年區間第 23 百分位",
-      "distance_text": "離 60 bps 還有 5 bps",
+      "pct_rank": 23.737373737373737,
+      "span_years": 2.3819301848049284,
+      "range_text": "近 2.4 年區間第 24 百分位",
+      "distance_text": "離 60 bps 還有 4 bps",
       "severity": 1,
       "label": "2s30s 斜率",
       "tier": 4,
@@ -1422,15 +1422,15 @@
       "hidden": false,
       "unit": "bps",
       "decimals": 0,
-      "value": 55.399984359741254,
-      "display": "55 bps",
-      "date": "2026-12-17",
-      "points": 593,
+      "value": 56.20002174377446,
+      "display": "56 bps",
+      "date": "2026-12-18",
+      "points": 594,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -3.4000015258788636,
-      "change_display": "-3bps",
+      "change_1": 0.8000373840332031,
+      "change_display": "+1bps",
       "threshold_text": "短端跌＋長端噴＝熊市陡化",
       "freq": "每日",
       "source_label": "DGS30 − DGS2",
@@ -1481,7 +1481,7 @@
         "prev_edge": 0.5,
         "prev_distance": 0.34740000000000004
       },
-      "stale_days": 10,
+      "stale_days": 11,
       "stale_limit": 40,
       "stale": false,
       "pct_rank": 87.12715855572999,
@@ -1514,8 +1514,8 @@
         "why": "它上升時，就算 Fed 沒有升息，長期利率也會往上走。通常跟財政赤字、公債供給和通膨的不確定性有關。",
         "read": "0.5% 以下正常，1% 以上是明確壓力。它變化很慢，重要的是趨勢有沒有持續往上，不是單日漲跌。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
@@ -1524,8 +1524,8 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 95.61815336463224,
-      "span_years": 2.3928815879534566,
+      "pct_rank": 95.9375,
+      "span_years": 2.3956194387405887,
       "range_text": "近 2.4 年區間第 96 百分位",
       "distance_text": "",
       "severity": 0,
@@ -1536,15 +1536,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 161.66200256347656,
-      "display": "161.66",
-      "date": "2026-12-21",
-      "points": 639,
+      "value": 161.76699829101562,
+      "display": "161.77",
+      "date": "2026-12-22",
+      "points": 640,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 0.1660003662109375,
-      "change_display": "+0.17",
+      "change_1": 0.0760040283203125,
+      "change_display": "+0.08",
       "threshold_text": "水位不設閾值；警報看速度（單日 −2% ＝ carry unwind）",
       "freq": "每日",
       "source_label": "USDJPY=X",
@@ -1564,8 +1564,8 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 88.39869281045752,
-      "span_years": 2.3874058863791925,
+      "pct_rank": 88.41761827079935,
+      "span_years": 2.3901437371663246,
       "range_text": "近 2.4 年區間第 88 百分位",
       "distance_text": "",
       "severity": 0,
@@ -1576,15 +1576,15 @@
       "hidden": false,
       "unit": "",
       "decimals": 2,
-      "value": 106.26599884033203,
+      "value": 106.26799774169922,
       "display": "106.27",
-      "date": "2026-12-21",
-      "points": 612,
+      "date": "2026-12-22",
+      "points": 613,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": -0.0240020751953125,
-      "change_display": "-0.02",
+      "change_1": 0.10799407958984375,
+      "change_display": "+0.11",
       "threshold_text": "與 30Y 同向＝正常；反向＝質變",
       "freq": "每日",
       "source_label": "DX-Y.NYB",
@@ -1601,47 +1601,47 @@
     {
       "key": "wti",
       "track": {
-        "lo": 79.37000274658203,
+        "lo": 79.75,
         "hi": 105.25,
-        "marker_pct": 5.79598206797296,
+        "marker_pct": 7.33334410424326,
         "segments": [
           {
             "status": "ok",
             "label": "正常",
             "start_pct": 0.0,
-            "width_pct": 21.666666666666675,
-            "from": 79.37000274658203,
-            "to": 84.97733548482259
+            "width_pct": 20.41666666666667,
+            "from": 79.75,
+            "to": 84.95625
           },
           {
             "status": "watch",
             "label": "反覆",
-            "start_pct": 21.666666666666668,
-            "width_pct": 57.91666666666656,
-            "from": 84.97733548482259,
-            "to": 99.96616722742716
+            "start_pct": 20.416666666666668,
+            "width_pct": 59.16666666666655,
+            "from": 84.95625,
+            "to": 100.04375
           },
           {
             "status": "press",
             "label": "通膨壓力",
             "start_pct": 79.58333333333333,
             "width_pct": 20.41666666666667,
-            "from": 99.96616722742716,
+            "from": 100.04375,
             "to": 105.25
           }
         ],
         "next_edge": 85,
-        "next_distance": 4.129997253417969,
+        "next_distance": 3.3799972534179688,
         "prev_edge": null,
         "prev_distance": null
       },
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 70.91503267973856,
-      "span_years": 2.3874058863791925,
-      "range_text": "近 2.4 年區間第 71 百分位",
-      "distance_text": "離 $85.00 還有 $4.13",
+      "pct_rank": 71.77814029363785,
+      "span_years": 2.3901437371663246,
+      "range_text": "近 2.4 年區間第 72 百分位",
+      "distance_text": "離 $85.00 還有 $3.38",
       "severity": 1,
       "label": "WTI 油價",
       "tier": 4,
@@ -1650,15 +1650,15 @@
       "hidden": false,
       "unit": "$",
       "decimals": 2,
-      "value": 80.87000274658203,
-      "display": "$80.87",
-      "date": "2026-12-21",
-      "points": 612,
+      "value": 81.62000274658203,
+      "display": "$81.62",
+      "date": "2026-12-22",
+      "points": 613,
       "status": "ok",
       "status_label": "正常",
       "basis": "水位",
-      "change_1": -0.37999725341796875,
-      "change_display": "-0.38",
+      "change_1": 0.7499997465820343,
+      "change_display": "+0.75",
       "threshold_text": "單日 ±5% 進盤中引信",
       "freq": "每日",
       "source_label": "CL=F ／ DCOILWTICO",
@@ -1675,11 +1675,11 @@
     {
       "key": "ndx",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 78.13021702838063,
-      "span_years": 2.379192334017796,
+      "pct_rank": 78.16666666666666,
+      "span_years": 2.3874058863791925,
       "range_text": "近 2.4 年區間第 78 百分位",
       "distance_text": "",
       "severity": 0,
@@ -1690,15 +1690,15 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 27826.759765625,
-      "display": "27827",
-      "date": "2026-12-18",
-      "points": 599,
+      "value": 27897.916015625,
+      "display": "27898",
+      "date": "2026-12-21",
+      "points": 600,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 420.470703125,
-      "change_display": "+420",
+      "change_1": 71.15625,
+      "change_display": "+71",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^NDX",
@@ -1711,11 +1711,11 @@
     {
       "key": "sox",
       "track": null,
-      "stale_days": 3,
+      "stale_days": 1,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 77.12854757929884,
-      "span_years": 2.379192334017796,
+      "pct_rank": 76.66666666666667,
+      "span_years": 2.3874058863791925,
       "range_text": "近 2.4 年區間第 77 百分位",
       "distance_text": "",
       "severity": 0,
@@ -1726,15 +1726,15 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 10194.41015625,
-      "display": "10194",
-      "date": "2026-12-18",
-      "points": 599,
+      "value": 10125.6162109375,
+      "display": "10126",
+      "date": "2026-12-21",
+      "points": 600,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 14.3798828125,
-      "change_display": "+14",
+      "change_1": -68.7939453125,
+      "change_display": "-69",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^SOX",
@@ -1750,8 +1750,8 @@
       "stale_days": 0,
       "stale_limit": 7,
       "stale": false,
-      "pct_rank": 78.52233676975945,
-      "span_years": 2.3901437371663246,
+      "pct_rank": 79.41680960548885,
+      "span_years": 2.3928815879534566,
       "range_text": "近 2.4 年區間第 79 百分位",
       "distance_text": "",
       "severity": 0,
@@ -1762,15 +1762,15 @@
       "hidden": true,
       "unit": "",
       "decimals": 0,
-      "value": 61024.328125,
-      "display": "61024",
-      "date": "2026-12-21",
-      "points": 582,
+      "value": 61489.3203125,
+      "display": "61489",
+      "date": "2026-12-22",
+      "points": 583,
       "status": "info",
       "status_label": "僅記錄",
       "basis": "僅記錄",
-      "change_1": 541.9765625,
-      "change_display": "+542",
+      "change_1": 50.55859375,
+      "change_display": "+51",
       "threshold_text": "",
       "freq": "每日",
       "source_label": "^N225",
@@ -1825,7 +1825,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 9,
+      "stale_days": 10,
       "stale_limit": 14,
       "stale": false,
       "pct_rank": 0.0,
@@ -1858,8 +1858,8 @@
         "why": "這是最快反映裁員的數據，比每月的就業報告早。",
         "read": "23 萬人以下穩定，23–25 萬轉弱，25 萬以上明確走弱（連續 3 週更要注意），28 萬人以上是衰退訊號。"
       },
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     },
     {
@@ -1899,7 +1899,7 @@
         "prev_edge": null,
         "prev_distance": null
       },
-      "stale_days": 50,
+      "stale_days": 51,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1939,7 +1939,7 @@
     {
       "key": "payems_level",
       "track": null,
-      "stale_days": 50,
+      "stale_days": 51,
       "stale_limit": 75,
       "stale": false,
       "pct_rank": null,
@@ -1968,8 +1968,8 @@
       "source_label": "PAYEMS",
       "note": "",
       "explain": {},
-      "fetch_ok": false,
-      "fetch_detail": "GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2024-10-12：HTTP Error 403: Forbidden",
+      "fetch_ok": true,
+      "fetch_detail": "",
       "fetch_provider": "fred"
     }
   ],
@@ -1988,7 +1988,7 @@
       "code": "SOFR − IORB 由負轉正並持續 3 日",
       "desc": "槓桿長債部位開始搶現金。這是第 4 階的入口，也是唯一真正定義流動性危機的訊號。",
       "expr": "sofr_iorb_pos_streak >= 3",
-      "state": false
+      "state": true
     },
     {
       "id": "yield_up_dollar_down",
@@ -2029,29 +2029,29 @@
       "title": "折現率／估值重定價",
       "signal": "長債殖利率 · 期限溢價 · 曲線形狀",
       "state": true,
-      "readout": "y30 5.37% · 2s30s 55bps",
+      "readout": "y30 5.40% · 2s30s 56bps",
       "proximity": null,
-      "here": true
+      "here": false
     },
     {
       "level": 2,
       "title": "信用事件",
       "signal": "HY OAS > 450bps",
       "state": false,
-      "readout": "現 389bps",
+      "readout": "現 365bps",
       "proximity": {
         "mode": "any",
-        "position": 0.619,
+        "position": 0.469,
         "gauges": [
           {
             "var": "hy_oas",
             "label": "HY OAS",
             "op": ">",
-            "current": 389.0,
+            "current": 365.0,
             "trigger": 450.0,
             "anchor": 290.0,
-            "position": 0.619,
-            "current_text": "389 bps",
+            "position": 0.469,
+            "current_text": "365 bps",
             "trigger_text": "450 bps"
           }
         ]
@@ -2063,7 +2063,7 @@
       "title": "去槓桿事件",
       "signal": "VIX > 30 · carry unwind · 相關性 = 1",
       "state": false,
-      "readout": "現 VIX 17.39",
+      "readout": "現 VIX 17.00",
       "proximity": {
         "mode": "any",
         "position": 0.0,
@@ -2072,22 +2072,22 @@
             "var": "vix",
             "label": "VIX",
             "op": ">",
-            "current": 17.389999389648438,
+            "current": 17.0,
             "trigger": 30.0,
             "anchor": 17.38499927520752,
             "position": 0.0,
-            "current_text": "17.39",
+            "current_text": "17.00",
             "trigger_text": "30.00"
           },
           {
             "var": "usdjpy_pct1",
             "label": "USD/JPY 單日",
             "op": "<=",
-            "current": 0.10278914892776214,
+            "current": 0.047005727602145164,
             "trigger": -2.0,
-            "anchor": -0.2522771251101341,
+            "anchor": -0.2502807867288459,
             "position": 0.0,
-            "current_text": "+0.1%",
+            "current_text": "+0.0%",
             "trigger_text": "-2.0%"
           }
         ]
@@ -2098,37 +2098,37 @@
       "level": 4,
       "title": "資金流動性危機",
       "signal": "SOFR−IORB 轉正 · SRF 暴用",
-      "state": false,
+      "state": true,
       "readout": "現 3bps",
       "proximity": {
         "mode": "any",
-        "position": 0.667,
+        "position": 1.0,
         "gauges": [
           {
             "var": "sofr_iorb_pos_streak",
             "label": "SOFR − IORB 連續為正",
             "op": ">=",
-            "current": 2,
+            "current": 4,
             "trigger": 3.0,
             "anchor": 0.0,
-            "position": 0.667,
-            "current_text": "2 天",
+            "position": 1.0,
+            "current_text": "4 天",
             "trigger_text": "3 天"
           },
           {
             "var": "srf",
             "label": "SRF 使用量",
             "op": ">",
-            "current": 1.002,
+            "current": 0.002,
             "trigger": 50.0,
             "anchor": 0.001,
-            "position": 0.02,
-            "current_text": "$1.0B",
+            "position": 0.0,
+            "current_text": "$0.0B",
             "trigger_text": "$50.0B"
           }
         ]
       },
-      "here": false
+      "here": true
     },
     {
       "level": 5,
@@ -2144,22 +2144,22 @@
             "var": "y30_d5",
             "label": "30Y 殖利率 5 日",
             "op": ">=",
-            "current": 0.10500001907348633,
+            "current": 0.15700006484985352,
             "trigger": 0.15,
             "anchor": 0.06049990653991699,
-            "position": 0.497,
-            "current_text": "+11 bps",
+            "position": 1.0,
+            "current_text": "+16 bps",
             "trigger_text": "+15 bps"
           },
           {
             "var": "dxy_pct5",
             "label": "DXY 美元指數 5 日",
             "op": "<=",
-            "current": 0.32666227092907896,
+            "current": 0.5183470626831443,
             "trigger": -1.0,
-            "anchor": -0.5518797150017518,
+            "anchor": -0.5511442920668241,
             "position": 0.0,
-            "current_text": "+0.3%",
+            "current_text": "+0.5%",
             "trigger_text": "-1.0%"
           }
         ]
@@ -2477,7 +2477,7 @@
           "label": "SOFR−IORB 由負轉正",
           "cond": "觸發條件：翻正並持續 3 日以上",
           "jump": "g-sofr_iorb",
-          "state": "cold"
+          "state": "live"
         },
         {
           "step": "05",
@@ -2487,7 +2487,7 @@
           "state": "cold"
         }
       ],
-      "live": 2,
+      "live": 3,
       "total": 5,
       "state": "ACTIVE",
       "status": "press"
@@ -2500,7 +2500,7 @@
       "state_text": "進行中",
       "density": "超大規模業者 capex 以發債支應；信用利差已開始跑輸大盤。",
       "trigger": "guidance 不再上調；中國 DUV 微影機進展；單一名字失望。",
-      "readout": "SOX 自 60 日高點 -22.9% · Nasdaq 100 -10.9%"
+      "readout": "SOX 自 60 日高點 -23.4% · Nasdaq 100 -10.7%"
     },
     {
       "title": "日圓 carry trade",
@@ -2508,7 +2508,7 @@
       "state_text": "引信極滿",
       "density": "利差極大 → 部位持續累積。水位越高，引信越長越滿。",
       "trigger": "BOJ 升息或當局干預造成日圓瞬間急升。",
-      "readout": "USD/JPY 161.66 · 5 日 +0.16%"
+      "readout": "USD/JPY 161.77 · 5 日 +0.00%"
     },
     {
       "title": "公債基差交易",
@@ -2516,7 +2516,7 @@
       "state_text": "需留意",
       "density": "對沖基金高槓桿的長債多基差部位。現代版的英國 LDI。",
       "trigger": "長端續噴 → 追繳保證金 → 被迫拋售長債 → 螺旋。",
-      "readout": "MOVE 87.0 · 30Y 5.37%"
+      "readout": "MOVE 86.9 · 30Y 5.40%"
     },
     {
       "title": "銀行 AFS／HTM 債券帳",
@@ -2524,7 +2524,7 @@
       "state_text": "未實現虧損擴大",
       "density": "長天期債券未實現虧損隨 30Y 上升擴大。2023 SVB 的完整機制。",
       "trigger": "30Y 站穩 5.2% 以上並黏著；區域銀行存款外流。",
-      "readout": "30Y 5.37% · 20 日 -3bps"
+      "readout": "30Y 5.40% · 20 日 +10bps"
     },
     {
       "title": "指數集中度",
@@ -2532,7 +2532,7 @@
       "state_text": "進行中",
       "density": "領漲高度集中於 AI 權值股；非權值股獲利成長預期偏高。",
       "trigger": "單一 AI 名字的失望即可瀑布化。",
-      "readout": "Nasdaq 100 自 60 日高點 -10.9%"
+      "readout": "Nasdaq 100 自 60 日高點 -10.7%"
     },
     {
       "title": "私募信用／BDC",
@@ -2540,27 +2540,13 @@
       "state_text": "早期分化",
       "density": "贖回隊伍變長；AI 取代 SaaS 的敘事已寫進部分公司的前瞻指引。",
       "trigger": "再融資窗口；AI 供給潮推升整體信用利差。",
-      "readout": "HY − IG 286bps · CCC 1370bps"
+      "readout": "HY − IG 268bps · CCC 1349bps"
     }
   ],
-  "data_notes": [
-    "SOFR 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "IORB 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "TGA 財政部帳戶 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "準備金餘額 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "ON RRP 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "Fed 總資產 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "HY OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "IG OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "CCC OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "2Y 殖利率 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "10Y 期限溢價 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "初領失業金 4 週均 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-12：HTTP Error 403: Forbidden",
-    "非農就業人數 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2024-10-12：HTTP Error 403: Forbidden"
-  ],
+  "data_notes": [],
   "early_warning": {
-    "as_of": "2026-12-18",
-    "count": 1,
+    "as_of": "2026-12-21",
+    "count": 0,
     "total": 5,
     "min_signals": 2,
     "active": false,
@@ -2580,7 +2566,7 @@
             {
               "var": "ccc_oas_d20",
               "label": "CCC OAS 20 期",
-              "current_text": "+17 bps",
+              "current_text": "-53 bps",
               "rule_text": "≥ +75 bps",
               "met": false
             }
@@ -2592,17 +2578,17 @@
         "code": "HY 速度",
         "desc": "整體垃圾債開始跟上",
         "expr": "hy_oas_d20 >= 30",
-        "state": true,
-        "since": "2026-12-08",
+        "state": false,
+        "since": null,
         "terms": {
           "mode": "any",
           "terms": [
             {
               "var": "hy_oas_d20",
               "label": "HY OAS 20 期",
-              "current_text": "+42 bps",
+              "current_text": "-11 bps",
               "rule_text": "≥ +30 bps",
-              "met": true
+              "met": false
             }
           ]
         }
@@ -2620,14 +2606,14 @@
             {
               "var": "ccc_oas_d20",
               "label": "CCC OAS 20 期",
-              "current_text": "+17 bps",
+              "current_text": "-53 bps",
               "rule_text": "≥ +50 bps",
               "met": false
             },
             {
               "var": "ndx_dd60",
               "label": "Nasdaq 100 自 60 日高點",
-              "current_text": "-10.9%",
+              "current_text": "-10.7%",
               "rule_text": "> -3.0%",
               "met": false
             }
@@ -2647,7 +2633,7 @@
             {
               "var": "y30_d20_bps",
               "label": "30Y 殖利率 20 期",
-              "current_text": "-3 bps",
+              "current_text": "+10 bps",
               "rule_text": "≥ +25 bps",
               "met": false
             }
@@ -2667,7 +2653,7 @@
             {
               "var": "move_d20",
               "label": "MOVE 20 期",
-              "current_text": "-9.0",
+              "current_text": "-19.4",
               "rule_text": "≥ +15.0",
               "met": false
             }
@@ -2776,44 +2762,38 @@
   },
   "changes": [
     [
-      "warn",
-      "TGA 財政部帳戶 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2024-10-12：HTTP Error 403: Forbidden"
+      "alert",
+      "升級階梯升級：第 1 階 → 第 4 階（資金水管出現緊張。這是真正的流動性事件，不是重定價。）"
+    ],
+    [
+      "alert",
+      "引信觸發：SOFR − IORB 由負轉正並持續 3 日"
+    ],
+    [
+      "alert",
+      "鏈 D — 縮表 → 準備金 → 水管 推進：2/5 → 3/5 節點（新觸發：SOFR−IORB 由負轉正）"
+    ],
+    [
+      "alert",
+      "10Y 殖利率 燈號 明確壓力 → 失控區（4.979% → 5.010%）"
     ],
     [
       "warn",
-      "準備金餘額 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2024-10-12：HTTP Error 403: Forbidden"
+      "HY OAS 389 bps → 365 bps（-24）"
     ],
     [
       "warn",
-      "ON RRP 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2024-10-12：HTTP Error 403: Forbidden"
+      "HY − IG 差 286 bps → 268 bps（-18）"
     ],
     [
-      "warn",
-      "HY OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2024-10-12：HTTP Error 403: Forbidden"
-    ],
-    [
-      "warn",
-      "IG OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2024-10-12：HTTP Error 403: Forbidden"
-    ],
-    [
-      "warn",
-      "CCC OAS 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2024-10-12：HTTP Error 403: Forbidden"
-    ],
-    [
-      "warn",
-      "2Y 殖利率 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2024-10-12：HTTP Error 403: Forbidden"
-    ],
-    [
-      "warn",
-      "10Y 期限溢價 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10&cosd=2024-10-12：HTTP Error 403: Forbidden"
-    ],
-    [
-      "warn",
-      "初領失業金 4 週均 抓取失敗：GET 失敗 https://fred.stlouisfed.org/graph/fredgraph.csv?id=IC4WSA&cosd=2024-10-12：HTTP Error 403: Forbidden"
+      "info",
+      "IG OAS 燈號 擴張中 → 正常（103 bps → 97 bps）"
     ]
   ],
   "tripwire_delta": {
-    "new": [],
+    "new": [
+      "SOFR − IORB 由負轉正並持續 3 日"
+    ],
     "cleared": [],
     "ongoing": [
       "HY OAS > 350bps"
@@ -2821,13 +2801,13 @@
   },
   "breadth": {
     "days": 30,
-    "then_date": "2026-11-21",
+    "then_date": "2026-11-22",
     "now": {
-      "alarm": 1,
-      "press": 3,
-      "watch": 4,
-      "ok": 13,
-      "lit": 8,
+      "alarm": 2,
+      "press": 2,
+      "watch": 3,
+      "ok": 14,
+      "lit": 7,
       "rated": 21
     },
     "then": {
